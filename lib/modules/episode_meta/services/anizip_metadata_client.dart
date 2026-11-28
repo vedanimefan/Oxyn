@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/episode_meta/models/interfaces/episode_metadata_provider.dart';
-import 'package:anifox/modules/episode_meta/models/models/episode_metadata.dart';
-import 'package:anifox/modules/episode_meta/services/title_matcher.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/episode_meta/models/interfaces/episode_metadata_provider.dart';
+import 'package:oxyn/modules/episode_meta/models/models/episode_metadata.dart';
+import 'package:oxyn/modules/episode_meta/services/title_matcher.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class AniZipEpisodeMetadataClient implements EpisodeMetadataProvider {
   final HTTP _http;

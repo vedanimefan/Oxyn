@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/library/ui/widgets/library_filters.dart';
-import 'package:anifox/modules/library/ui/widgets/library_grid.dart';
-import 'package:anifox/modules/library/state/library_view_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/common/state/navbar_action_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/media_switcher_overlay.dart';
+import 'package:oxyn/modules/library/ui/widgets/library_filters.dart';
+import 'package:oxyn/modules/library/ui/widgets/library_grid.dart';
+import 'package:oxyn/modules/library/state/library_view_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/common/state/navbar_action_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/widgets/media_switcher_overlay.dart';
 
 class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});

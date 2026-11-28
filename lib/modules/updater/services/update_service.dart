@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/modules/updater/models/app_version.dart';
-import 'package:anifox/modules/updater/models/github_release.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/core/utils/env.dart';
-import 'package:anifox/common/state/storage_provider.dart';
+import 'package:oxyn/modules/updater/models/app_version.dart';
+import 'package:oxyn/modules/updater/models/github_release.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/core/utils/env.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
 
 class UpdatePreferences {
   final bool includePrerelease;
@@ -94,7 +94,7 @@ class UpdateService {
   static String resolveRepo() {
     final envRepo = Env.RELEASE_REPO.trim();
     if (envRepo.isNotEmpty) return envRepo;
-    return getCachedInstallerRepo() ?? 'itzfallenme/AniFox';
+    return getCachedInstallerRepo() ?? 'itzfallenme/Oxyn';
   }
 
   static String? getCachedInstallerRepo() {
@@ -104,9 +104,9 @@ class UpdateService {
           Platform.environment['XDG_CONFIG_HOME'] ??
           (home.isNotEmpty ? '$home/.config' : '');
       final candidates = [
-        if (configHome.isNotEmpty) '$configHome/AniFox/installer.cache',
+        if (configHome.isNotEmpty) '$configHome/Oxyn/installer.cache',
         if (configHome.isNotEmpty) '$configHome/anifox/installer.cache',
-        if (home.isNotEmpty) '$home/.local/share/AniFox/installer.cache',
+        if (home.isNotEmpty) '$home/.local/share/Oxyn/installer.cache',
         if (home.isNotEmpty) '$home/.local/share/anifox/installer.cache',
       ];
       for (final path in candidates) {
@@ -148,7 +148,7 @@ class UpdateService {
         Uri.parse(apiUrl),
         headers: {
           'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'AniFox-App',
+          'User-Agent': 'Oxyn-App',
         },
       );
 
@@ -243,7 +243,7 @@ class UpdateService {
         Uri.parse(apiUrl),
         headers: {
           'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'AniFox-App',
+          'User-Agent': 'Oxyn-App',
         },
       );
       if (response.statusCode != 200) return [];

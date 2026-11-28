@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 mixin ContinueMediaMixin<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   bool isLoading = false;

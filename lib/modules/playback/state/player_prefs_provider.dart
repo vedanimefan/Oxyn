@@ -4,10 +4,10 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/modules/playback/models/aniskip_prefs.dart';
-import 'package:anifox/modules/playback/models/gesture_prefs.dart';
-import 'package:anifox/common/models/video_server.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/modules/playback/models/aniskip_prefs.dart';
+import 'package:oxyn/modules/playback/models/gesture_prefs.dart';
+import 'package:oxyn/common/models/video_server.dart';
 
 enum PlayerType {
   mediakit,

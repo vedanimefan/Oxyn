@@ -1,20 +1,20 @@
 import 'dart:convert';
 
-import 'package:anifox/common/models/unified_chapter.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/core/utils/env.dart';
-import 'package:anifox/streaming/models/chapter_page.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/state/manga_source.dart';
+import 'package:oxyn/common/models/unified_chapter.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/core/utils/env.dart';
+import 'package:oxyn/streaming/models/chapter_page.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/state/manga_source.dart';
 import 'package:http/http.dart' as http;
 
-/// Client for the AniFox web app's shared `/api/manga` routes.
+/// Client for the Oxyn web app's shared `/api/manga` routes.
 ///
 /// Configure the same-origin API with `ANIFOX_API_URL`. The app never calls a
 /// manga provider's scraper endpoints directly.
 class MangaApiSource extends MangaSource {
   static const sourceId = 'anifox-manga-api';
-  static const sourceName = 'AniFox Manga';
+  static const sourceName = 'Oxyn Manga';
   static const _requestTimeout = Duration(seconds: 18);
   static final http.Client _defaultClient = http.Client();
   static final _chapterNumberPattern = RegExp(
@@ -141,7 +141,7 @@ class MangaApiSource extends MangaSource {
   @override
   Future<UnifiedMedia> getDetails(String providerId, MediaType type) async {
     if (type != MediaType.MANGA) {
-      throw const MangaApiException('AniFox Manga only supports manga titles.');
+      throw const MangaApiException('Oxyn Manga only supports manga titles.');
     }
     return _mapDetails(await _fetchDetails(providerId), providerId);
   }

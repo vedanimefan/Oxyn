@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:anifox/modules/downloads/data/download_store.dart';
-import 'package:anifox/modules/downloads/data/hls_downloader.dart';
-import 'package:anifox/modules/downloads/models/download_task.dart';
+import 'package:oxyn/modules/downloads/data/download_store.dart';
+import 'package:oxyn/modules/downloads/data/hls_downloader.dart';
+import 'package:oxyn/modules/downloads/models/download_task.dart';
 
 class DownloadsNotifier extends AsyncNotifier<List<DownloadTask>> {
   final DownloadStore _store = DownloadStore();

@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:isar_community/isar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/core/services/notification_service.dart';
-import 'package:anifox/modules/browse/models/media_preference.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/modules/alerts/models/models/notification_subscription.dart';
-import 'package:anifox/modules/tracking/models/isar_tracker_link.dart';
+import 'package:oxyn/core/services/notification_service.dart';
+import 'package:oxyn/modules/browse/models/media_preference.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/modules/alerts/models/models/notification_subscription.dart';
+import 'package:oxyn/modules/tracking/models/isar_tracker_link.dart';
 
 enum BackupCategory {
   library('Library', 'Saved anime & manga with status & progress'),
@@ -165,7 +165,7 @@ class BackupManifest {
       }
     }
 
-    // 2. Normalize legacy library formats (Hive watchlist / older AniFox libraries)
+    // 2. Normalize legacy library formats (Hive watchlist / older Oxyn libraries)
     if (data['watchlist'] is Map && data['library'] == null) {
       final list = <Map<String, dynamic>>[];
       for (final val in (data['watchlist'] as Map).values) {

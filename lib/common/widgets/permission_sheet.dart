@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class PermissionSheet extends StatefulWidget {
   final Permission permission;

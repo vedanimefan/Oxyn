@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/library/state/library_view_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/library/state/library_view_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
 
 class LibraryFiltersWidget extends ConsumerWidget {
   const LibraryFiltersWidget({super.key});

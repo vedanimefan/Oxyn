@@ -7,20 +7,20 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:webview_all/webview_all.dart';
 import 'package:webview_all_android/webview_all_android.dart';
 
-import 'package:anifox/common/state/security_prefs_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/downloads/ui/download_options_screen.dart';
-import 'package:anifox/modules/history/state/history_provider.dart';
-import 'package:anifox/modules/playback/models/player_mode.dart';
-import 'package:anifox/streaming/catalog.dart';
-import 'package:anifox/streaming/embed_url.dart';
-import 'package:anifox/streaming/tmdb_lookup.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
+import 'package:oxyn/common/state/security_prefs_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/downloads/ui/download_options_screen.dart';
+import 'package:oxyn/modules/history/state/history_provider.dart';
+import 'package:oxyn/modules/playback/models/player_mode.dart';
+import 'package:oxyn/streaming/catalog.dart';
+import 'package:oxyn/streaming/embed_url.dart';
+import 'package:oxyn/streaming/tmdb_lookup.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
 
 /// Plays an episode through one of the bundled embed hosts.
 ///
-/// The hosts render the whole player themselves, so AniFox only supplies the
+/// The hosts render the whole player themselves, so Oxyn only supplies the
 /// deep link built from TMDB/AniList/MAL identifiers.
 class EmbedPlayerScreen extends ConsumerStatefulWidget {
   final PlayerModeOnline mode;
@@ -74,7 +74,7 @@ class _EmbedPlayerScreenState extends ConsumerState<EmbedPlayerScreen> {
     super.dispose();
   }
 
-  /// The bundled hosts render their own controls, so AniFox's chrome stays out
+  /// The bundled hosts render their own controls, so Oxyn's chrome stays out
   /// of the way and only reappears when the viewer taps the video.
   void _showTopBarTemporarily() {
     _topBarTimer?.cancel();

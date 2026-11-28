@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/modules/library/state/cloud_library_provider.dart';
-import 'package:anifox/modules/library/state/library_view_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/core/utils/responsive.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/modules/library/state/cloud_library_provider.dart';
+import 'package:oxyn/modules/library/state/library_view_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/core/utils/responsive.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class LibraryGridWidget extends ConsumerWidget {

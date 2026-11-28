@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class MediaSwitcherOverlay extends StatelessWidget {
   final TabController controller;

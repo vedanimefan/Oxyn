@@ -26,19 +26,20 @@ privately and disclosed with a release note once users can update.
 In scope:
 
 - The Flutter app in `lib/`
-- The Next.js client and API routes in `website/`
 - Credential handling, local storage and backup import/export
-- Content injection or script execution through title metadata or embeds
+- URL handling for YouTube links and deep links
+- Content injection or script execution through metadata, captions or comments
+- Dependency and build configuration issues
 
 Out of scope:
 
-- Third-party embed hosts and download providers
+- YouTube, Google or third-party service outages and API changes
 - Issues that require a modified device, rooted OS or physical access
-- Missing security headers on deployments you control
 - Denial of service through unusually large local files
+- Videos that are unavailable, region-locked or age-restricted by YouTube
 
 ## Handling secrets
 
-AniFox never ships API keys. TMDB keys are build-time or server-side values.
-Reports that include a key should redact it; rotate any key that may have been
-exposed.
+Oxyn ships no API keys and has no account system. Discord's application ID is a
+public identifier. If a report includes a secret, redact it; rotate anything
+that may have been exposed.

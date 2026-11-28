@@ -10,19 +10,19 @@ import 'package:screenshot/screenshot.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:window_manager/window_manager.dart';
 
-import 'package:anifox/modules/browse/ui/widgets/episodes_panel/episode_list_panel.dart';
-import 'package:anifox/modules/playback/models/player_mode.dart';
-import 'package:anifox/modules/playback/ui/embed_player_screen.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/ui/widgets/custom_subtitle_overlay.dart';
-import 'package:anifox/modules/playback/ui/widgets/gesture_overlay.dart';
-import 'package:anifox/modules/playback/ui/widgets/keyboard_shortcuts_sheet.dart';
-import 'package:anifox/modules/playback/ui/widgets/player_controls.dart';
-import 'package:anifox/modules/playback/ui/widgets/player_keyboard_listener.dart';
-import 'package:anifox/modules/playback/state/player_controller.dart';
-import 'package:anifox/modules/playback/state/player_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/core/services/discord_presence.dart';
+import 'package:oxyn/modules/browse/ui/widgets/episodes_panel/episode_list_panel.dart';
+import 'package:oxyn/modules/playback/models/player_mode.dart';
+import 'package:oxyn/modules/playback/ui/embed_player_screen.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/ui/widgets/custom_subtitle_overlay.dart';
+import 'package:oxyn/modules/playback/ui/widgets/gesture_overlay.dart';
+import 'package:oxyn/modules/playback/ui/widgets/keyboard_shortcuts_sheet.dart';
+import 'package:oxyn/modules/playback/ui/widgets/player_controls.dart';
+import 'package:oxyn/modules/playback/ui/widgets/player_keyboard_listener.dart';
+import 'package:oxyn/modules/playback/state/player_controller.dart';
+import 'package:oxyn/modules/playback/state/player_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/core/services/discord_presence.dart';
 
 // Main video player screen.
 class PlayerScreen extends ConsumerStatefulWidget {
@@ -152,7 +152,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen>
           title: mode.title?.trim().isNotEmpty == true
               ? mode.title!.trim()
               : 'Local video',
-          state: 'Watching on AniFox',
+          state: 'Watching on Oxyn',
         ),
       );
     }

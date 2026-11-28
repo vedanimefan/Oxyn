@@ -1,13 +1,13 @@
-import 'package:anifox/modules/browse/models/models/search_filter_options.dart';
-import 'package:anifox/core/network/auth/authenticator.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_category.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_filter_options.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_profile.dart';
-import 'package:anifox/modules/tracking/engine/tracking_service.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/content_prefs_provider.dart';
-import 'package:anifox/streaming/models/paginated_result.dart';
-import 'package:anifox/streaming/models/tracker_search_result.dart';
+import 'package:oxyn/modules/browse/models/models/search_filter_options.dart';
+import 'package:oxyn/core/network/auth/authenticator.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_category.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_filter_options.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_profile.dart';
+import 'package:oxyn/modules/tracking/engine/tracking_service.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
+import 'package:oxyn/streaming/models/paginated_result.dart';
+import 'package:oxyn/streaming/models/tracker_search_result.dart';
 
 abstract interface class RemoteTracker implements TrackingService {
   Authenticator get authenticator;

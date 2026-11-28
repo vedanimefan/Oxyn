@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/common/state/backup_provider.dart';
-import 'package:anifox/core/services/backup_service.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/state/backup_provider.dart';
+import 'package:oxyn/core/services/backup_service.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class ImportPreviewScreen extends ConsumerStatefulWidget {
   final BackupManifest manifest;
@@ -91,7 +91,7 @@ class _ImportPreviewScreenState extends ConsumerState<ImportPreviewScreen> {
                     color: colorScheme.primary,
                   ),
                   title: const Text(
-                    'AniFox Backup',
+                    'Oxyn Backup',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                   subtitle: Text(

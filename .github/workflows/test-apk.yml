@@ -48,14 +48,6 @@ jobs:
       - name: Run Flutter tests
         run: flutter test --no-pub
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Test manga API adapters
-        working-directory: server/anifox-manga-api/server
-        run: npm test
 
       - name: Build debug APKs for Android ABIs
         run: >-
@@ -65,7 +57,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: anifox-debug-apks
+          name: oxyn-debug-apks
           path: build/app/outputs/flutter-apk/app-*-debug.apk
           if-no-files-found: error
           retention-days: 14

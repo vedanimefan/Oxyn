@@ -1,6 +1,6 @@
 import 'dart:io' show Platform;
 
-import 'package:anifox/core/utils/env.dart';
+import 'package:oxyn/core/utils/env.dart';
 import 'package:dart_discord_presence/dart_discord_presence.dart';
 import 'package:flutter/services.dart';
 
@@ -11,7 +11,7 @@ class DiscordPresenceService {
   static final instance = DiscordPresenceService._();
 
   static const _androidChannel = MethodChannel(
-    'dev.itzfallenme.anifox/discord_presence',
+    'dev.arct.oxyn/discord_presence',
   );
 
   DiscordRPC? _rpc;

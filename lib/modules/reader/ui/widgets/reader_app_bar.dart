@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:anifox/modules/preferences/ui/reader_settings_screen.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/modules/preferences/ui/reader_settings_screen.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 import 'reader_theme_info.dart';
 

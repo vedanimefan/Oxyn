@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/core/utils/focus_hover_detector.dart';
-import 'package:anifox/core/utils/formatting.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_smart_image.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/core/utils/focus_hover_detector.dart';
+import 'package:oxyn/core/utils/formatting.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_smart_image.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class TvContinueCard extends StatelessWidget {
   final String title;

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/playback/state/custom_subtitle_provider.dart';
-import 'package:anifox/modules/playback/models/subtitle_prefs.dart';
-import 'package:anifox/modules/playback/state/subtitle_prefs_provider.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/utils/subtitle_parser.dart';
+import 'package:oxyn/modules/playback/state/custom_subtitle_provider.dart';
+import 'package:oxyn/modules/playback/models/subtitle_prefs.dart';
+import 'package:oxyn/modules/playback/state/subtitle_prefs_provider.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/utils/subtitle_parser.dart';
 
 class CustomSubtitleOverlay extends ConsumerWidget {
   final VideoEngine engine;

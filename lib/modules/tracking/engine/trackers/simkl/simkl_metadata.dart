@@ -1,16 +1,16 @@
-import 'package:anifox/modules/browse/models/models/search_filter_options.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_filter_options.dart';
+import 'package:oxyn/modules/browse/models/models/search_filter_options.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_filter_options.dart';
 import 'dart:io';
 
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/utils/env.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_category.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_credentials.dart';
-import 'package:anifox/common/state/content_prefs_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/models/paginated_result.dart';
-import 'package:anifox/modules/tracking/engine/base_tracker.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/utils/env.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_category.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_credentials.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/models/paginated_result.dart';
+import 'package:oxyn/modules/tracking/engine/base_tracker.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
 
 class SimklException implements Exception {
   final String message;
@@ -108,7 +108,7 @@ mixin SimklMetadata on BaseTracker implements RemoteTracker {
         url,
         queryParameters: {
           'client_id': clientId,
-          'app-name': 'AniFox',
+          'app-name': 'Oxyn',
           'app-version': '1.0',
         },
         headers: _headers,

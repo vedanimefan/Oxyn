@@ -1,19 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/network/auth/authenticator.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/modules/tracking/state/tracker_auth_provider.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_list_item.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_profile.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/base_tracker.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/engine/trackers/kitsu/kitsu_authenticator.dart';
-import 'package:anifox/modules/tracking/engine/trackers/kitsu/kitsu_metadata.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/models/tracker_search_result.dart';
+import 'package:oxyn/core/network/auth/authenticator.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/modules/tracking/state/tracker_auth_provider.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_list_item.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_profile.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/base_tracker.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/engine/trackers/kitsu/kitsu_authenticator.dart';
+import 'package:oxyn/modules/tracking/engine/trackers/kitsu/kitsu_metadata.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/models/tracker_search_result.dart';
 
 class KitsuTracker extends BaseTracker
     with KitsuMetadata

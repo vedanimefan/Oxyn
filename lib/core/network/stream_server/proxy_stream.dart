@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:anifox/core/network/http_client.dart';
+import 'package:oxyn/core/network/http_client.dart';
 
 /// Represents a generic stream that can be served via the [StreamServer].
 abstract class ProxyStream {

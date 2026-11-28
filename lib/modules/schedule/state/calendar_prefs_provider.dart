@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_source.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/storage_provider.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_source.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
 
 class CalendarPrefsState {
   final CalendarSource source;

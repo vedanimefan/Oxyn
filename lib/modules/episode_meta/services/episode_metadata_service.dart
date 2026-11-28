@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/episode_meta/models/models/episode_metadata.dart';
-import 'package:anifox/modules/episode_meta/services/anizip_metadata_client.dart';
-import 'package:anifox/modules/episode_meta/services/jikan_metadata_client.dart';
-import 'package:anifox/modules/episode_meta/services/kitsu_metadata_client.dart';
-import 'package:anifox/modules/episode_meta/services/tenrai_metadata_client.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/content_prefs_provider.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/episode_meta/models/models/episode_metadata.dart';
+import 'package:oxyn/modules/episode_meta/services/anizip_metadata_client.dart';
+import 'package:oxyn/modules/episode_meta/services/jikan_metadata_client.dart';
+import 'package:oxyn/modules/episode_meta/services/kitsu_metadata_client.dart';
+import 'package:oxyn/modules/episode_meta/services/tenrai_metadata_client.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
 
 class EpisodeMetadataService {
   final AniZipEpisodeMetadataClient _anizip;

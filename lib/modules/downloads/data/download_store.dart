@@ -7,16 +7,16 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:anifox/modules/downloads/models/download_task.dart';
+import 'package:oxyn/modules/downloads/models/download_task.dart';
 
 /// Persists download metadata as JSON next to the media files.
 ///
-/// Files live in `AniFox/downloads`: the public Downloads folder on desktop,
+/// Files live in `Oxyn/downloads`: the public Downloads folder on desktop,
 /// shared storage on Android when access is granted, and app documents
 /// elsewhere. Keeping one folder means moving it keeps downloads playable.
 class DownloadStore {
-  static const folderName = 'AniFox';
-  static const folderLabel = 'AniFox/downloads';
+  static const folderName = 'Oxyn';
+  static const folderLabel = 'Oxyn/downloads';
 
   Directory? _cachedDirectory;
 

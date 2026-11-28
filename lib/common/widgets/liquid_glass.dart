@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
-import 'package:anifox/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 
 /// Floating glass surface for navigation chrome.
 ///

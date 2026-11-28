@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_entry.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_source.dart';
-import 'package:anifox/modules/schedule/ui/widgets/calendar_airing_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/rows/horizontal_section.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_entry.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_source.dart';
+import 'package:oxyn/modules/schedule/ui/widgets/calendar_airing_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/rows/horizontal_section.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
 
 class CalendarDayRow extends StatelessWidget {
   final DateTime date;

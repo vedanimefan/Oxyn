@@ -4,11 +4,11 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/modules/browse/ui/widgets/episodes_panel/episode_tiles.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/modules/browse/ui/widgets/episodes_panel/episode_tiles.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
 
-export 'package:anifox/common/models/ui_style_enums.dart';
+export 'package:oxyn/common/models/ui_style_enums.dart';
 
 class UiPrefState {
   final MediaCardStyle cardStyle;

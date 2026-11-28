@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/modules/browse/ui/widgets/episodes_panel/episode_list_panel.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/modules/browse/ui/widgets/episodes_panel/episode_list_panel.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 
 class AppThemePreset {
   final String id;

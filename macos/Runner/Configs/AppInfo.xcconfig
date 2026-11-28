@@ -8,7 +8,7 @@
 PRODUCT_NAME = anifox
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = dev.itzfallenme.anifox
+PRODUCT_BUNDLE_IDENTIFIER = dev.arct.oxyn
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 com.itzfallenme. All rights reserved.

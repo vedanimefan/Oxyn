@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
 
 class RawConfigOverrideSheet {
   static Future<void> show({

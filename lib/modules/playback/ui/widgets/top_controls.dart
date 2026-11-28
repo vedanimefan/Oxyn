@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/utils/formatting.dart';
-import 'package:anifox/modules/playback/models/player_mode.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/ui/widgets/engine_settings_x.dart';
-import 'package:anifox/modules/playback/ui/widgets/keyboard_shortcuts_sheet.dart';
-import 'package:anifox/modules/playback/ui/widgets/media_kit/video_adjustments.dart';
-import 'package:anifox/modules/playback/ui/widgets/player_controls.dart';
-import 'package:anifox/modules/playback/state/player_controller.dart';
-import 'package:anifox/modules/playback/state/player_prefs_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/modules/preferences/ui/widgets/subtitle_settings_sheet.dart';
-import 'package:anifox/common/models/video_stream.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/core/utils/formatting.dart';
+import 'package:oxyn/modules/playback/models/player_mode.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/ui/widgets/engine_settings_x.dart';
+import 'package:oxyn/modules/playback/ui/widgets/keyboard_shortcuts_sheet.dart';
+import 'package:oxyn/modules/playback/ui/widgets/media_kit/video_adjustments.dart';
+import 'package:oxyn/modules/playback/ui/widgets/player_controls.dart';
+import 'package:oxyn/modules/playback/state/player_controller.dart';
+import 'package:oxyn/modules/playback/state/player_prefs_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/subtitle_settings_sheet.dart';
+import 'package:oxyn/common/models/video_stream.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class TopControls extends ConsumerWidget {
   final bool showControls;

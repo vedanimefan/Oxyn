@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:volume_controller/volume_controller.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/state/player_controller.dart';
-import 'package:anifox/modules/playback/state/player_prefs_provider.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/state/player_controller.dart';
+import 'package:oxyn/modules/playback/state/player_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 
 class PlayerKeyboardListener extends ConsumerStatefulWidget {
   final Widget child;

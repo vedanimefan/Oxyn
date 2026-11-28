@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/updater/models/github_release.dart';
-import 'package:anifox/modules/updater/services/update_service.dart';
-import 'package:anifox/modules/updater/ui/linux_update_widget.dart';
-import 'package:anifox/modules/updater/ui/update_ui.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/modules/updater/models/github_release.dart';
+import 'package:oxyn/modules/updater/services/update_service.dart';
+import 'package:oxyn/modules/updater/ui/linux_update_widget.dart';
+import 'package:oxyn/modules/updater/ui/update_ui.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class UpdateSettingsScreen extends ConsumerStatefulWidget {
   const UpdateSettingsScreen({super.key});

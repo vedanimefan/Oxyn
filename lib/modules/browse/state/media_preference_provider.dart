@@ -2,14 +2,14 @@
 
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/database_provider.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/browse/models/media_preference.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/streaming/utils/media_type_utils.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/database_provider.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/browse/models/media_preference.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/streaming/utils/media_type_utils.dart';
 
 const Object _sentinel = Object();
 

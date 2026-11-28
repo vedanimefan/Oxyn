@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/core/router/app_router.dart';
-import 'package:anifox/modules/browse/ui/widgets/sheets/discovery_mode_sheet.dart';
-import 'package:anifox/modules/browse/state/discovery_prefs_provider.dart';
-import 'package:anifox/modules/browse/state/discovery_tracker_error_provider.dart';
-import 'package:anifox/modules/browse/state/home_feed_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/core/router/app_router.dart';
+import 'package:oxyn/modules/browse/ui/widgets/sheets/discovery_mode_sheet.dart';
+import 'package:oxyn/modules/browse/state/discovery_prefs_provider.dart';
+import 'package:oxyn/modules/browse/state/discovery_tracker_error_provider.dart';
+import 'package:oxyn/modules/browse/state/home_feed_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
 
 class TrackerErrorSheet extends ConsumerWidget {
   final TrackerType? failedTracker;

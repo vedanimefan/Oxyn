@@ -1,13 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:anifox/common/widgets/app_logo.dart';
+import 'package:oxyn/common/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class GithubContributor {
@@ -75,7 +75,7 @@ class AboutScreen extends ConsumerWidget {
               const AppLogo(size: 120),
               const SizedBox(height: 16),
               Text(
-                'AniFox',
+                'Oxyn',
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),

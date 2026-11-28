@@ -1,17 +1,17 @@
 import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/state/episodes_provider.dart';
-import 'package:anifox/modules/browse/state/matched_media_provider.dart';
-import 'package:anifox/modules/browse/state/media_preference_provider.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/playback/models/player_mode.dart';
-import 'package:anifox/modules/reader/models/reader_mode.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/catalog.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/state/episodes_provider.dart';
+import 'package:oxyn/modules/browse/state/matched_media_provider.dart';
+import 'package:oxyn/modules/browse/state/media_preference_provider.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/playback/models/player_mode.dart';
+import 'package:oxyn/modules/reader/models/reader_mode.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/catalog.dart';
 
 final continueHistoryResolverProvider = Provider(
   (ref) => ContinueHistoryResolver(ref),

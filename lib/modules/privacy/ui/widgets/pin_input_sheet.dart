@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/services/security_service.dart';
-import 'package:anifox/modules/privacy/ui/widgets/pin_dots_indicator.dart';
-import 'package:anifox/modules/privacy/ui/widgets/pin_keypad.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
+import 'package:oxyn/core/services/security_service.dart';
+import 'package:oxyn/modules/privacy/ui/widgets/pin_dots_indicator.dart';
+import 'package:oxyn/modules/privacy/ui/widgets/pin_keypad.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
 
 enum PinFlowType { setup, change, verify, remove }
 

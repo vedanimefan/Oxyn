@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/modules/playback/models/player_mode.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/ui/widgets/bottom_controls.dart';
-import 'package:anifox/modules/playback/ui/widgets/center_controls.dart';
-import 'package:anifox/modules/playback/ui/widgets/top_controls.dart';
-import 'package:anifox/modules/playback/state/player_controller.dart';
+import 'package:oxyn/modules/playback/models/player_mode.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/ui/widgets/bottom_controls.dart';
+import 'package:oxyn/modules/playback/ui/widgets/center_controls.dart';
+import 'package:oxyn/modules/playback/ui/widgets/top_controls.dart';
+import 'package:oxyn/modules/playback/state/player_controller.dart';
 
 /// Main player controls overlay that describes layout/composition and state delivery.
 ///

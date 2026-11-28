@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_home_screen.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_library_screen.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_search_screen.dart';
-import 'package:anifox/modules/tv/ui/tv_scale.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_nav_bar.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_home_screen.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_library_screen.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_search_screen.dart';
+import 'package:oxyn/modules/tv/ui/tv_scale.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_nav_bar.dart';
 
 class TvShell extends ConsumerStatefulWidget {
   final StatefulNavigationShell? navigationShell;

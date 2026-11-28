@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/sources/manga_api_source.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/sources/manga_api_source.dart';
 
-/// The four streaming backends bundled with AniFox.
+/// The four streaming backends bundled with Oxyn.
 ///
 /// Browsing, details and tracking data always come from TMDB, AniList or
 /// MyAnimeList. These hosts are only responsible for playback.

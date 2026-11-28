@@ -5,17 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/state/episodes_provider.dart';
-import 'package:anifox/modules/reader/models/reader_mode.dart';
-import 'package:anifox/modules/reader/state/preferred_scanlator_provider.dart';
-import 'package:anifox/modules/reader/state/reader_prefs_provider.dart';
-import 'package:anifox/modules/reader/state/reader_provider.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/streaming/models/chapter_page.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/state/episodes_provider.dart';
+import 'package:oxyn/modules/reader/models/reader_mode.dart';
+import 'package:oxyn/modules/reader/state/preferred_scanlator_provider.dart';
+import 'package:oxyn/modules/reader/state/reader_prefs_provider.dart';
+import 'package:oxyn/modules/reader/state/reader_provider.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/streaming/models/chapter_page.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
 
 import 'widgets/chapters_bottom_sheet.dart';
 import 'widgets/reader_app_bar.dart';

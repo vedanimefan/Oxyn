@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:anifox/modules/updater/models/github_release.dart';
-import 'package:anifox/modules/updater/services/update_service.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/modules/updater/models/github_release.dart';
+import 'package:oxyn/modules/updater/services/update_service.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class LinuxUpdateWidget extends StatefulWidget {
   final GitHubRelease? release;
@@ -204,12 +204,12 @@ class _LinuxUpdateWidgetState extends State<LinuxUpdateWidget> {
             _addLog('[*] Extracting update bundle...');
           } else if (step == 4) {
             _statusMessage = 'Updating executable symlink...';
-            _addLog('[*] Symlinking AniFox executable...');
+            _addLog('[*] Symlinking Oxyn executable...');
           } else if (step >= 5) {
             timer.cancel();
             _isUpdating = false;
             _updateSuccess = true;
-            _statusMessage = 'Update complete! Restart AniFox to apply.';
+            _statusMessage = 'Update complete! Restart Oxyn to apply.';
             _addLog('[+] Update finished successfully. Ready to restart.');
           }
         });
@@ -272,7 +272,7 @@ class _LinuxUpdateWidgetState extends State<LinuxUpdateWidget> {
           _isUpdating = false;
           _downloadProgress = 1.0;
           _updateSuccess = true;
-          _statusMessage = 'Update complete! Restart AniFox to apply.';
+          _statusMessage = 'Update complete! Restart Oxyn to apply.';
         });
         _addLog('[+] Installation complete. Ready to restart.');
       } else {
@@ -346,7 +346,7 @@ class _LinuxUpdateWidgetState extends State<LinuxUpdateWidget> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            '[Preview Mode] On Linux, this launches the updated AniFox binary and exits the current process.',
+            '[Preview Mode] On Linux, this launches the updated Oxyn binary and exits the current process.',
           ),
         ),
       );
@@ -355,7 +355,7 @@ class _LinuxUpdateWidgetState extends State<LinuxUpdateWidget> {
 
     final home = Platform.environment['HOME'] ?? '';
     final binPath = '$home/.local/bin/anifox';
-    final installBinPath = '$home/.local/share/AniFox/anifox';
+    final installBinPath = '$home/.local/share/Oxyn/anifox';
 
     String targetExe = Platform.resolvedExecutable;
     if (File(binPath).existsSync()) {
@@ -372,7 +372,7 @@ class _LinuxUpdateWidgetState extends State<LinuxUpdateWidget> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Failed to auto-restart: $e. Reopen AniFox manually.',
+              'Failed to auto-restart: $e. Reopen Oxyn manually.',
             ),
             backgroundColor: Colors.red,
           ),
@@ -399,7 +399,7 @@ class _LinuxUpdateWidgetState extends State<LinuxUpdateWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'AniFox ${widget.release?.tagName ?? 'Linux Update'}',
+                    'Oxyn ${widget.release?.tagName ?? 'Linux Update'}',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
@@ -500,7 +500,7 @@ class _LinuxUpdateWidgetState extends State<LinuxUpdateWidget> {
           FilledButton.icon(
             onPressed: _restartApp,
             icon: const Icon(Icons.restart_alt_rounded),
-            label: const Text('Restart AniFox'),
+            label: const Text('Restart Oxyn'),
           ),
         ] else if (_hasError) ...[
           FilledButton.icon(

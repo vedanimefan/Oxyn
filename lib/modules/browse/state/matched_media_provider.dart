@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/state/media_preference_provider.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/sources/manga_api_source.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/state/media_preference_provider.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/sources/manga_api_source.dart';
 
 class MatchedMedia {
   final String id;

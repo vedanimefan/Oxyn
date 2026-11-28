@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "itzfallenme" "\0"
-            VALUE "FileDescription", "AniFox" "\0"
+            VALUE "FileDescription", "Oxyn" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "AniFox" "\0"
+            VALUE "InternalName", "Oxyn" "\0"
             VALUE "LegalCopyright", "Copyright © 2026" "\0"
-            VALUE "OriginalFilename", "anifox.exe" "\0"
-            VALUE "ProductName", "AniFox" "\0"
+            VALUE "OriginalFilename", "oxyn.exe" "\0"
+            VALUE "ProductName", "Oxyn" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -1,15 +1,15 @@
 import 'dart:async';
-import 'package:anifox/common/state/content_prefs_provider.dart';
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/modules/tracking/models/isar_tracker_link.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/state/tracker_link_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/streaming/models/tracker_search_result.dart';
+import 'package:oxyn/modules/tracking/models/isar_tracker_link.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/state/tracker_link_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/streaming/models/tracker_search_result.dart';
 
 class LinkTrackerSheet extends ConsumerStatefulWidget {
   final String primaryMediaId;

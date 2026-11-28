@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/playback/models/aniskip_prefs.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/models/aniskip_prefs.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
 
 class ProgressBar extends ConsumerWidget {
   final List<AniSkipStamp> aniSkips;

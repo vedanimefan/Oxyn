@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/common/models/app_theme_preset.dart';
-import 'package:anifox/common/models/built_in_presets.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/models/app_theme_preset.dart';
+import 'package:oxyn/common/models/built_in_presets.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 
 class PresetState {
   final List<AppThemePreset> customPresets;

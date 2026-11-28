@@ -1,15 +1,15 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/utils/focus_hover_detector.dart';
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/state/media_preference_provider.dart';
+import 'package:oxyn/core/utils/focus_hover_detector.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/state/media_preference_provider.dart';
 
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/utils/media_type_utils.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/utils/media_type_utils.dart';
 
 class TvSourceDialog {
   static Future<void> show(

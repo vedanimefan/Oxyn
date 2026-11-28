@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_category.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_category.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 enum HomeSectionType { discovery, continueMedia, libraryStatus }
 

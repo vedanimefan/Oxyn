@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/common/models/video_stream.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/common/models/video_stream.dart';
 import 'package:better_player_plus/better_player_plus.dart';
-import 'package:anifox/modules/playback/state/better_player_prefs_provider.dart';
+import 'package:oxyn/modules/playback/state/better_player_prefs_provider.dart';
 
 class BetterPlayerEngine implements VideoEngine {
   static final _log = AppLogger.scope('BetterPlayerEngine');

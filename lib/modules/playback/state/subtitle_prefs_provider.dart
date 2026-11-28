@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/modules/playback/models/subtitle_prefs.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/modules/playback/models/subtitle_prefs.dart';
 
 class SubtitlePrefsNotifier extends Notifier<SubtitlePrefs> {
   static const _key = 'subtitle_prefs';

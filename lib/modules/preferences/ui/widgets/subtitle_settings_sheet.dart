@@ -1,11 +1,11 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/utils/responsive.dart';
-import 'package:anifox/modules/playback/models/subtitle_prefs.dart';
-import 'package:anifox/modules/playback/state/subtitle_prefs_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/core/utils/responsive.dart';
+import 'package:oxyn/modules/playback/models/subtitle_prefs.dart';
+import 'package:oxyn/modules/playback/state/subtitle_prefs_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class SubtitleSettingsSheet extends ConsumerStatefulWidget {
   const SubtitleSettingsSheet({super.key});

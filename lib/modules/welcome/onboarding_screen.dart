@@ -1,30 +1,30 @@
 import 'dart:io';
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/foundation.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/common/widgets/app_logo.dart';
+import 'package:oxyn/common/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:collection/collection.dart';
-import 'package:anifox/modules/browse/models/models/home_section.dart';
-import 'package:anifox/modules/browse/state/home_layout_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_category.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_auth_provider.dart';
-import 'package:anifox/modules/welcome/onboarding_provider.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/common/widgets/permission_sheet.dart';
-import 'package:anifox/common/widgets/svg_icon.dart';
+import 'package:oxyn/modules/browse/models/models/home_section.dart';
+import 'package:oxyn/modules/browse/state/home_layout_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_category.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_auth_provider.dart';
+import 'package:oxyn/modules/welcome/onboarding_provider.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/common/widgets/permission_sheet.dart';
+import 'package:oxyn/common/widgets/svg_icon.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/continue/continue_card_layout.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/continue/continue_card_layout.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 
 enum _CardTarget { browse, watching, reading }
 
@@ -208,7 +208,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _buildWelcomePage(ThemeData theme, ColorScheme cs) {
     return _buildPageLayout(
-      title: 'Welcome to AniFox',
+      title: 'Welcome to Oxyn',
       description:
           'Your premium, ad-free gateway to discovering and tracking the best anime and manga.',
       customIcon: const AppLogo(size: 110),
@@ -1163,7 +1163,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               permission: Permission.notification,
               title: 'Allow Notifications',
               description:
-                  'AniFox needs notification access to keep you updated.',
+                  'Oxyn needs notification access to keep you updated.',
               rationale:
                   'This allows the app to show background download progress and notify you when new episodes of your tracked anime are released.',
             );
@@ -1175,7 +1175,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 permission: Permission.scheduleExactAlarm,
                 title: 'Exact Alarms',
                 description:
-                    'Allow AniFox to schedule precise notifications for release reminders.',
+                    'Allow Oxyn to schedule precise notifications for release reminders.',
                 rationale:
                     'Android restricts background tasks. Exact alarm permission ensures you receive notifications at the exact minute an episode airs, rather than hours later.',
               );

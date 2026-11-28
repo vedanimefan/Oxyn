@@ -1,8 +1,8 @@
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_entry.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_source.dart';
-import 'package:anifox/modules/schedule/models/services/calendar_service.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_entry.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_source.dart';
+import 'package:oxyn/modules/schedule/models/services/calendar_service.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class KitsuCalendarService implements CalendarService {
   final HTTP _http;

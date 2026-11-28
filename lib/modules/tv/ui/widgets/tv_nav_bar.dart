@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/core/utils/focus_hover_detector.dart';
-import 'package:anifox/modules/browse/ui/widgets/sheets/discovery_mode_sheet.dart';
-import 'package:anifox/modules/browse/state/discovery_prefs_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/ui/widgets/tracker_profile_sheet.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/widgets/tracker_avatar.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/core/utils/focus_hover_detector.dart';
+import 'package:oxyn/modules/browse/ui/widgets/sheets/discovery_mode_sheet.dart';
+import 'package:oxyn/modules/browse/state/discovery_prefs_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/ui/widgets/tracker_profile_sheet.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/widgets/tracker_avatar.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
 
 class TvNavBar extends StatelessWidget {
   final int selectedIndex;
@@ -31,7 +31,7 @@ class TvNavBar extends StatelessWidget {
         child: Row(
           children: [
             const Text(
-              'AniFox TV',
+              'Oxyn TV',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
             const SizedBox(width: 32),

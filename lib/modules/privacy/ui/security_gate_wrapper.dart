@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/privacy/ui/app_lock_screen.dart';
-import 'package:anifox/common/state/app_lock_provider.dart';
+import 'package:oxyn/modules/privacy/ui/app_lock_screen.dart';
+import 'package:oxyn/common/state/app_lock_provider.dart';
 
 class SecurityGateWrapper extends ConsumerStatefulWidget {
   final Widget child;

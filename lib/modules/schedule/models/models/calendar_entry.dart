@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_source.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_source.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class CalendarEntry {
   final String id;

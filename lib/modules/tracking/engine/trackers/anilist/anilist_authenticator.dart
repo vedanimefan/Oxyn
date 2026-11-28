@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
-import 'package:anifox/core/network/auth/authenticator.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/core/utils/env.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_auth_mode.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_credentials.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/core/network/auth/authenticator.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/core/utils/env.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_auth_mode.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_credentials.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
 
 class AnilistAuthenticator implements Authenticator {
   final TrackerCredentials? customCredentials;

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/modules/episode_meta/services/anizip_metadata_client.dart';
-import 'package:anifox/modules/episode_meta/services/episode_metadata_service.dart';
-import 'package:anifox/modules/episode_meta/services/jikan_metadata_client.dart';
-import 'package:anifox/modules/episode_meta/services/kitsu_metadata_client.dart';
-import 'package:anifox/modules/episode_meta/services/tenrai_metadata_client.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/modules/episode_meta/services/anizip_metadata_client.dart';
+import 'package:oxyn/modules/episode_meta/services/episode_metadata_service.dart';
+import 'package:oxyn/modules/episode_meta/services/jikan_metadata_client.dart';
+import 'package:oxyn/modules/episode_meta/services/kitsu_metadata_client.dart';
+import 'package:oxyn/modules/episode_meta/services/tenrai_metadata_client.dart';
 
 final anizipMetadataProvider = Provider<AniZipEpisodeMetadataClient>((ref) {
   final http = ref.watch(httpClientProvider);

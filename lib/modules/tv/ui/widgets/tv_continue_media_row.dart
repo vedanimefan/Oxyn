@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/browse/ui/widgets/continue/continue_media_mixin.dart';
-import 'package:anifox/modules/browse/ui/widgets/rows/horizontal_section.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/history/state/continue_history_resolver.dart';
-import 'package:anifox/modules/history/state/history_provider.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_home_screen.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_continue_card.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/modules/browse/ui/widgets/continue/continue_media_mixin.dart';
+import 'package:oxyn/modules/browse/ui/widgets/rows/horizontal_section.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/history/state/continue_history_resolver.dart';
+import 'package:oxyn/modules/history/state/history_provider.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_home_screen.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_continue_card.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class TvContinueMediaRow extends ConsumerStatefulWidget {
   final String title;

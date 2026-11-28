@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:anifox/core/utils/env.dart';
+import 'package:oxyn/core/utils/env.dart';
 
 /// TMDB API key supplied at build time.
 ///

@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/ui/widgets/sheets/manual_tracker_match_sheet.dart';
-import 'package:anifox/modules/browse/state/discovery_prefs_provider.dart';
-import 'package:anifox/modules/browse/state/media_preference_provider.dart';
-import 'package:anifox/modules/alerts/models/models/airing_schedule.dart';
-import 'package:anifox/modules/alerts/models/models/notification_subscription.dart';
-import 'package:anifox/modules/alerts/state/airing_data_repository_provider.dart';
-import 'package:anifox/modules/alerts/state/notification_subscriptions_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/ui/widgets/sheets/manual_tracker_match_sheet.dart';
+import 'package:oxyn/modules/browse/state/discovery_prefs_provider.dart';
+import 'package:oxyn/modules/browse/state/media_preference_provider.dart';
+import 'package:oxyn/modules/alerts/models/models/airing_schedule.dart';
+import 'package:oxyn/modules/alerts/models/models/notification_subscription.dart';
+import 'package:oxyn/modules/alerts/state/airing_data_repository_provider.dart';
+import 'package:oxyn/modules/alerts/state/notification_subscriptions_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 final _sheetScheduleProvider = FutureProvider.autoDispose
     .family<List<AiringSchedule>, UnifiedMedia>((ref, media) async {

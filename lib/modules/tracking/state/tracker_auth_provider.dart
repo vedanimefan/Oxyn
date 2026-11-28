@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:anifox/core/network/secure_storage.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/engine/tracking_service.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/common/state/storage_provider.dart';
+import 'package:oxyn/core/network/secure_storage.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/engine/tracking_service.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
 
 class AuthLoadingTrackerNotifier extends Notifier<TrackerType?> {
   @override

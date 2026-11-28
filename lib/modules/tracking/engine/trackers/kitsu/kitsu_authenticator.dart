@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/core/network/auth/authenticator.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/router/app_router.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
+import 'package:oxyn/core/network/auth/authenticator.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/router/app_router.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
 
 class KitsuAuthenticator implements Authenticator {
   @override

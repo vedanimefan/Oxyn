@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/smart_image.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/modules/browse/data/tmdb_api.dart';
-import 'package:anifox/modules/browse/state/media_feed_provider.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/rows/horizontal_section.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/modules/browse/data/tmdb_api.dart';
+import 'package:oxyn/modules/browse/state/media_feed_provider.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/rows/horizontal_section.dart';
 
 /// Website-style feed for Movies, TV and Anime.
 ///

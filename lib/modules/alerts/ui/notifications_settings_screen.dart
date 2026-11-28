@@ -1,9 +1,9 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/alerts/models/models/notification_subscription.dart';
-import 'package:anifox/modules/alerts/state/notification_subscriptions_provider.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/modules/alerts/models/models/notification_subscription.dart';
+import 'package:oxyn/modules/alerts/state/notification_subscriptions_provider.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class NotificationsSettingsScreen extends ConsumerWidget {
   const NotificationsSettingsScreen({super.key});

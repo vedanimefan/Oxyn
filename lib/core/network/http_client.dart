@@ -4,12 +4,12 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rhttp/rhttp.dart' as rhttp;
-import 'package:anifox/core/caching/cache_manager.dart';
-import 'package:anifox/core/caching/models/cache_entry.dart';
-import 'package:anifox/core/network/doh/doh_resolver.dart';
-import 'package:anifox/core/network/session_manager.dart';
-import 'package:anifox/core/network/network_config.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/caching/cache_manager.dart';
+import 'package:oxyn/core/caching/models/cache_entry.dart';
+import 'package:oxyn/core/network/doh/doh_resolver.dart';
+import 'package:oxyn/core/network/session_manager.dart';
+import 'package:oxyn/core/network/network_config.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 
 class HttpResponse {
   final int statusCode;

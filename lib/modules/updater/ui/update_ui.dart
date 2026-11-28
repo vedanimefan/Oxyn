@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:anifox/modules/updater/models/github_release.dart';
-import 'package:anifox/modules/updater/ui/android_update_widget.dart';
-import 'package:anifox/modules/updater/ui/linux_update_widget.dart';
-import 'package:anifox/modules/updater/ui/windows_update_widget.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/modules/updater/models/github_release.dart';
+import 'package:oxyn/modules/updater/ui/android_update_widget.dart';
+import 'package:oxyn/modules/updater/ui/linux_update_widget.dart';
+import 'package:oxyn/modules/updater/ui/windows_update_widget.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class UpdateUI {
   static String _formatDate(DateTime dt) {

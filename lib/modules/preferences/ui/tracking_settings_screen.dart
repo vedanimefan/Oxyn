@@ -1,21 +1,21 @@
 import 'dart:io';
 
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/tracking/state/tracker_auth_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_auth_mode.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/modules/tracking/ui/widgets/tracker_profile_sheet.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/tracker_avatar.dart';
-import 'package:anifox/core/utils/env.dart';
+import 'package:oxyn/modules/tracking/state/tracker_auth_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_auth_mode.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/modules/tracking/ui/widgets/tracker_profile_sheet.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/widgets/tracker_avatar.dart';
+import 'package:oxyn/core/utils/env.dart';
 
 class TrackingSettingsScreen extends ConsumerStatefulWidget {
   const TrackingSettingsScreen({super.key});
@@ -292,7 +292,7 @@ class _TrackingSettingsScreenState
 
                           Text(
                             'Normally you need to manually link anime and manga to your trackers. '
-                            'With Auto-Link Trackers enabled, AniFox automatically creates mappings with your active trackers whenever matching IDs are found.',
+                            'With Auto-Link Trackers enabled, Oxyn automatically creates mappings with your active trackers whenever matching IDs are found.',
                             style: textTheme.bodyMedium,
                           ),
 

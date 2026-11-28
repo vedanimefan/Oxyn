@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:anifox/modules/reader/state/reader_prefs_provider.dart';
-import 'package:anifox/streaming/models/chapter_page.dart';
+import 'package:oxyn/modules/reader/state/reader_prefs_provider.dart';
+import 'package:oxyn/streaming/models/chapter_page.dart';
 
 import 'reader_image.dart';
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/modules/preferences/ui/widgets/ui_settings_sheets.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/ui_settings_sheets.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class UiSettingsScreen extends ConsumerWidget {
   const UiSettingsScreen({super.key});

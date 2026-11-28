@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 
 import 'hls_stream.dart';
 

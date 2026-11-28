@@ -1,7 +1,7 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class CardThumbnail extends StatelessWidget {
   final UnifiedMedia media;

@@ -1,12 +1,12 @@
 import 'dart:ui';
 
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/core/utils/formatting.dart';
-import 'package:anifox/core/utils/image_headers.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/core/utils/formatting.dart';
+import 'package:oxyn/core/utils/image_headers.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 enum EpisodeViewMode {
   classic("Classic"),

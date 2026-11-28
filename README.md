@@ -1,65 +1,92 @@
-# AniFox
+# Oxyn
 
 <p align="center">
-  <img src="assets/images/app_logo.png" width="160" alt="AniFox logo" />
+  <img src="assets/images/app_logo.png" width="160" alt="Oxyn logo" />
 </p>
 
 <p align="center">
-  A free client for anime, movies, TV shows and manga — built with
-  Flutter for Android, iOS, macOS, Windows and Linux, plus a Next.js web client.
+  A beautiful, privacy-first YouTube client for Android, iOS, Windows, macOS and Linux.
   <br />
-  Built by <a href="https://github.com/ItzFallenMe">ItzFallenMe</a>.
+  Built with Flutter by
+  <a href="https://github.com/Arct-Developments">Arct-Developments</a>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ItzFallenMe/AniFox/actions/workflows/test-apk.yml"><img alt="Test APK" src="https://github.com/ItzFallenMe/AniFox/actions/workflows/test-apk.yml/badge.svg" /></a>
-  <a href="https://github.com/ItzFallenMe/AniFox/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/ItzFallenMe/AniFox?label=release" /></a>
-  <a href="https://github.com/ItzFallenMe/AniFox/releases"><img alt="Total app downloads" src="https://img.shields.io/github/downloads/ItzFallenMe/AniFox/total?label=app%20downloads" /></a>
+  <a href="https://github.com/Arct-Developments/Oxyn/actions/workflows/test-apk.yml"><img alt="Build" src="https://github.com/Arct-Developments/Oxyn/actions/workflows/test-apk.yml/badge.svg" /></a>
+  <a href="https://github.com/Arct-Developments/Oxyn/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Arct-Developments/Oxyn?label=release" /></a>
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-orange" /></a>
 </p>
 
-## What AniFox is
+## What Oxyn is
 
-AniFox is one project with Flutter clients, a Next.js web client, and a shared
-API hosted by the web app. The API provides MangaDex catalog/reader data and
-validated links to third-party streaming and download providers. AniFox does not
-proxy streaming or download media.
+Oxyn is an unofficial YouTube client. It talks to YouTube's public InnerTube
+endpoints directly, so there is no account, no API key and no middleman server.
+Your subscriptions, history, playlists and settings stay on your device and can
+be exported or imported at any time.
 
-The repository contains two clients and the manga API they share:
+Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 
-| Part | Path | Stack |
+## Features
+
+### Watch
+
+- Native playback with `media_kit` (MPV), including fullscreen, speed control,
+  captions, volume/brightness gestures and picture-in-picture where supported.
+- Chapters, description, related videos, comments and comment replies.
+- SponsorBlock segment skipping (intro, outro, sponsor, self-promo, interaction,
+  music and filler), configurable per category.
+- DeArrow titles and thumbnails, and Return YouTube Dislike counts.
+- Autoplay, resume position, watch history and a queue.
+- Background audio on Android and iOS.
+
+### Browse
+
+- Home feed built from curated topics, plus trending and topic rails.
+- Search with YouTube filters (type, duration, upload date, sort order), search
+  history and live suggestions.
+- Channels with videos, shorts and playlists; dedicated Shorts player.
+- Playlists and locally created playlists.
+
+### Library
+
+- Watch later, liked videos, subscriptions, history and local playlists.
+- Follow channels locally without a Google account.
+- Import and export the local library as JSON.
+
+### Make it yours
+
+- Material 3 themes, dynamic colour, AMOLED black, custom accents and colour
+  presets.
+- Adjustable corner roundness, UI scale, card style, density and navigation
+  style.
+- Home layout, header style, poster/card variants, thumbnail quality and
+  reduced-motion options.
+- Optional Discord Rich Presence on Android and desktop.
+
+## Platform support
+
+| Platform | Status | Notes |
 | --- | --- | --- |
-| Flutter app | `lib/` | Flutter, Riverpod, Material 3 |
-| Web client and landing page | `website/` | Next.js, TypeScript, Tailwind |
-| Shared API and website | `website/app/api/` | Next.js routes deployed with the web client |
-| Manga source adapters | `server/anifox-manga-api/server/` | Node-compatible modules bundled into the web API |
+| Android | Supported | Native playback, background audio, Discord RPC |
+| iOS | Supported | iOS 15+, background audio; requires Xcode and signing to install |
+| Windows | Supported | Desktop Discord RPC, window management |
+| macOS | Supported | Desktop Discord RPC |
+| Linux | Supported | Flatpak packaging, desktop Discord RPC |
 
-## Highlights
+## Limitations
 
-- **Metadata-first browsing** — trending, popular, top-rated and upcoming lists
-  for movies, TV and anime, with search across all three.
-- **Bundled stream hosts** — the shared `/api/stream` route validates requests
-  and redirects to four built-in embed servers (Vidly, VidBolt, Vidy, EmbedWave).
-- **Library and tracking** — keep a local library and sync progress with AniList,
-  MyAnimeList, Kitsu and Simkl.
-- **Continue watching and reading** — keep local anime episode and manga page
-  history. Embedded video hosts do not expose playback timestamps, so the app can
-  remember the selected episode but cannot resume its exact position.
-- **Provider-backed downloads** — when `DOWNLOAD_PROVIDER_URL` is configured,
-  the website lists available provider links and the Flutter app can save
-  supported media for offline playback in `AniFox/downloads`.
-- **Personalisation** — colour schemes, dynamic colour, AMOLED black, home
-  layout, header and navigation styles, UI scale, card density and a TV layout.
-- **Local-first data** — library, history and settings stay on device and can be
-  exported or restored.
-- **Manga reader** — MangaDex catalog and chapter reader, restricted to titles
-  MangaDex explicitly rates Safe.
-- **Discord Rich Presence** — Android uses Discord's Social SDK RPC service;
-  Windows, macOS and Linux use desktop RPC. Configure `DISCORD_APPLICATION_ID`
-  in the root `.env`. iOS and web integrations are not implemented; see
-  [Discord notes](docs/DISCORD_RICH_PRESENCE.md).
-- **No AniFox account required.** Third-party playback providers may show their
-  own ads and have their own availability and policies.
+These are deliberate, documented limits rather than hidden bugs:
+
+- **No Google sign-in.** The home feed is curated rather than personalised, and
+  account-only features (your subscriptions from YouTube, private playlists)
+  are unavailable.
+- **360p native playback.** Oxyn requests muxed streams so video and audio play
+  from one URL. YouTube currently serves those at 360p; higher resolutions need
+  separate audio/video streams and a merging pipeline, which is not implemented.
+- **No downloads.** Offline saving is not offered.
+- **Unofficial API.** InnerTube is not a public, stable API. YouTube can change
+  it at any time, and some videos, regions or age-restricted content may not
+  play.
 
 ## Getting started
 
@@ -67,240 +94,119 @@ Requirements:
 
 - Flutter `3.44.0` (pinned in `.fvmrc`; `fvm flutter` works too)
 - Dart `3.9.x` or newer
-- Node.js `22+` for the website and Cloudflare Worker tooling
-- Toolchains for the platforms you build
+- Platform toolchains for the targets you build
+- For iOS: macOS with Xcode 16 or newer and CocoaPods
 
 ```bash
-cp .env.example .env
-npm install --prefix website
 flutter pub get
-npm run web:dev
+flutter run
 ```
 
-For Flutter commands, use the root wrapper to forward `.env` values as build
-defines:
+Builds:
 
 ```bash
-npm run flutter -- run
+flutter build apk --release          # Android APK
+flutter build appbundle --release    # Play Store bundle
+flutter build ios --release          # iOS (needs signing; add --no-codesign to verify)
+flutter build macos --release
+flutter build windows --release
+flutter build linux --release
 ```
 
-For an Android emulator, set `ANIFOX_API_URL=http://10.0.2.2:3000` in `.env`.
+### iOS
 
-Anime works without any keys. Movies and TV need a free TMDB API key for title
-matching. Add it to the root `.env` (never commit that file); the wrapper passes
-it only to Flutter build/run commands:
+The iOS target requires iOS 15 or newer. Before the first build:
 
 ```bash
-# In the root .env file:
-TMDB_API_KEY=your-tmdb-key
-
-# In your shell:
-npm run flutter -- run
+cd ios && pod install && cd ..
 ```
 
-### Build-time configuration
+Open `ios/Runner.xcworkspace` in Xcode and set your signing team. Background
+audio is enabled through `UIBackgroundModes` and an `.playback` audio session.
+The unsigned CI artifact is a compile verification only; installing on a device
+or distributing through TestFlight/App Store needs Apple signing credentials.
 
-| Define | Required | Purpose |
-| --- | --- | --- |
-| `TMDB_API_KEY` | For movies and TV | TMDB metadata and ID matching |
-| `ANIFOX_API_URL` | App clients | Root URL of the website deployment that hosts `/api` |
-| `DOWNLOAD_PROVIDER_URL` | Server-side | Licensed provider origin; never bundled into clients |
-| `DISCORD_APPLICATION_ID` | Optional | Discord application ID for Android and desktop Rich Presence |
+### Configuration
+
+Oxyn needs no API keys. The only optional value is a Discord application ID for
+Rich Presence:
 
 ```bash
-npm run flutter -- build apk --release
+flutter run --dart-define=DISCORD_APPLICATION_ID=your-application-id
 ```
 
-The wrapper reads the root `.env` and forwards client defines. Server-only
-values such as `DOWNLOAD_PROVIDER_URL` are not embedded in the app.
+Copy `.env.example` to `.env` if you prefer, then pass the same values with
+`--dart-define`. Never commit a populated `.env`.
 
-### Downloads
-
-AniFox ships no download source. Set `DOWNLOAD_PROVIDER_URL` only to a provider
-you are authorized to use. Keep it in the root `.env` locally or as a server-side
-web-host variable. Clients retrieve provider choices through the same-origin
-`/api/download-links` route. The website presents the choices; the app downloads
-the selected file into its offline library at `AniFox/downloads`:
-
-| Platform | Folder |
-| --- | --- |
-| Windows, macOS, Linux | `Downloads/AniFox/downloads` |
-| Android | `AniFox/downloads` on shared storage when file access is granted; otherwise the app's private `AniFox/downloads` |
-| iOS | `AniFox/downloads` inside the app's documents |
-
-The provider uses these title routes:
-
-```
-/movie/{tmdbId}
-/tv/{tmdbId}/{season}/{episode}
-/anime/{anilistId}/{episode}
-```
-
-The provider authorises the request by allowed domain; add your AniFox website
-domain to its allowlist. The provider serves the files directly; AniFox does not
-proxy them.
-
-### Builds
-
-```bash
-npm run flutter -- build apk --release                         # Android
-npm run flutter -- build appbundle --release                   # Play Store bundle
-npm run flutter -- build ios --release --no-codesign            # iOS verification
-npm run flutter -- build macos --release                       # macOS
-npm run flutter -- build windows --release                     # Windows
-npm run flutter -- build linux --release                       # Linux app bundle
-```
-
-Tagging `vMAJOR.MINOR.PATCH` publishes Android APKs for `arm64-v8a`,
-`armeabi-v7a` and `x86_64`, a universal APK, a Play Store app bundle, and
-Windows, Linux and macOS packages, plus a `SHA256SUMS.txt` checksum list. The
-Linux release is a Flatpak bundle for x86_64; install it with
-`flatpak install --user --bundle anifox-vX.Y.Z-linux-x64.flatpak`. Flatpak
-installs the GNOME runtime (including GTK and WebKitGTK) automatically on first
-install, so no distro-specific development or runtime packages are needed.
-The iOS target is compiled as an unsigned verification artifact; an installable
-iOS release still requires Apple signing and provisioning credentials. iOS 15
-or newer is required by the Liquid Glass widgets dependency.
-
-Display names, bundle identifiers and icons live in `package_rename_config.yaml`
-and `flutter_launcher_icons.yaml`. After changing the logo:
-
-```bash
-dart run flutter_launcher_icons
-```
-
-## Web client
-
-`website/` contains the landing page at `/`, the streaming client at `/home`, and
-the shared API routes used by both clients.
-
-```bash
-npm install --prefix website
-npm run web:dev
-```
-
-Open <http://localhost:3000> for the landing page, <http://localhost:3000/home>
-for the client. Website environment variables:
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `TMDB_API_KEY` | For movies and TV | Server-side TMDB proxy; Flutter also receives a build define |
-| `DOWNLOAD_PROVIDER_URL` | For downloads | Server-side licensed provider origin |
-| `ANIFOX_API_URL` | Flutter app | Web deployment origin; website routes use their own origin |
-| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical website origin for page metadata |
-| `DISCORD_APPLICATION_ID` | Optional | Public application ID for Android and desktop Rich Presence |
-| `MANGADEX_API_URL` | Optional | MangaDex API mirror |
-
-Deploy the website and shared API together; they must share one origin. See the
-[free hosting guide](docs/HOSTING.md) for Cloudflare Workers, Vercel, Netlify,
-and Render setup.
-
-## Manga API
-
-The shared manga API lives at `website/app/api/manga`. The same routes serve the
-web and Flutter clients. Source adapters and tests live under
-`server/anifox-manga-api/server` and are bundled into the web deployment rather
-than hosted as a separate Express service.
-
-```bash
-npm run api:test
-```
-
-Manga browsing and reading use MangaDex only. AniFox requests only its `safe`
-content rating and rejects titles with any other or missing rating when opening
-details or chapter pages. MangaDex-hosted chapters in any available language
-open in AniFox. Chapters hosted elsewhere are not offered. MangaDex is
-community-maintained, so its rating is not a parental-control guarantee; report
-anything mislabeled at the source.
-Port attribution and license details are in
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
-| Client | Setting |
-| --- | --- |
-| Web | Same origin as the website; no separate API URL |
-| App | `ANIFOX_API_URL=https://your-site.example` in root `.env` |
-
-Use the website origin; do not append `/api`. MangaDex images are served through
-AniFox's same-origin `/api/image` proxy for consistent loading in web and app.
-Check `MANGADEX_API_URL` only when using a custom API mirror.
-
-## Project structure
+## Architecture
 
 ```
 lib/
-  common/      shared models, widgets, cards and providers
-  core/        bootstrap, routing, networking, storage, theme, updates
-  modules/     browse, playback, library, history, tracking, downloads,
-               preferences, reader, tv, alerts, launch
-  streaming/   bundled embed hosts, URL building, metadata sources
-  assets/      images and icons
-website/       Next.js landing page, web client and shared /api deployment
-server/        manga source adapters/tests bundled into the web API
-scripts/       root .env to Flutter build-define wrapper
+  common/              shared models, widgets, preferences, theme
+  core/                bootstrap, routing, storage, services
+  modules/
+    youtube/
+      data/            InnerTube client and local store
+      models/          videos, channels, playlists, comments, streams
+      state/           Riverpod providers
+      ui/              home, search, watch, channel, library, settings
+    preferences/       appearance and advanced settings
+    launch/            splash and startup
 ```
 
-## CI and releases
+The data layer lives in `lib/modules/youtube/data/innertube_client.dart`. It
+uses the WEB client for browsing and the ANDROID client for playback, with the
+headers each client expects. Parsing is intentionally defensive: YouTube
+returns several renderer shapes for the same data, and missing fields degrade to
+empty states instead of crashing.
 
-- **Test APK** (`test-apk.yml`) — runs Flutter analysis/tests and manga API tests,
-  and builds debug APKs on pushes and pull requests.
-- **Release app builds** (`release-apk.yml`) — validates a `vMAJOR.MINOR.PATCH`
-  tag, builds Android and desktop packages, verifies the unsigned iOS target,
-  then publishes Android and desktop artifacts to a GitHub release. Windows and
-  macOS packages are unsigned; macOS notarization and an installable iOS release
-  need platform signing credentials.
+Local data is stored as JSON in `SharedPreferences` through `YtStore`; no
+database migration is required when the schema grows.
 
-Configure `ANIFOX_API_URL` as an Actions secret or variable with the production
-HTTPS website origin. The release workflow prefers the secret when both exist.
-Set `TMDB_API_KEY`, `ANDROID_KEYSTORE_BASE64`,
-`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`
-repository secrets before publishing. The iOS verification artifact is not
-installable; App Store distribution requires Apple signing/provisioning setup.
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup,
+checks and style, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Before opening a pull request:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+flutter analyze --no-pub
+flutter test --no-pub
+dart format --output=none --set-exit-if-changed lib test
 ```
 
-## Troubleshooting
+Security issues should go through the private process in
+[SECURITY.md](SECURITY.md), not a public issue.
 
-- **No movie or TV results** — `TMDB_API_KEY` is missing from the build. Rebuild
-  with the define; changing it at runtime has no effect.
-- **A title opens the wrong match** — anime is matched to TMDB by title and year.
-  Use the title page's AniList or MyAnimeList link to confirm the entry.
-- **The download button says downloads are not configured** — set the
-  server-side `DOWNLOAD_PROVIDER_URL` for the website/API deployment.
-- **A download stays in the provider page** — the provider opened a format the
-  app does not intercept (for example a blob or a ZIP). Use a direct MP4, MKV or
-  HLS link, or download from the site instead.
-- **Downloads are not visible on Android** — grant file access when prompted.
-  Without it AniFox keeps files in its private `AniFox/downloads` folder.
-- **Manga is empty** — the shared website `/api` route or selected providers
-  are unavailable. The Flutter build must point `ANIFOX_API_URL` at the website.
-- **Discord presence is missing** — Android requires the Discord app installed
-  and `DISCORD_APPLICATION_ID` configured; desktop builds also need the Discord
-  desktop client running. Check [Discord notes](docs/DISCORD_RICH_PRESENCE.md).
-## Community
+## Credits
 
-- [Contributing guide](CONTRIBUTING.md) — setup, checks and pull request rules
-- [Documentation index](docs/README.md) — developer and feature guides
-- [Hosting guide](docs/HOSTING.md) — free options for deploying the web client and shared API
-- [Code of conduct](CODE_OF_CONDUCT.md)
-- [Security policy](SECURITY.md) — report vulnerabilities privately
-- [Changelog](CHANGELOG.md) — what changed in each release
-- [Issues](https://github.com/ItzFallenMe/AniFox/issues) and
-  [discussions](https://github.com/ItzFallenMe/AniFox/discussions)
+- [AniFox](https://github.com/ItzFallenMe/AniFox) by ItzFallenMe — the UI,
+  theming and preference foundation this app is derived from (GPL-3.0).
+- [Flow](https://github.com/aedev-group/Flow) — behaviour and InnerTube client
+  reference for the YouTube feature set.
+- [KatMusic](https://github.com/Arct-Development/KatMusic) — Discord Rich
+  Presence reference.
+- [SponsorBlock](https://sponsor.ajay.app/),
+  [DeArrow](https://dearrow.ajay.app/) and
+  [Return YouTube Dislike](https://returnyoutubedislike.com/) — public community
+  APIs.
+- `media_kit` and MPV for playback, and the Flutter and Dart communities.
+
+Third-party license notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Legal
 
-AniFox does not host, upload or distribute any video or manga content. All media
-is streamed from third-party providers that are publicly available on the
-internet. AniFox is not affiliated with those providers, nor with TMDB, AniList,
-MyAnimeList or any other metadata service. Users are responsible for complying
-with the laws of their country, and downloads are only lawful with a licensed
-provider.
+Oxyn is an independent, unofficial client. It is not affiliated with, endorsed
+by or sponsored by YouTube, Google or any content owner. Oxyn does not host,
+upload, download or redistribute video. All media is requested from YouTube's
+public endpoints and streamed directly to the device.
+
+Using a third-party client may conflict with YouTube's Terms of Service. You are
+responsible for how you use this software and for complying with the laws of
+your country. The software is provided without warranty; see the license.
 
 ## License
 
-AniFox is free software licensed under the **GNU General Public License v3.0**.
-See [LICENSE](LICENSE). This project is a derivative of
-[AnymeX](https://github.com/RyanYuuki/AnymeX) and keeps the same license.
+Oxyn is free software licensed under the **GNU General Public License v3.0**.
+See [LICENSE](LICENSE).

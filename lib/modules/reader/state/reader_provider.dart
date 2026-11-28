@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/history/state/history_provider.dart';
-import 'package:anifox/modules/reader/models/reader_mode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/tracking/engine/sync_engine.dart';
-import 'package:anifox/common/state/security_prefs_provider.dart';
-import 'package:anifox/streaming/models/chapter_page.dart';
-import 'package:anifox/streaming/sources/manga_api_source.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/history/state/history_provider.dart';
+import 'package:oxyn/modules/reader/models/reader_mode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/tracking/engine/sync_engine.dart';
+import 'package:oxyn/common/state/security_prefs_provider.dart';
+import 'package:oxyn/streaming/models/chapter_page.dart';
+import 'package:oxyn/streaming/sources/manga_api_source.dart';
 
 class ReaderState {
   final ReaderModeOnline mode;
@@ -73,7 +73,7 @@ class ReaderNotifier extends Notifier<ReaderState> {
       final source = MangaApiSource.fromSource(mode.sourceInfo);
       if (source == null) {
         throw const MangaApiException(
-          'Manga reading is not configured. Build AniFox with ANIFOX_API_URL.',
+          'Manga reading is not configured. Build Oxyn with ANIFOX_API_URL.',
         );
       }
 

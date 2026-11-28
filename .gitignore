@@ -116,6 +116,9 @@ flatpak/build-dir/
 
 scratch
 
+# Local reference checkout of the Flow app; never part of Oxyn
+/copy/
+
 # OpenCode/session exports
 freebuff-chat-*.md
 

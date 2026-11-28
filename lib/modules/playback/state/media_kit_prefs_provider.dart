@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/modules/playback/models/media_kit_prefs.dart';
-import 'package:anifox/common/state/storage_provider.dart';
+import 'package:oxyn/modules/playback/models/media_kit_prefs.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
 
 class MediaKitPrefsNotifier extends Notifier<MediaKitPrefs> {
   static const _key = 'media_kit_prefs';

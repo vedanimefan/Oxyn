@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar_community/isar.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/modules/tracking/models/isar_tracker_link.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_list_item.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/tracking/state/tracker_link_provider.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/database_provider.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/modules/tracking/models/isar_tracker_link.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_list_item.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tracking/state/tracker_link_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/database_provider.dart';
 
 /// Resolves the effective tracking ID for a given tracker type and media.
 ///

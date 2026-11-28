@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/browse/models/models/home_section.dart';
-import 'package:anifox/modules/browse/state/discovery_prefs_provider.dart';
-import 'package:anifox/modules/browse/state/home_layout_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_category.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/content_prefs_provider.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
-import 'package:anifox/modules/browse/state/discovery_tracker_error_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/browse/models/models/home_section.dart';
+import 'package:oxyn/modules/browse/state/discovery_prefs_provider.dart';
+import 'package:oxyn/modules/browse/state/home_layout_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_category.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
+import 'package:oxyn/modules/browse/state/discovery_tracker_error_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
 
 class HomeFeedSection {
   final String id;

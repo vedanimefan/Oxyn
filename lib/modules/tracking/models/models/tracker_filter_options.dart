@@ -1,4 +1,4 @@
-import 'package:anifox/modules/browse/models/models/search_filter_options.dart';
+import 'package:oxyn/modules/browse/models/models/search_filter_options.dart';
 
 class TrackerFilterOptions {
   final List<String> genres;

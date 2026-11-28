@@ -1,8 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_home_screen.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_smart_image.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_home_screen.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_smart_image.dart';
 
 class TvBackdropBackground extends ConsumerWidget {
   final double blurSigma;

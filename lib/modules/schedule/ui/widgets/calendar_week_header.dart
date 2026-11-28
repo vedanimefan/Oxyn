@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:anifox/modules/schedule/state/calendar_prefs_provider.dart';
-import 'package:anifox/modules/schedule/state/calendar_schedule_provider.dart';
+import 'package:oxyn/modules/schedule/state/calendar_prefs_provider.dart';
+import 'package:oxyn/modules/schedule/state/calendar_schedule_provider.dart';
 
 class CalendarWeekHeader extends ConsumerWidget {
   const CalendarWeekHeader({super.key});

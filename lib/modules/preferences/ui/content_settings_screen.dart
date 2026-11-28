@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/content_prefs_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/selection_card_group.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/browse/state/home_feed_provider.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/widgets/selection_card_group.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/browse/state/home_feed_provider.dart';
 
 class ContentSettingsScreen extends ConsumerWidget {
   const ContentSettingsScreen({super.key});

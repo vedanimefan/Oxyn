@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
 
 class NavBarThemeData {
   // Bar Container

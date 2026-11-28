@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/core/remote_config/models/remote_config.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/remote_config/models/remote_config.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 
 class RemoteConfigService {
   static const String _configUrl =

@@ -56,7 +56,7 @@ class AppLogger {
               ? await pp.getExternalStorageDirectory()
               : null) ??
           await pp.getApplicationDocumentsDirectory();
-      final path = p.join(dir.path, 'AniFox', 'app_logs.txt');
+      final path = p.join(dir.path, 'Oxyn', 'app_logs.txt');
 
       final file = File(path);
       await file.create(recursive: true);

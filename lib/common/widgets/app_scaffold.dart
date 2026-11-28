@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
 
 class AppScaffold extends ConsumerWidget {
   final String? title;

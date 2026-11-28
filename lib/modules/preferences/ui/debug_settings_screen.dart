@@ -3,16 +3,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/core/services/notification_service.dart';
-import 'package:anifox/modules/updater/models/github_release.dart';
-import 'package:anifox/modules/updater/ui/android_update_widget.dart';
-import 'package:anifox/modules/updater/ui/linux_update_widget.dart';
-import 'package:anifox/modules/updater/ui/update_ui.dart';
-import 'package:anifox/modules/updater/ui/windows_update_widget.dart';
-import 'package:anifox/modules/welcome/onboarding_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/core/services/notification_service.dart';
+import 'package:oxyn/modules/updater/models/github_release.dart';
+import 'package:oxyn/modules/updater/ui/android_update_widget.dart';
+import 'package:oxyn/modules/updater/ui/linux_update_widget.dart';
+import 'package:oxyn/modules/updater/ui/update_ui.dart';
+import 'package:oxyn/modules/updater/ui/windows_update_widget.dart';
+import 'package:oxyn/modules/welcome/onboarding_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class DebugSettingsScreen extends ConsumerWidget {
   const DebugSettingsScreen({super.key});
@@ -224,7 +224,7 @@ class DebugSettingsScreen extends ConsumerWidget {
   static final _mockRelease = GitHubRelease(
     id: 999999,
     tagName: 'v2.2.0-preview',
-    name: 'AniFox v2.2.0 (Preview Release)',
+    name: 'Oxyn v2.2.0 (Preview Release)',
     body:
         '### What\'s New in v2.2.0\n'
         '- **Windows In-App Updater**: Direct .exe download and auto-launch\n'
@@ -234,24 +234,24 @@ class DebugSettingsScreen extends ConsumerWidget {
     prerelease: true,
     draft: false,
     publishedAt: DateTime(2026, 9, 8),
-    htmlUrl: 'https://github.com/itzfallenme/AniFox/releases',
+    htmlUrl: 'https://github.com/itzfallenme/Oxyn/releases',
     assets: const [
       ReleaseAsset(
-        name: 'AniFox-x86_64-2.2.0-Installer.exe',
+        name: 'Oxyn-x86_64-2.2.0-Installer.exe',
         downloadUrl:
-            'https://github.com/itzfallenme/AniFox/releases/download/v2.2.0/AniFox-x86_64-2.2.0-Installer.exe',
+            'https://github.com/itzfallenme/Oxyn/releases/download/v2.2.0/Oxyn-x86_64-2.2.0-Installer.exe',
         size: 50855936,
       ),
       ReleaseAsset(
-        name: 'AniFox-linux.zip',
+        name: 'Oxyn-linux.zip',
         downloadUrl:
-            'https://github.com/itzfallenme/AniFox/releases/download/v2.2.0/AniFox-linux.zip',
+            'https://github.com/itzfallenme/Oxyn/releases/download/v2.2.0/Oxyn-linux.zip',
         size: 54525952,
       ),
       ReleaseAsset(
-        name: 'AniFox-arm64-v8a-release.apk',
+        name: 'Oxyn-arm64-v8a-release.apk',
         downloadUrl:
-            'https://github.com/itzfallenme/AniFox/releases/download/v2.2.0/AniFox-arm64-v8a-release.apk',
+            'https://github.com/itzfallenme/Oxyn/releases/download/v2.2.0/Oxyn-arm64-v8a-release.apk',
         size: 33554432,
       ),
     ],

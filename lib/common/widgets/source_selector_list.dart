@@ -1,10 +1,10 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/selection_card_group.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/selection_card_group.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
 
 class SourceSelectorList extends ConsumerWidget {
   final List<StreamSource> availableSources;

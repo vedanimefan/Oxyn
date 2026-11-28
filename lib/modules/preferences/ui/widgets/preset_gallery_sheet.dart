@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/models/app_theme_preset.dart';
-import 'package:anifox/common/models/built_in_presets.dart';
-import 'package:anifox/common/state/preset_provider.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/models/app_theme_preset.dart';
+import 'package:oxyn/common/models/built_in_presets.dart';
+import 'package:oxyn/common/state/preset_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class PresetGallerySheet extends ConsumerStatefulWidget {
   const PresetGallerySheet({super.key});
@@ -367,7 +367,7 @@ class _PresetGallerySheetState extends ConsumerState<PresetGallerySheet> {
     AppThemePreset? targetPreset,
   ]) {
     final nameController = TextEditingController(
-      text: targetPreset?.name ?? 'My AniFox Theme',
+      text: targetPreset?.name ?? 'My Oxyn Theme',
     );
     final authorController = TextEditingController(
       text: targetPreset?.author ?? '@itzfallenme',
@@ -445,7 +445,7 @@ class _PresetGallerySheetState extends ConsumerState<PresetGallerySheet> {
                       map['name'] = name;
                       map['author'] = author.isEmpty ? 'Community' : author;
                       map['description'] = desc.isEmpty
-                          ? 'A AniFox theme.'
+                          ? 'A Oxyn theme.'
                           : desc;
                       exportPreset = AppThemePreset.fromMap(map);
                     } else {
@@ -507,7 +507,7 @@ class _PresetGallerySheetState extends ConsumerState<PresetGallerySheet> {
               children: [
                 const Expanded(
                   child: Text(
-                    'Paste a AniFox Theme JSON code below:',
+                    'Paste a Oxyn Theme JSON code below:',
                     style: TextStyle(fontSize: 13),
                   ),
                 ),

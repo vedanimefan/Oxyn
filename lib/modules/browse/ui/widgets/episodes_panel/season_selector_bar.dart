@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_focus_hover.dart';
-import 'package:anifox/common/widgets/marquee_text.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_focus_hover.dart';
+import 'package:oxyn/common/widgets/marquee_text.dart';
 
 class SeasonSelectorBar extends StatelessWidget {
   final UnifiedMedia currentMedia;

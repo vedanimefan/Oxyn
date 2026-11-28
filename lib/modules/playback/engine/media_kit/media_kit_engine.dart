@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/playback/models/media_kit_prefs.dart';
-import 'package:anifox/modules/playback/models/subtitle_prefs.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/state/subtitle_prefs_provider.dart';
-import 'package:anifox/common/models/video_stream.dart' as stream;
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/playback/models/media_kit_prefs.dart';
+import 'package:oxyn/modules/playback/models/subtitle_prefs.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/state/subtitle_prefs_provider.dart';
+import 'package:oxyn/common/models/video_stream.dart' as stream;
 
 class MediaKitEngine implements VideoEngine {
   static final _log = AppLogger.scope('MediaKitEngine');

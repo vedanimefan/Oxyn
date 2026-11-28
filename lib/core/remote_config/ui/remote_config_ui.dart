@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:anifox/core/remote_config/models/remote_config.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/core/remote_config/models/remote_config.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class RemoteConfigUI {
   static const String _releasesUrl =

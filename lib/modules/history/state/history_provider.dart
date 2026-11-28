@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/database_provider.dart';
-import 'package:anifox/modules/history/data/history_repository.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/common/state/database_provider.dart';
+import 'package:oxyn/modules/history/data/history_repository.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
 
 final historyRepositoryProvider = Provider<HistoryRepository>((ref) {
   final isar = ref.watch(databaseProvider);

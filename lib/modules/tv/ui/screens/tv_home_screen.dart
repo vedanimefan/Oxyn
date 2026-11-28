@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/browse/models/models/home_section.dart';
-import 'package:anifox/modules/browse/ui/widgets/rows/horizontal_section.dart';
-import 'package:anifox/modules/browse/state/home_feed_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_backdrop_background.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_continue_media_row.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_library_row.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_media_card.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/modules/browse/models/models/home_section.dart';
+import 'package:oxyn/modules/browse/ui/widgets/rows/horizontal_section.dart';
+import 'package:oxyn/modules/browse/state/home_feed_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_backdrop_background.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_continue_media_row.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_library_row.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_media_card.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class TvBackdropNotifier extends Notifier<String?> {
   @override

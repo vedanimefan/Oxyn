@@ -28,7 +28,7 @@ class WallpaperProcessor {
 
   static Future<Directory> _getThemeDirectory() async {
     final docDir = await getApplicationDocumentsDirectory();
-    final themeDirPath = '${docDir.path}/AniFox/Theme';
+    final themeDirPath = '${docDir.path}/Oxyn/Theme';
     final themeDir = Directory(themeDirPath);
 
     if (!await themeDir.exists()) {

@@ -1,4 +1,4 @@
-import 'package:anifox/core/utils/stream_cleaner.dart';
+import 'package:oxyn/core/utils/stream_cleaner.dart';
 
 class VideoStream {
   final String url;

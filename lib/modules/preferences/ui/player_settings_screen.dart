@@ -1,17 +1,17 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/playback/models/aniskip_prefs.dart';
-import 'package:anifox/modules/playback/ui/widgets/media_kit/media_kit_settings.dart';
-import 'package:anifox/modules/playback/state/aniskip_prefs_provider.dart';
-import 'package:anifox/modules/playback/state/player_prefs_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/gesture_settings_sheet.dart';
-import 'package:anifox/modules/preferences/ui/widgets/subtitle_settings_sheet.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/models/video_server.dart';
-import 'package:anifox/core/utils/stream_cleaner.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/modules/playback/models/aniskip_prefs.dart';
+import 'package:oxyn/modules/playback/ui/widgets/media_kit/media_kit_settings.dart';
+import 'package:oxyn/modules/playback/state/aniskip_prefs_provider.dart';
+import 'package:oxyn/modules/playback/state/player_prefs_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/gesture_settings_sheet.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/subtitle_settings_sheet.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/models/video_server.dart';
+import 'package:oxyn/core/utils/stream_cleaner.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class PlayerSettingsScreen extends ConsumerWidget {
   const PlayerSettingsScreen({super.key});

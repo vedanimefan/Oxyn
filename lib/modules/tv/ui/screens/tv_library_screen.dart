@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/modules/library/state/cloud_library_provider.dart';
-import 'package:anifox/modules/library/state/library_view_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_home_screen.dart';
-import 'package:anifox/modules/tv/ui/tv_scale.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_backdrop_background.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_smart_image.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_focus_hover.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/modules/library/state/cloud_library_provider.dart';
+import 'package:oxyn/modules/library/state/library_view_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_home_screen.dart';
+import 'package:oxyn/modules/tv/ui/tv_scale.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_backdrop_background.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_smart_image.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_focus_hover.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class TvLibraryScreen extends ConsumerStatefulWidget {

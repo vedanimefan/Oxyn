@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/state/matched_media_provider.dart';
-import 'package:anifox/modules/browse/state/media_preference_provider.dart';
-import 'package:anifox/modules/episode_meta/state/episode_metadata_providers.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/content_prefs_provider.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/utils/media_type_utils.dart';
-import 'package:anifox/streaming/sources/manga_api_source.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/state/matched_media_provider.dart';
+import 'package:oxyn/modules/browse/state/media_preference_provider.dart';
+import 'package:oxyn/modules/episode_meta/state/episode_metadata_providers.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/utils/media_type_utils.dart';
+import 'package:oxyn/streaming/sources/manga_api_source.dart';
 
 class EpisodesListState {
   final StreamSource source;

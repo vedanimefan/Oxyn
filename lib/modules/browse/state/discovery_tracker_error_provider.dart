@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
 
 class DiscoveryTrackerErrorInfo {
   final TrackerType trackerType;

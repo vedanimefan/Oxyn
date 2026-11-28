@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/browse/ui/widgets/rows/horizontal_section.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/modules/library/state/cloud_library_provider.dart';
-import 'package:anifox/modules/library/state/library_view_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_home_screen.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_media_card.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/modules/browse/ui/widgets/rows/horizontal_section.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/modules/library/state/cloud_library_provider.dart';
+import 'package:oxyn/modules/library/state/library_view_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_home_screen.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_media_card.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class TvLibraryRow extends ConsumerWidget {
   final String title;

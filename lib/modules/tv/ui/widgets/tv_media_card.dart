@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_smart_image.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_focus_hover.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_smart_image.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_focus_hover.dart';
 
 class TvMediaCard extends StatelessWidget {
   final String title;

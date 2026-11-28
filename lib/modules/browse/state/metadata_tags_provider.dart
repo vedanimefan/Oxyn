@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_filter_options.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_filter_options.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
 
 class MetadataTagsState {
   final TrackerFilterOptions options;

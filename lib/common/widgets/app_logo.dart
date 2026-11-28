@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// The AniFox brand mark, rendered from the bundled logo asset.
+/// The Oxyn brand mark, rendered from the bundled logo asset.
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.size = 56, this.radius});
 

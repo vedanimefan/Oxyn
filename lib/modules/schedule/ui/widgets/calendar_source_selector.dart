@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_source.dart';
-import 'package:anifox/modules/schedule/state/calendar_prefs_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/selection_card_group.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_source.dart';
+import 'package:oxyn/modules/schedule/state/calendar_prefs_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/selection_card_group.dart';
 
 extension CalendarSourceTrackerX on CalendarSource {
   TrackerType get trackerType => switch (this) {

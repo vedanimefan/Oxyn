@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:anifox/modules/tracking/ui/widgets/tracker_bio_renderer.dart';
+import 'package:oxyn/modules/tracking/ui/widgets/tracker_bio_renderer.dart';
 
 class TrackerBioDebugScreen extends StatefulWidget {
   const TrackerBioDebugScreen({super.key});

@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
-import 'package:anifox/modules/tracking/engine/tracking_service.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/tracking/engine/tracking_service.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
 
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 typedef CloudLibraryParams = ({
   TrackedStatus status,

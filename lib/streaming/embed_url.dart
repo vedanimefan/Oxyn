@@ -1,8 +1,8 @@
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/core/utils/env.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/core/utils/env.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
 
-/// Builds a same-origin AniFox API URL that redirects to a bundled host.
+/// Builds a same-origin Oxyn API URL that redirects to a bundled host.
 ///
 /// Every host expects a different identifier. We prefer native anime IDs for
 /// anime, and TMDB IDs for movies and TV shows. Returning `null` means the

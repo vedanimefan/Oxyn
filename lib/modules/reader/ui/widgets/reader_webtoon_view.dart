@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
-import 'package:anifox/core/utils/responsive.dart';
-import 'package:anifox/modules/reader/state/reader_prefs_provider.dart';
-import 'package:anifox/streaming/models/chapter_page.dart';
+import 'package:oxyn/core/utils/responsive.dart';
+import 'package:oxyn/modules/reader/state/reader_prefs_provider.dart';
+import 'package:oxyn/streaming/models/chapter_page.dart';
 
 import 'reader_image.dart';
 

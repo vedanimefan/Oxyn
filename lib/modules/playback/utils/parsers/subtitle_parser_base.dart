@@ -1,4 +1,4 @@
-import 'package:anifox/modules/playback/utils/subtitle_parser.dart';
+import 'package:oxyn/modules/playback/utils/subtitle_parser.dart';
 
 abstract class BaseSubtitleParser {
   const BaseSubtitleParser();

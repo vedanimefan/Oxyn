@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/unified_search_bar.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/widgets/unified_search_bar.dart';
 
 enum LogFilterLevel {
   all('All'),

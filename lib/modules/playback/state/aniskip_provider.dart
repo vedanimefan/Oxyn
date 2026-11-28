@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/playback/data/aniskip_service.dart';
-import 'package:anifox/modules/playback/models/aniskip_prefs.dart';
-import 'package:anifox/modules/playback/state/aniskip_prefs_provider.dart';
+import 'package:oxyn/modules/playback/data/aniskip_service.dart';
+import 'package:oxyn/modules/playback/models/aniskip_prefs.dart';
+import 'package:oxyn/modules/playback/state/aniskip_prefs_provider.dart';
 
 final aniSkipServiceProvider = Provider<AniSkipService>((ref) {
   return AniSkipService();

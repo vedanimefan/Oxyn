@@ -1,8 +1,8 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/core/theme/exclusive_schemes.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/core/theme/exclusive_schemes.dart';
 
 typedef ThemeModifier =
     ThemeData Function(ThemeData theme, ThemePrefsState prefs);

@@ -7,9 +7,9 @@ import 'dart:io';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/utils/wallpaper_processor.dart';
+import 'package:oxyn/core/utils/wallpaper_processor.dart';
 
-import 'package:anifox/common/state/storage_provider.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
 
 enum AppThemeVariant {
   classic,

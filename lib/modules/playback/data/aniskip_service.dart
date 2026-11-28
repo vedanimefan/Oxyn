@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/playback/models/aniskip_prefs.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/playback/models/aniskip_prefs.dart';
 
 class AniSkipService {
   static const _baseUrl = 'https://api.aniskip.com/v2/skip-times';

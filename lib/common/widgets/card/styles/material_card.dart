@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../components/card_badges.dart';
 import '../components/card_metadata.dart';
 import '../components/card_thumbnail.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class MaterialCard extends StatelessWidget {
   final UnifiedMedia media;

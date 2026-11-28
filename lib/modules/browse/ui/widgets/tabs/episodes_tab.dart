@@ -1,28 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
 
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/ui/widgets/episodes_panel/episode_list_panel.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/ui/widgets/episodes_panel/episode_list_panel.dart';
 
-import 'package:anifox/modules/browse/state/matched_media_provider.dart';
-import 'package:anifox/modules/browse/state/media_preference_provider.dart';
-import 'package:anifox/modules/history/state/history_provider.dart';
-import 'package:anifox/modules/playback/models/player_mode.dart';
-import 'package:anifox/modules/reader/models/reader_mode.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/browse/state/episodes_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_focus_hover.dart';
-import 'package:anifox/common/widgets/source_selector_list.dart';
-import 'package:anifox/common/widgets/smart_image.dart';
-import 'package:anifox/common/widgets/staggered_fade_in.dart';
-import 'package:anifox/core/widgets/cloudflare_webview.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/utils/media_type_utils.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/modules/browse/state/matched_media_provider.dart';
+import 'package:oxyn/modules/browse/state/media_preference_provider.dart';
+import 'package:oxyn/modules/history/state/history_provider.dart';
+import 'package:oxyn/modules/playback/models/player_mode.dart';
+import 'package:oxyn/modules/reader/models/reader_mode.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/browse/state/episodes_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_focus_hover.dart';
+import 'package:oxyn/common/widgets/source_selector_list.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/staggered_fade_in.dart';
+import 'package:oxyn/core/widgets/cloudflare_webview.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/utils/media_type_utils.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
 
 class EpisodesTabWidget extends ConsumerStatefulWidget {
   const EpisodesTabWidget({super.key, required this.media});

@@ -1,5 +1,5 @@
-import 'package:anifox/common/models/video_server.dart';
-import 'package:anifox/common/models/video_stream.dart';
+import 'package:oxyn/common/models/video_server.dart';
+import 'package:oxyn/common/models/video_stream.dart';
 
 class SubtitleExtractor {
   static String? resolveSubtitleLabel(

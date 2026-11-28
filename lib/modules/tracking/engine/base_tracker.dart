@@ -1,6 +1,6 @@
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/tracking/engine/tracking_service.dart';
-import 'package:anifox/streaming/models/paginated_result.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/tracking/engine/tracking_service.dart';
+import 'package:oxyn/streaming/models/paginated_result.dart';
 
 abstract class BaseTracker implements TrackingService {
   late final ScopedLogger _log = AppLogger.scope(type.displayName);

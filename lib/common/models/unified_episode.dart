@@ -1,4 +1,4 @@
-import 'package:anifox/common/models/unified_chapter.dart';
+import 'package:oxyn/common/models/unified_chapter.dart';
 
 class UnifiedEpisode {
   final String id;

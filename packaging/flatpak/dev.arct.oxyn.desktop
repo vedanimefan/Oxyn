@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Oxyn
+Comment=Anime, movie and TV streaming client
+Exec=oxyn
+Icon=dev.arct.oxyn
+Terminal=false
+Categories=AudioVideo;Video;Player;
+StartupNotify=true

@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar_community/isar.dart';
-import 'package:anifox/modules/schedule/data/calendar_service_factory.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_entry.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_source.dart';
-import 'package:anifox/modules/schedule/state/calendar_prefs_provider.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/database_provider.dart';
+import 'package:oxyn/modules/schedule/data/calendar_service_factory.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_entry.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_source.dart';
+import 'package:oxyn/modules/schedule/state/calendar_prefs_provider.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/database_provider.dart';
 
 class SelectedWeekStartNotifier extends Notifier<DateTime> {
   @override

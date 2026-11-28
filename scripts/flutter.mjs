@@ -6,14 +6,6 @@ import { dirname, resolve } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const flutterDefines = new Set([
   "RELEASE_REPO",
-  "ANILIST_CLIENT_ID",
-  "ANILIST_CLIENT_SECRET",
-  "MAL_CLIENT_ID",
-  "MAL_CLIENT_SECRET",
-  "SIMKL_CLIENT_ID",
-  "SIMKL_CLIENT_SECRET",
-  "TMDB_API_KEY",
-  "ANIFOX_API_URL",
   "DISCORD_APPLICATION_ID",
 ]);
 

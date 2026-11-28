@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/browse/state/discovery_prefs_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/browse/state/discovery_prefs_provider.dart';
 
 /// The tracker used for browse and details metadata.
 ///
-/// AniFox reads its catalog from TMDB, AniList and MyAnimeList. The selected
+/// Oxyn reads its catalog from TMDB, AniList and MyAnimeList. The selected
 /// metadata tracker decides which of those is queried first.
 final metadataSourceProvider = Provider<RemoteTracker>((ref) {
   final prefs = ref.watch(discoveryPrefsProvider);

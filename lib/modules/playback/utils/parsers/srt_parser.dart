@@ -1,5 +1,5 @@
-import 'package:anifox/modules/playback/utils/subtitle_parser.dart';
-import 'package:anifox/modules/playback/utils/parsers/subtitle_parser_base.dart';
+import 'package:oxyn/modules/playback/utils/subtitle_parser.dart';
+import 'package:oxyn/modules/playback/utils/parsers/subtitle_parser_base.dart';
 
 class SrtParser extends BaseSubtitleParser {
   const SrtParser();

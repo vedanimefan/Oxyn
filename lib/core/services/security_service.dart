@@ -5,8 +5,8 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';
-import 'package:anifox/core/network/secure_storage.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/network/secure_storage.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 
 class BiometricCapability {
   final bool isSupported;
@@ -100,7 +100,7 @@ class SecurityService {
   }
 
   Future<bool> authenticateBiometrics({
-    String reason = 'Authenticate to unlock AniFox',
+    String reason = 'Authenticate to unlock Oxyn',
     bool biometricOnly = true,
   }) async {
     if (!Platform.isAndroid && !Platform.isIOS) return false;

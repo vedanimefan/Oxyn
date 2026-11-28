@@ -5,16 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:anifox/core/utils/wallpaper_processor.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/core/theme/exclusive_schemes.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/modules/preferences/ui/widgets/preset_gallery_sheet.dart';
-import 'package:anifox/modules/preferences/ui/widgets/theme_palette_showcase.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/state/preset_provider.dart';
+import 'package:oxyn/core/utils/wallpaper_processor.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/core/theme/exclusive_schemes.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/preset_gallery_sheet.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/theme_palette_showcase.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/state/preset_provider.dart';
 
 class ThemeSettingsScreen extends ConsumerWidget {
   const ThemeSettingsScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:isar_community/isar.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class HistoryRepository {
   final Isar _isar;

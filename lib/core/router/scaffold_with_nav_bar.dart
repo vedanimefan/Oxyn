@@ -5,24 +5,17 @@ import 'dart:io';
 import 'package:flutter_single_instance/flutter_single_instance.dart';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/common/widgets/app_logo.dart';
-import 'package:anifox/common/widgets/liquid_glass.dart';
+import 'package:oxyn/common/widgets/app_logo.dart';
+import 'package:oxyn/common/widgets/liquid_glass.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/core/router/nav_bar_theme.dart';
+import 'package:oxyn/core/router/nav_bar_theme.dart';
 
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/core/remote_config/state/remote_config_provider.dart';
-import 'package:anifox/core/remote_config/ui/remote_config_ui.dart';
-import 'package:anifox/modules/updater/services/update_service.dart';
-import 'package:anifox/modules/updater/ui/update_ui.dart';
-import 'package:anifox/core/router/app_router.dart';
-import 'package:anifox/core/utils/responsive.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/state/navbar_action_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/tv/ui/tv_shell.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/core/utils/responsive.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/state/navbar_action_provider.dart';
+import 'package:oxyn/modules/tv/ui/tv_shell.dart';
 
 final _navBreakpoints = ResponsiveBreakpoints.defaults.copyWith(
   heightNormal: 750,
@@ -46,9 +39,6 @@ class _ScaffoldWithNavBarState extends ConsumerState<ScaffoldWithNavBar> {
   void initState() {
     super.initState();
     _initDeepLinks();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkRemoteAnnouncements();
-    });
   }
 
   void _initDeepLinks() {
@@ -80,86 +70,41 @@ class _ScaffoldWithNavBarState extends ConsumerState<ScaffoldWithNavBar> {
 
   void _handleDeepLink(Uri uri) {
     final host = uri.host.toLowerCase();
+    final segments = uri.pathSegments;
 
-    if (host == 'anilist.co' ||
-        host == 'myanimelist.net' ||
-        host == 'kitsu.io' ||
-        host == 'kitsu.app') {
-      final pathSegments = uri.pathSegments;
-      if (pathSegments.length >= 2) {
-        final mediaTypeStr = pathSegments[0].toLowerCase();
-        final id = pathSegments[1];
-        MediaType? mediaType;
-        if (mediaTypeStr == 'anime') mediaType = MediaType.ANIME;
-        if (mediaTypeStr == 'manga') mediaType = MediaType.MANGA;
-
-        if (mediaType != null) {
-          String providerId = 'anilist';
-          if (host == 'myanimelist.net') providerId = 'myanimelist';
-          if (host == 'kitsu.io' || host == 'kitsu.app') providerId = 'kitsu';
-
-          final media = UnifiedMedia(
-            id: id,
-            title: MediaTitle(english: 'Loading...'),
-            type: mediaType,
-            providerId: providerId,
-          );
-
-          context.pushDetails(mediaType: mediaType, media: media);
-          return;
-        }
-      }
+    if (host == 'youtu.be' && segments.isNotEmpty) {
+      context.push('/watch/${segments.first}');
+      return;
     }
 
+    if (host == 'youtube.com' ||
+        host == 'www.youtube.com' ||
+        host == 'm.youtube.com') {
+      if (uri.path == '/watch') {
+        final videoId = uri.queryParameters['v'];
+        if (videoId != null && videoId.isNotEmpty) {
+          final seconds = uri.queryParameters['t'];
+          context.push(
+            '/watch/$videoId${seconds != null ? '?t=$seconds' : ''}',
+          );
+        }
+        return;
+      }
+      if (uri.path.startsWith('/shorts/') && segments.length >= 2) {
+        context.push('/watch/${segments[1]}');
+        return;
+      }
+      if (uri.path.startsWith('/channel/') && segments.length >= 2) {
+        context.push('/channel/${segments[1]}');
+        return;
+      }
+    }
   }
 
   @override
   void dispose() {
     _linkSubscription?.cancel();
     super.dispose();
-  }
-
-  Future<void> _checkRemoteAnnouncements() async {
-    final config = await ref.read(remoteConfigStateProvider.future);
-    if (config != null && !config.applicationEnabled) return;
-    if (!mounted) return;
-
-    final navContext = rootNavigatorKey.currentContext;
-    if (navContext == null || !navContext.mounted) return;
-
-    // 1. Check GitHub Release Updates
-    try {
-      final updatePrefs = ref.read(updatePrefsProvider);
-      if (updatePrefs.autoCheckOnStartup) {
-        final updateService = ref.read(updateServiceProvider);
-        final release = await updateService.checkForUpdate();
-        if (release != null && navContext.mounted) {
-          await UpdateUI.showReleaseUpdateSheet(
-            navContext,
-            release: release,
-            onDismiss: () => ref
-                .read(updatePrefsProvider.notifier)
-                .setLastDismissedReleaseId(release.id),
-            onDownload: () => ref
-                .read(updatePrefsProvider.notifier)
-                .setLastSeenReleaseId(release.id),
-          );
-        }
-      }
-    } catch (_) {}
-
-    if (!mounted || !navContext.mounted) return;
-
-    // 2. Check Announcements
-    final service = ref.read(remoteConfigServiceProvider);
-    final announcement = service.getActiveAppAnnouncement();
-    if (announcement != null) {
-      await RemoteConfigUI.showAnnouncementSheet(
-        navContext,
-        announcement: announcement,
-      );
-      await service.markAnnouncementAsSeen(announcement.id);
-    }
   }
 
   @override
@@ -223,28 +168,16 @@ class _NavDest {
 
 const _destinations = [
   _NavDest(Icons.home_outlined, 'Home', '/home'),
+  _NavDest(Icons.smart_display_outlined, 'Shorts', '/shorts'),
   _NavDest(Icons.search_rounded, 'Search', '/search'),
-  _NavDest(Icons.tv_outlined, 'TV', '/tv'),
-  _NavDest(Icons.auto_awesome_outlined, 'Anime', '/anime'),
-  _NavDest(Icons.movie_outlined, 'Movies', '/movies'),
-  _NavDest(Icons.library_books_outlined, 'Library', '/library'),
+  _NavDest(Icons.video_library_outlined, 'Library', '/library'),
 ];
 
 int _selectedDestinationIndex(
   BuildContext context,
   StatefulNavigationShell navigationShell,
 ) {
-  final path = GoRouter.of(context).routeInformationProvider.value.uri.path;
-  final matchingIndex = _destinations.indexWhere(
-    (destination) => destination.location == path,
-  );
-  if (matchingIndex >= 0) return matchingIndex;
-
-  return switch (navigationShell.currentIndex) {
-    1 => 1,
-    2 => 5,
-    _ => 0,
-  };
+  return navigationShell.currentIndex.clamp(0, _destinations.length - 1);
 }
 
 void _selectDestination(
@@ -252,25 +185,10 @@ void _selectDestination(
   StatefulNavigationShell navigationShell,
   int index,
 ) {
-  switch (index) {
-    case 0:
-      navigationShell.goBranch(
-        0,
-        initialLocation: navigationShell.currentIndex == 0,
-      );
-      return;
-    case 1:
-      context.go('/search');
-      return;
-    case 5:
-      navigationShell.goBranch(
-        2,
-        initialLocation: navigationShell.currentIndex == 2,
-      );
-      return;
-    default:
-      context.go(_destinations[index].location);
-  }
+  navigationShell.goBranch(
+    index,
+    initialLocation: navigationShell.currentIndex == index,
+  );
 }
 
 class _BottomNavBar extends ConsumerWidget {
@@ -450,9 +368,7 @@ class _BottomNavBar extends ConsumerWidget {
             curve: Curves.easeOutCubic,
             height: double.maxFinite,
             padding: EdgeInsets.symmetric(
-              horizontal: compact
-                  ? (active ? 10 : 8)
-                  : (active ? 18 : 14),
+              horizontal: compact ? (active ? 10 : 8) : (active ? 18 : 14),
             ),
             decoration:
                 (active
@@ -523,10 +439,7 @@ class _BottomNavBar extends ConsumerWidget {
         return item;
       }),
     );
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: row,
-    );
+    return SingleChildScrollView(scrollDirection: Axis.horizontal, child: row);
   }
 }
 

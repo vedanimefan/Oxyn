@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/catalog.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/catalog.dart';
 
 extension MediaTypeSourceResolution on MediaType {
   FutureProvider<List<StreamSource>> get availableSourcesProvider {

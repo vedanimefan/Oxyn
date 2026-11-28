@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:anifox/common/widgets/app_icon_button.dart';
+import 'package:oxyn/common/widgets/app_icon_button.dart';
 import 'package:webview_all/webview_all.dart';
-import 'package:anifox/core/network/session_manager.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/network/session_manager.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 
 class CloudflareWebView extends StatefulWidget {
   final String url;

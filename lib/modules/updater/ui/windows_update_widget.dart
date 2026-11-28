@@ -5,8 +5,8 @@ import 'package:http/http.dart' as http;
 import 'package:open_file/open_file.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:anifox/modules/updater/models/github_release.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/modules/updater/models/github_release.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class WindowsUpdateWidget extends StatefulWidget {
   final GitHubRelease release;
@@ -74,8 +74,8 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
 
     if (widget.isPreview && (asset == null || !asset.name.endsWith('.exe'))) {
       asset = const ReleaseAsset(
-        name: 'AniFox-x86_64-2.2.0-Installer.exe',
-        downloadUrl: 'https://github.com/itzfallenme/AniFox/releases',
+        name: 'Oxyn-x86_64-2.2.0-Installer.exe',
+        downloadUrl: 'https://github.com/itzfallenme/Oxyn/releases',
         size: 50855936,
       );
     }
@@ -152,7 +152,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
             _isDownloading = false;
             _installerLaunched = true;
             _statusMessage =
-                'Installer launched! Please exit AniFox to finish installation.';
+                'Installer launched! Please exit Oxyn to finish installation.';
             timer.cancel();
           } else {
             final mbReceived = (mbTotal * _progress).toStringAsFixed(1);
@@ -171,7 +171,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
       final tempDir = await getTemporaryDirectory();
       final fileName = _bestAsset!.name.isNotEmpty
           ? _bestAsset!.name
-          : 'AniFox-Setup.exe';
+          : 'Oxyn-Setup.exe';
       final file = File(p.join(tempDir.path, fileName));
       _currentFile = file;
 
@@ -182,7 +182,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
       }
 
       final request = http.Request('GET', Uri.parse(_bestAsset!.downloadUrl));
-      request.headers['User-Agent'] = 'AniFox-App';
+      request.headers['User-Agent'] = 'Oxyn-App';
 
       final response = await _httpClient!.send(request);
       if (response.statusCode != 200) {
@@ -245,7 +245,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
         setState(() {
           _installerLaunched = true;
           _statusMessage =
-              'Installer launched! Please exit AniFox to finish installation.';
+              'Installer launched! Please exit Oxyn to finish installation.';
         });
       }
     } catch (e) {
@@ -254,7 +254,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
         setState(() {
           _installerLaunched = result.type == ResultType.done;
           _statusMessage = _installerLaunched
-              ? 'Installer launched! Please exit AniFox to finish installation.'
+              ? 'Installer launched! Please exit Oxyn to finish installation.'
               : 'Failed to launch installer: ${result.message}';
         });
       }
@@ -290,7 +290,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _bestAsset?.name ?? 'AniFox Windows Installer',
+                    _bestAsset?.name ?? 'Oxyn Windows Installer',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
@@ -340,7 +340,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text(
-                      '[Preview Mode] On Windows, this exits AniFox so setup can update files.',
+                      '[Preview Mode] On Windows, this exits Oxyn so setup can update files.',
                     ),
                   ),
                 );
@@ -349,7 +349,7 @@ class _WindowsUpdateWidgetState extends State<WindowsUpdateWidget> {
               }
             },
             icon: const Icon(Icons.exit_to_app_rounded),
-            label: const Text('Exit AniFox & Install'),
+            label: const Text('Exit Oxyn & Install'),
           ),
           const SizedBox(height: 8),
           OutlinedButton(

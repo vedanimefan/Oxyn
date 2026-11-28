@@ -1,19 +1,19 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/browse/ui/widgets/continue/continue_media_mixin.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/modules/history/state/history_provider.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/core/utils/responsive.dart';
-import 'package:anifox/modules/browse/ui/widgets/continue/continue_watching_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/continue/continue_reading_card.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/modules/browse/ui/widgets/continue/continue_media_mixin.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/modules/history/state/history_provider.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/core/utils/responsive.dart';
+import 'package:oxyn/modules/browse/ui/widgets/continue/continue_watching_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/continue/continue_reading_card.dart';
 
 class ContinueHistoryScreen extends ConsumerStatefulWidget {
   final MediaType type;

@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/modules/schedule/data/services/anilist_calendar_service.dart';
-import 'package:anifox/modules/schedule/data/services/kitsu_calendar_service.dart';
-import 'package:anifox/modules/schedule/data/services/mal_calendar_service.dart';
-import 'package:anifox/modules/schedule/data/services/simkl_calendar_service.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_source.dart';
-import 'package:anifox/modules/schedule/models/services/calendar_service.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/modules/schedule/data/services/anilist_calendar_service.dart';
+import 'package:oxyn/modules/schedule/data/services/kitsu_calendar_service.dart';
+import 'package:oxyn/modules/schedule/data/services/mal_calendar_service.dart';
+import 'package:oxyn/modules/schedule/data/services/simkl_calendar_service.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_source.dart';
+import 'package:oxyn/modules/schedule/models/services/calendar_service.dart';
 
 final calendarServiceFactoryProvider = Provider<CalendarServiceFactory>((ref) {
   final http = ref.watch(httpClientProvider);

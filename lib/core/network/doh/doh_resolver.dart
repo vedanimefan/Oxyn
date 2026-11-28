@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/core/network/doh/doh_cache.dart';
-import 'package:anifox/core/network/doh/doh_provider.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/network/doh/doh_cache.dart';
+import 'package:oxyn/core/network/doh/doh_provider.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 
 class DohTestResult {
   final bool success;

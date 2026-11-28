@@ -1,10 +1,10 @@
 {
-  "app-id": "dev.itzfallenme.anifox",
+  "app-id": "dev.arct.oxyn",
   "branch": "stable",
   "runtime": "org.gnome.Platform",
   "runtime-version": "51",
   "sdk": "org.gnome.Sdk",
-  "command": "anifox",
+  "command": "oxyn",
   "finish-args": [
     "--share=ipc",
     "--share=network",
@@ -20,16 +20,16 @@
   ],
   "modules": [
     {
-      "name": "anifox",
+      "name": "oxyn",
       "buildsystem": "simple",
       "build-commands": [
         "install -d /app/libexec",
-        "cp -a bundle /app/libexec/anifox",
-        "install -Dm755 anifox-wrapper /app/bin/anifox",
-        "install -Dm644 dev.itzfallenme.anifox.desktop /app/share/applications/dev.itzfallenme.anifox.desktop",
-        "install -Dm644 dev.itzfallenme.anifox.metainfo.xml /app/share/metainfo/dev.itzfallenme.anifox.metainfo.xml",
-        "install -Dm644 app_icon.png /app/share/icons/hicolor/512x512/apps/dev.itzfallenme.anifox.png",
-        "install -Dm644 LICENSE /app/share/licenses/dev.itzfallenme.anifox/LICENSE"
+        "cp -a bundle /app/libexec/oxyn",
+        "install -Dm755 oxyn-wrapper /app/bin/oxyn",
+        "install -Dm644 dev.arct.oxyn.desktop /app/share/applications/dev.arct.oxyn.desktop",
+        "install -Dm644 dev.arct.oxyn.metainfo.xml /app/share/metainfo/dev.arct.oxyn.metainfo.xml",
+        "install -Dm644 app_icon.png /app/share/icons/hicolor/512x512/apps/dev.arct.oxyn.png",
+        "install -Dm644 LICENSE /app/share/licenses/dev.arct.oxyn/LICENSE"
       ],
       "sources": [
         {
@@ -39,15 +39,15 @@
         },
         {
           "type": "file",
-          "path": "packaging/flatpak/anifox-wrapper"
+          "path": "packaging/flatpak/oxyn-wrapper"
         },
         {
           "type": "file",
-          "path": "packaging/flatpak/dev.itzfallenme.anifox.desktop"
+          "path": "packaging/flatpak/dev.arct.oxyn.desktop"
         },
         {
           "type": "file",
-          "path": "packaging/flatpak/dev.itzfallenme.anifox.metainfo.xml"
+          "path": "packaging/flatpak/dev.arct.oxyn.metainfo.xml"
         },
         {
           "type": "file",

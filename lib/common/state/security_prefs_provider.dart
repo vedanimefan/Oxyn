@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/services/security_service.dart';
-import 'package:anifox/common/state/storage_provider.dart';
+import 'package:oxyn/core/services/security_service.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
 
 enum LockTimeout {
   immediately('Immediately', Duration.zero),

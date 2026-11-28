@@ -7,15 +7,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
 
-import 'package:anifox/modules/playback/ui/widgets/custom_subtitle_overlay.dart';
-import 'package:anifox/modules/playback/state/custom_subtitle_provider.dart';
-import 'package:anifox/common/models/video_stream.dart';
-import 'package:anifox/modules/playback/utils/subtitle_parser.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/modules/playback/ui/widgets/custom_subtitle_overlay.dart';
+import 'package:oxyn/modules/playback/state/custom_subtitle_provider.dart';
+import 'package:oxyn/common/models/video_stream.dart';
+import 'package:oxyn/modules/playback/utils/subtitle_parser.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 final _debugSubtitleContentProvider = StateProvider<String>(
   (ref) => _testBasicSrt,

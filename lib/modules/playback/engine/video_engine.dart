@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:anifox/common/models/video_stream.dart';
+import 'package:oxyn/common/models/video_stream.dart';
 
 enum PlayerStatus { idle, loading, playing, paused, buffering, ended, error }
 

@@ -1,4 +1,4 @@
-import 'package:anifox/common/state/content_prefs_provider.dart';
+import 'package:oxyn/common/state/content_prefs_provider.dart';
 
 class AnilistTrackerQueries {
   static const String search = '''

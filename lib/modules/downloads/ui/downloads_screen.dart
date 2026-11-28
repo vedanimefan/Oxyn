@@ -5,9 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:open_file/open_file.dart';
 
-import 'package:anifox/modules/downloads/data/download_store.dart';
-import 'package:anifox/modules/downloads/models/download_task.dart';
-import 'package:anifox/modules/downloads/state/downloads_provider.dart';
+import 'package:oxyn/modules/downloads/data/download_store.dart';
+import 'package:oxyn/modules/downloads/models/download_task.dart';
+import 'package:oxyn/modules/downloads/state/downloads_provider.dart';
 
 enum _DownloadFilter { all, active, ready }
 
@@ -562,7 +562,7 @@ class _EmptyDownloads extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'Open any episode, tap download in the player, and pick a '
-              'quality. AniFox keeps the file here for offline viewing.',
+              'quality. Oxyn keeps the file here for offline viewing.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: cs.onSurfaceVariant,

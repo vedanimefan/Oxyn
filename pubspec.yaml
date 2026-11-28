@@ -1,16 +1,15 @@
-name: anifox
-description: "AniFox — open-source anime, movie and TV streaming client."
+name: oxyn
+description: "Oxyn — a beautiful, privacy-first YouTube client."
 publish_to: "none"
 version: 1.0.0+1
-homepage: https://github.com/ItzFallenMe/AniFox
-repository: https://github.com/ItzFallenMe/AniFox
-issue_tracker: https://github.com/ItzFallenMe/AniFox/issues
+homepage: https://github.com/Arct-Developments/Oxyn
+repository: https://github.com/Arct-Developments/Oxyn
+issue_tracker: https://github.com/Arct-Developments/Oxyn/issues
 topics:
   - flutter
-  - anime
+  - youtube
+  - video
   - streaming
-  - movies
-  - tv
 
 environment:
   sdk: ^3.9.2
@@ -151,13 +150,13 @@ flutter:
 
 inno_bundle:
   id: 17cd6e7b-cedc-43b7-86b1-4de6ab23dd4d
-  name: AniFox
+  name: Oxyn
   installer_icon: assets/images/installer.ico
-  description: AniFox - anime, movie and TV streaming client.
-  publisher: itzfallenme
-  url: https://github.com/itzfallenme/anifox
-  support_url: https://github.com/itzfallenme/anifox/issues
-  updates_url: https://github.com/itzfallenme/anifox/releases
+  description: Oxyn - a beautiful, privacy-first YouTube client.
+  publisher: Arct-Developments
+  url: https://github.com/Arct-Developments/Oxyn
+  support_url: https://github.com/Arct-Developments/Oxyn/issues
+  updates_url: https://github.com/Arct-Developments/Oxyn/releases
   languages:
     - english
   license_file: LICENSE

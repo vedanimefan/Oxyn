@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/core/utils/env.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/core/utils/env.dart';
 
 /// Reads TMDB catalogs the same way the website does.
 ///

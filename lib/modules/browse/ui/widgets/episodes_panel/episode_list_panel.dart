@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:anifox/core/utils/responsive.dart';
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/ui/widgets/episodes_panel/episode_tiles.dart';
-import 'package:anifox/modules/browse/state/episodes_provider.dart';
-import 'package:anifox/modules/browse/state/matched_media_provider.dart';
-import 'package:anifox/modules/reader/state/preferred_scanlator_provider.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/staggered_fade_in.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
+import 'package:oxyn/core/utils/responsive.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/ui/widgets/episodes_panel/episode_tiles.dart';
+import 'package:oxyn/modules/browse/state/episodes_provider.dart';
+import 'package:oxyn/modules/browse/state/matched_media_provider.dart';
+import 'package:oxyn/modules/reader/state/preferred_scanlator_provider.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/staggered_fade_in.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
 
-import 'package:anifox/modules/history/state/history_provider.dart';
-import 'package:anifox/modules/tracking/state/media_tracking_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/modules/episode_meta/state/episode_metadata_providers.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_episode_list_panel.dart';
+import 'package:oxyn/modules/history/state/history_provider.dart';
+import 'package:oxyn/modules/tracking/state/media_tracking_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/modules/episode_meta/state/episode_metadata_providers.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_episode_list_panel.dart';
 
 export 'episode_tiles.dart';
 

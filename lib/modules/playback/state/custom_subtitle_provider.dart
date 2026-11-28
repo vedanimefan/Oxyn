@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/modules/playback/utils/subtitle_parser.dart';
-import 'package:anifox/modules/playback/state/player_controller.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/modules/playback/utils/subtitle_parser.dart';
+import 'package:oxyn/modules/playback/state/player_controller.dart';
 
 final customSubtitleProvider = FutureProvider.autoDispose<List<SubtitleCue>>((
   ref,

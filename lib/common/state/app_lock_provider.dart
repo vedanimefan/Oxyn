@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/services/security_service.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/common/state/security_prefs_provider.dart';
+import 'package:oxyn/core/services/security_service.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/common/state/security_prefs_provider.dart';
 
 class AppLockState {
   final bool isLocked;

@@ -1,8 +1,8 @@
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 /// How a source delivers content to the app.
 ///
-/// AniFox ships with its own embed sources. User-managed source integrations
+/// Oxyn ships with its own embed sources. User-managed source integrations
 /// are intentionally not part of the application.
 enum StreamSourceKind { builtin }
 

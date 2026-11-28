@@ -1,12 +1,12 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:anifox/modules/tracking/models/models/tracker_profile.dart';
-import 'package:anifox/modules/tracking/engine/tracking_service.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_profile.dart';
+import 'package:oxyn/modules/tracking/engine/tracking_service.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
 
 enum TrackerType {
   anilist('AniList'),

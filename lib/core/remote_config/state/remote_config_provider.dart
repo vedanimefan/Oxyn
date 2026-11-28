@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/core/remote_config/models/remote_config.dart';
-import 'package:anifox/core/remote_config/services/remote_config_service.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/core/remote_config/models/remote_config.dart';
+import 'package:oxyn/core/remote_config/services/remote_config_service.dart';
 
 final remoteConfigServiceProvider = Provider<RemoteConfigService>((ref) {
   final prefs = ref.watch(sharedPreferencesProvider);

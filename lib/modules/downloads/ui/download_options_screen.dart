@@ -6,9 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/downloads/data/download_provider.dart';
-import 'package:anifox/modules/downloads/state/downloads_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/downloads/data/download_provider.dart';
+import 'package:oxyn/modules/downloads/state/downloads_provider.dart';
 
 class DownloadOptionsScreen extends ConsumerStatefulWidget {
   final UnifiedMedia media;

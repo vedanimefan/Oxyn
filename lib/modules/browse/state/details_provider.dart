@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/browse/data/tmdb_api.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
+import 'package:oxyn/modules/browse/data/tmdb_api.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
 
 class DetailsArgs {
   final String id;

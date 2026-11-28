@@ -1,8 +1,8 @@
 import 'dart:ui' as ui;
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/core/theme/exclusive_schemes.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
+import 'package:oxyn/core/theme/exclusive_schemes.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
 
 class ThemePaletteItem {
   final String id;

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/playback/models/media_kit_prefs.dart';
-import 'package:anifox/modules/playback/state/media_kit_prefs_provider.dart';
-import 'package:anifox/modules/preferences/ui/widgets/raw_config_override_sheet.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/modules/playback/models/media_kit_prefs.dart';
+import 'package:oxyn/modules/playback/state/media_kit_prefs_provider.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/raw_config_override_sheet.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
 
 class MediaKitAdvancedSettings extends ConsumerWidget {
   const MediaKitAdvancedSettings({super.key});

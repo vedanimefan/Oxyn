@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/modules/tracking/state/tracker_auth_provider.dart';
-import 'package:anifox/modules/library/state/cloud_library_provider.dart';
-import 'package:anifox/modules/tracking/models/isar_tracker_link.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_list_item.dart';
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/engine/tracking_service.dart';
-import 'package:anifox/modules/tracking/ui/widgets/edit_tracker_sheet.dart';
-import 'package:anifox/modules/tracking/ui/widgets/link_tracker_dialog.dart';
-import 'package:anifox/modules/tracking/state/media_tracking_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_link_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/modules/tracking/state/tracker_auth_provider.dart';
+import 'package:oxyn/modules/library/state/cloud_library_provider.dart';
+import 'package:oxyn/modules/tracking/models/isar_tracker_link.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_list_item.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/engine/tracking_service.dart';
+import 'package:oxyn/modules/tracking/ui/widgets/edit_tracker_sheet.dart';
+import 'package:oxyn/modules/tracking/ui/widgets/link_tracker_dialog.dart';
+import 'package:oxyn/modules/tracking/state/media_tracking_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_link_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 class TrackerManagerSheet extends ConsumerWidget {
   final UnifiedMedia media;

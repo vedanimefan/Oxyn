@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/utils/formatting.dart';
-import 'package:anifox/modules/playback/models/aniskip_prefs.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/state/aniskip_prefs_provider.dart';
-import 'package:anifox/modules/playback/state/player_controller.dart';
-import 'package:anifox/modules/playback/state/player_prefs_provider.dart';
-import 'package:anifox/common/models/video_server.dart';
-import 'package:anifox/common/models/video_stream.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/marquee_text.dart';
+import 'package:oxyn/core/utils/formatting.dart';
+import 'package:oxyn/modules/playback/models/aniskip_prefs.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/state/aniskip_prefs_provider.dart';
+import 'package:oxyn/modules/playback/state/player_controller.dart';
+import 'package:oxyn/modules/playback/state/player_prefs_provider.dart';
+import 'package:oxyn/common/models/video_server.dart';
+import 'package:oxyn/common/models/video_stream.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/marquee_text.dart';
 
 export 'bottom_controls.dart';
 export 'center_controls.dart';

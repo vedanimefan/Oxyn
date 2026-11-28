@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/common/state/backup_provider.dart';
-import 'package:anifox/core/services/backup_service.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/common/state/backup_provider.dart';
+import 'package:oxyn/core/services/backup_service.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class BackupSettingsScreen extends ConsumerStatefulWidget {
   const BackupSettingsScreen({super.key});
@@ -87,7 +87,7 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
         await SharePlus.instance.share(
           ShareParams(
             files: [XFile(tempFile.path)],
-            text: 'AniFox Backup ($fileName)',
+            text: 'Oxyn Backup ($fileName)',
           ),
         );
         return;

@@ -1,22 +1,22 @@
 import 'dart:io';
 
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/core/utils/formatting.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/rows/horizontal_section.dart';
-import 'package:anifox/modules/browse/ui/widgets/sheets/characters_sheet.dart';
-import 'package:anifox/modules/alerts/models/models/notification_subscription.dart';
-import 'package:anifox/modules/alerts/ui/widgets/notification_subscription_sheet.dart';
-import 'package:anifox/modules/alerts/state/notification_subscriptions_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/staggered_fade_in.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/core/utils/formatting.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/rows/horizontal_section.dart';
+import 'package:oxyn/modules/browse/ui/widgets/sheets/characters_sheet.dart';
+import 'package:oxyn/modules/alerts/models/models/notification_subscription.dart';
+import 'package:oxyn/modules/alerts/ui/widgets/notification_subscription_sheet.dart';
+import 'package:oxyn/modules/alerts/state/notification_subscriptions_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/staggered_fade_in.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
 
 class AboutTabWidget extends ConsumerStatefulWidget {
   final UnifiedMedia media;

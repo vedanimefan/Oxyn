@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_profile.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_profile.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
 
 final trackerProfileProvider =
     NotifierProvider<TrackerProfileProvider, Map<TrackerType, TrackerProfile>>(

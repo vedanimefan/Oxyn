@@ -1,51 +1,51 @@
 package_rename_config-production:
   android:
-    app_name: "AniFox"
-    package_name: "dev.itzfallenme.anifox"
+    app_name: "Oxyn"
+    package_name: "dev.arct.oxyn"
 
   ios:
-    app_name: "AniFox"
-    bundle_name: "AniFox"
-    package_name: "dev.itzfallenme.anifox"
+    app_name: "Oxyn"
+    bundle_name: "Oxyn"
+    package_name: "dev.arct.oxyn"
 
   macos:
-    app_name: "AniFox"
-    package_name: "dev.itzfallenme.anifox"
-    copyright_notice: "Copyright © 2026"
+    app_name: "Oxyn"
+    package_name: "dev.arct.oxyn"
+    copyright_notice: "Copyright © 2026 Arct-Developments"
 
   linux:
-    app_name: "AniFox"
-    package_name: "dev.itzfallenme.anifox"
-    exe_name: "anifox"
+    app_name: "Oxyn"
+    package_name: "dev.arct.oxyn"
+    exe_name: "oxyn"
 
   windows:
-    app_name: "AniFox"
-    organization: "itzfallenme"
-    copyright_notice: "Copyright © 2026"
-    exe_name: "anifox"
+    app_name: "Oxyn"
+    organization: "ArctDevelopments"
+    copyright_notice: "Copyright © 2026 Arct-Developments"
+    exe_name: "oxyn"
 
 package_rename_config-development:
   android:
-    app_name: "AniFox Dev"
-    package_name: "dev.itzfallenme.anifox.dev"
+    app_name: "Oxyn Dev"
+    package_name: "dev.arct.oxyn.dev"
 
   ios:
-    app_name: "AniFox Dev"
-    bundle_name: "AniFox Dev"
-    package_name: "dev.itzfallenme.anifox.dev"
+    app_name: "Oxyn Dev"
+    bundle_name: "Oxyn Dev"
+    package_name: "dev.arct.oxyn.dev"
 
   macos:
-    app_name: "AniFox Dev"
-    package_name: "dev.itzfallenme.anifox.dev"
-    copyright_notice: "Copyright © 2026"
+    app_name: "Oxyn Dev"
+    package_name: "dev.arct.oxyn.dev"
+    copyright_notice: "Copyright © 2026 Arct-Developments"
 
   linux:
-    app_name: "AniFox Dev"
-    package_name: "dev.itzfallenme.anifox.dev"
-    exe_name: "anifox-dev"
+    app_name: "Oxyn Dev"
+    package_name: "dev.arct.oxyn.dev"
+    exe_name: "oxyn-dev"
 
   windows:
-    app_name: "AniFox Dev"
-    organization: "itzfallenme"
-    copyright_notice: "Copyright © 2026"
-    exe_name: "anifox-dev"
+    app_name: "Oxyn Dev"
+    organization: "ArctDevelopments"
+    copyright_notice: "Copyright © 2026 Arct-Developments"
+    exe_name: "oxyn-dev"

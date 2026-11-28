@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 import '../components/card_badges.dart';
 import '../components/card_metadata.dart';
 import '../components/card_thumbnail.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class MinimalCard extends StatelessWidget {
   final UnifiedMedia media;

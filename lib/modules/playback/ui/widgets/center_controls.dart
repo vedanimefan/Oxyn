@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/browse/models/media_args.dart';
-import 'package:anifox/modules/browse/state/episodes_provider.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/playback/ui/widgets/player_controls.dart';
-import 'package:anifox/modules/playback/state/player_controller.dart';
+import 'package:oxyn/modules/browse/models/media_args.dart';
+import 'package:oxyn/modules/browse/state/episodes_provider.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/playback/ui/widgets/player_controls.dart';
+import 'package:oxyn/modules/playback/state/player_controller.dart';
 
 class CenterControls extends ConsumerStatefulWidget {
   final bool showControls;

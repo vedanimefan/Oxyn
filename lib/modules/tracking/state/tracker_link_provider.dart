@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/database_provider.dart';
-import 'package:anifox/modules/tracking/models/isar_tracker_link.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/common/state/database_provider.dart';
+import 'package:oxyn/modules/tracking/models/isar_tracker_link.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
 
 final trackerLinkProvider =
     AsyncNotifierProvider.family<

@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar_community/isar.dart';
-import 'package:anifox/common/state/database_provider.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/state/database_provider.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
-class AniFoxLocalMetrics {
+class OxynLocalMetrics {
   final int streamedSessions;
   final double hoursWatched;
   final int uniqueSeriesTracked;
   final int chaptersRead;
 
-  const AniFoxLocalMetrics({
+  const OxynLocalMetrics({
     required this.streamedSessions,
     required this.hoursWatched,
     required this.uniqueSeriesTracked,
@@ -19,7 +19,7 @@ class AniFoxLocalMetrics {
 }
 
 final anifoxLocalMetricsProvider =
-    FutureProvider.autoDispose<AniFoxLocalMetrics>((ref) async {
+    FutureProvider.autoDispose<OxynLocalMetrics>((ref) async {
       final isar = ref.watch(databaseProvider);
       final entries = await isar.historyEntrys.where().findAll();
       final watchEntries = entries
@@ -35,7 +35,7 @@ final anifoxLocalMetricsProvider =
       );
       final uniqueSeries = watchEntries.map((e) => e.mediaId).toSet().length;
 
-      return AniFoxLocalMetrics(
+      return OxynLocalMetrics(
         streamedSessions: watchEntries.length,
         hoursWatched: totalMillis / 3600000.0,
         uniqueSeriesTracked: uniqueSeries,

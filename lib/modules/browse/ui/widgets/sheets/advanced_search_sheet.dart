@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/browse/models/models/search_filter_options.dart';
-import 'package:anifox/modules/browse/state/metadata_tags_provider.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/unified_search_bar.dart';
+import 'package:oxyn/modules/browse/models/models/search_filter_options.dart';
+import 'package:oxyn/modules/browse/state/metadata_tags_provider.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/unified_search_bar.dart';
 
 class AdvancedSearchSheet extends ConsumerStatefulWidget {
   final String initialQuery;

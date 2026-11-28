@@ -3,16 +3,16 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:screenshot/screenshot.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
 
-import 'package:anifox/modules/history/state/history_provider.dart';
-import 'package:anifox/modules/playback/engine/video_engine.dart';
-import 'package:anifox/modules/tracking/engine/sync_engine.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/models/video_server.dart';
-import 'package:anifox/common/state/security_prefs_provider.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
+import 'package:oxyn/modules/history/state/history_provider.dart';
+import 'package:oxyn/modules/playback/engine/video_engine.dart';
+import 'package:oxyn/modules/tracking/engine/sync_engine.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/models/video_server.dart';
+import 'package:oxyn/common/state/security_prefs_provider.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
 
 // Holds current media info passed to ProgressTracker on each save tick.
 class ProgressContext {

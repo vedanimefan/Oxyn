@@ -5,20 +5,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_single_instance/flutter_single_instance.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/app_init.dart';
-import 'package:anifox/common/state/database_provider.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/core/router/app_router.dart';
+import 'package:oxyn/app_init.dart';
+import 'package:oxyn/common/state/database_provider.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/core/router/app_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/network/doh/doh_resolver.dart';
-import 'package:anifox/core/network/session_manager.dart';
-import 'package:anifox/core/remote_config/ui/remote_config_listener.dart';
-import 'package:anifox/core/theme/app_theme.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/privacy/ui/security_gate_wrapper.dart';
-import 'package:anifox/common/widgets/global_background.dart';
+import 'package:oxyn/core/network/doh/doh_resolver.dart';
+import 'package:oxyn/core/network/session_manager.dart';
+import 'package:oxyn/core/remote_config/ui/remote_config_listener.dart';
+import 'package:oxyn/core/theme/app_theme.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/privacy/ui/security_gate_wrapper.dart';
+import 'package:oxyn/common/widgets/global_background.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 final _log = AppLogger.scope('Main');
@@ -83,7 +83,7 @@ void main(List<String> args) async {
             databaseProvider.overrideWith((ref) => init.isar),
             sharedPreferencesProvider.overrideWith((ref) => sharedPreference),
           ],
-          child: const AniFoxApp(),
+          child: const OxynApp(),
         ),
       ),
     );
@@ -115,10 +115,10 @@ void main(List<String> args) async {
   }
 }
 
-class AniFoxApp extends ConsumerWidget {
-  const AniFoxApp({super.key});
+class OxynApp extends ConsumerWidget {
+  const OxynApp({super.key});
 
-  static final _log = AppLogger.scope(AniFoxApp);
+  static final _log = AppLogger.scope(OxynApp);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -140,7 +140,7 @@ class AniFoxApp extends ConsumerWidget {
 
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,
-          title: 'AniFox',
+          title: 'Oxyn',
           themeMode: themePrefs.themeMode,
           theme: lightTheme,
           darkTheme: darkTheme,

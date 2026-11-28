@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/modules/browse/models/models/search_filter_options.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/playback/models/player_mode.dart';
-import 'package:anifox/modules/reader/models/reader_mode.dart';
-import 'package:anifox/core/services/backup_service.dart';
+import 'package:oxyn/modules/browse/models/models/search_filter_options.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/playback/models/player_mode.dart';
+import 'package:oxyn/modules/reader/models/reader_mode.dart';
+import 'package:oxyn/core/services/backup_service.dart';
 
 extension AppNavigator on BuildContext {
   // Splash & Onboarding & Home

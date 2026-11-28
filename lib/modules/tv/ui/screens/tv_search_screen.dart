@@ -1,21 +1,21 @@
 import 'dart:async';
 
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/core/utils/focus_hover_detector.dart';
-import 'package:anifox/modules/browse/state/discovery_prefs_provider.dart';
-import 'package:anifox/modules/browse/state/metadata_tags_provider.dart';
-import 'package:anifox/modules/browse/state/search_provider.dart';
-import 'package:anifox/modules/tv/ui/screens/tv_home_screen.dart';
-import 'package:anifox/modules/tv/ui/tv_scale.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_backdrop_background.dart';
-import 'package:anifox/modules/tv/ui/widgets/tv_smart_image.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/utils/media_type_utils.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/core/utils/focus_hover_detector.dart';
+import 'package:oxyn/modules/browse/state/discovery_prefs_provider.dart';
+import 'package:oxyn/modules/browse/state/metadata_tags_provider.dart';
+import 'package:oxyn/modules/browse/state/search_provider.dart';
+import 'package:oxyn/modules/tv/ui/screens/tv_home_screen.dart';
+import 'package:oxyn/modules/tv/ui/tv_scale.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_backdrop_background.dart';
+import 'package:oxyn/modules/tv/ui/widgets/tv_smart_image.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/utils/media_type_utils.dart';
 
 class TvSearchScreen extends ConsumerStatefulWidget {
   final MediaType initialType;

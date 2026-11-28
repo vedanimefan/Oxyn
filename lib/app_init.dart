@@ -7,19 +7,19 @@ import 'package:isar_community/isar.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:rhttp/rhttp.dart';
-import 'package:anifox/core/caching/cache_manager.dart';
-import 'package:anifox/core/caching/models/cache_entry.dart';
-import 'package:anifox/core/services/notification_service.dart';
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/modules/browse/models/media_preference.dart';
-import 'package:anifox/modules/browse/models/media_source_preference.dart';
-import 'package:anifox/modules/history/models/models/watch_history_entry.dart';
-import 'package:anifox/modules/history/models/models/read_history_entry.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/library/models/models/library_entry.dart';
-import 'package:anifox/modules/alerts/models/models/notification_subscription.dart';
-import 'package:anifox/modules/tracking/models/isar_tracker_link.dart';
+import 'package:oxyn/core/caching/cache_manager.dart';
+import 'package:oxyn/core/caching/models/cache_entry.dart';
+import 'package:oxyn/core/services/notification_service.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/modules/browse/models/media_preference.dart';
+import 'package:oxyn/modules/browse/models/media_source_preference.dart';
+import 'package:oxyn/modules/history/models/models/watch_history_entry.dart';
+import 'package:oxyn/modules/history/models/models/read_history_entry.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/library/models/models/library_entry.dart';
+import 'package:oxyn/modules/alerts/models/models/notification_subscription.dart';
+import 'package:oxyn/modules/tracking/models/isar_tracker_link.dart';
 import 'package:window_manager/window_manager.dart';
 
 class AppInit {
@@ -61,7 +61,7 @@ class AppInit {
       final dir = await getApplicationDocumentsDirectory();
       final dslDir = Platform.isAndroid || Platform.isIOS || Platform.isMacOS
           ? Directory(p.join(dir.path, 'dsl_providers'))
-          : Directory(p.join(dir.path, 'AniFox', 'dsl_providers'));
+          : Directory(p.join(dir.path, 'Oxyn', 'dsl_providers'));
 
       if (await dslDir.exists()) {
         await dslDir.delete(recursive: true);
@@ -119,7 +119,7 @@ class AppInit {
     final log = _log.child('_initDatabase');
 
     try {
-      final dir = await getDatabaseDirectory('AniFox');
+      final dir = await getDatabaseDirectory('Oxyn');
 
       isar = await Isar.open(
         [

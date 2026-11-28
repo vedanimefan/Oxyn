@@ -1,49 +1,49 @@
 # Third-party notices
 
-## MeManga scraper reference
+## AniFox
 
-Some manga source adapter logic and source research in
-`server/anifox-manga-api/server/` was ported and adapted from **MeManga** by
-meellm at commit
-[`4268b38a7cab2ea7e5a5d0612a5c15d05befb8b8`](https://github.com/meellm/MeManga/tree/4268b38a7cab2ea7e5a5d0612a5c15d05befb8b8).
-The upstream project is not used or run by AniFox.
+Oxyn's UI, theming system, preference modules and several shared widgets are
+derived from [AniFox](https://github.com/ItzFallenMe/AniFox) by ItzFallenMe.
+AniFox is licensed under the GNU General Public License v3.0.
 
-Upstream repository: <https://github.com/meellm/MeManga>
+## Flow
 
-The referenced project is licensed under the MIT License:
+The YouTube feature set and InnerTube request/response handling were informed by
+[Flow](https://github.com/aedev-group/Flow), a Kotlin YouTube and YouTube Music
+client licensed under the GNU General Public License v3.0. No Flow source code is
+compiled into Oxyn; behaviour and API contracts were reimplemented in Dart.
 
-```text
-MIT License
+## KatMusic
 
-Copyright (c) 2026 meellm
+The Discord Rich Presence integration was informed by
+[KatMusic](https://github.com/Arct-Development/KatMusic).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## Community APIs
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Oxyn optionally queries these public, community-run services:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+- [SponsorBlock](https://sponsor.ajay.app/) — crowd-sourced sponsor segments.
+  SponsorBlock data is licensed under
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [DeArrow](https://dearrow.ajay.app/) — community titles and thumbnails.
+- [Return YouTube Dislike](https://returnyoutubedislike.com/) — dislike counts.
 
-## Web fonts
+These services are independent of Oxyn and have their own terms and privacy
+policies.
 
-The web client bundles Inter and Outfit font files in `website/app/fonts/`.
-Inter is Copyright (c) 2016 The Inter Project Authors; Outfit is Copyright 2021
-The Outfit Project Authors. Both font families are licensed under the SIL Open
-Font License, Version 1.1. The complete license and copyright notices are in
-[`website/app/fonts/OFL.txt`](website/app/fonts/OFL.txt).
+## Flutter packages
 
-AniFox-specific changes and the overall application are maintained by
-[ItzFallenMe](https://github.com/ItzFallenMe) and licensed as described in the
-root [`LICENSE`](LICENSE).
+Oxyn uses open-source Flutter and Dart packages listed in `pubspec.yaml`,
+including `media_kit`/MPV for playback, `flutter_riverpod`, `go_router`,
+`cached_network_image`, `flutter_launcher_icons` and `image`. Their licenses are
+available in the respective package repositories and in the generated
+`NOTICES` file of a release build.
+
+## YouTube
+
+YouTube is a trademark of Google LLC. Oxyn is not affiliated with, endorsed by or
+sponsored by Google or YouTube. No YouTube code or media is bundled with Oxyn.
+
+Oxyn-specific changes and the overall application are maintained by
+[Arct-Developments](https://github.com/Arct-Developments) and licensed under the
+GNU General Public License v3.0. See the root [`LICENSE`](LICENSE).

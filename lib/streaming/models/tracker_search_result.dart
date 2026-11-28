@@ -1,4 +1,4 @@
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 class TrackerSearchResult {
   final String id;

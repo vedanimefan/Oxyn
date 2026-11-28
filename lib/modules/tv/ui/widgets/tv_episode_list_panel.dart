@@ -1,11 +1,11 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/core/utils/focus_hover_detector.dart';
-import 'package:anifox/core/utils/formatting.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_episode.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
+import 'package:oxyn/core/utils/focus_hover_detector.dart';
+import 'package:oxyn/core/utils/formatting.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
 
 class TvEpisodeListPanel extends StatelessWidget {
   final List<UnifiedEpisode> episodes;

@@ -1,5 +1,5 @@
 import 'package:http/http.dart' as http;
-import 'package:anifox/core/network/http_client.dart';
+import 'package:oxyn/core/network/http_client.dart';
 
 class HTTPAdapter extends http.BaseClient {
   final HTTP api;

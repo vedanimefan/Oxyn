@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 enum AdultContentMode {
   safe('Safe'),

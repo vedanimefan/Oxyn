@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/network/doh/doh_provider.dart';
-import 'package:anifox/core/network/doh/doh_resolver.dart';
-import 'package:anifox/common/state/storage_provider.dart';
+import 'package:oxyn/core/network/doh/doh_provider.dart';
+import 'package:oxyn/core/network/doh/doh_resolver.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
 
 class DohPrefs {
   final DohProvider provider;

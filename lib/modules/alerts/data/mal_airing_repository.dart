@@ -1,7 +1,7 @@
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/modules/alerts/models/models/airing_schedule.dart';
-import 'package:anifox/modules/alerts/data/airing_data_repository.dart';
-import 'package:anifox/modules/tracking/engine/trackers/mal/mal_metadata.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/modules/alerts/models/models/airing_schedule.dart';
+import 'package:oxyn/modules/alerts/data/airing_data_repository.dart';
+import 'package:oxyn/modules/tracking/engine/trackers/mal/mal_metadata.dart';
 
 class MALAiringRepository implements AiringDataRepository {
   final HTTP _http;

@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/rendering.dart';
-import 'package:anifox/modules/playback/utils/parsers/subtitle_parser_base.dart';
-import 'package:anifox/modules/playback/utils/parsers/srt_parser.dart';
-import 'package:anifox/modules/playback/utils/parsers/ass_parser.dart';
+import 'package:oxyn/modules/playback/utils/parsers/subtitle_parser_base.dart';
+import 'package:oxyn/modules/playback/utils/parsers/srt_parser.dart';
+import 'package:oxyn/modules/playback/utils/parsers/ass_parser.dart';
 
-import 'package:anifox/core/utils/app_logger.dart';
-import 'package:anifox/core/network/http_client.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
+import 'package:oxyn/core/network/http_client.dart';
 
 class SubtitleCue {
   final Duration start;

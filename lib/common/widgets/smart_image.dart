@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/core/utils/image_headers.dart';
-import 'package:anifox/core/network/session_manager.dart';
-import 'package:anifox/core/network/network_config.dart';
+import 'package:oxyn/core/utils/image_headers.dart';
+import 'package:oxyn/core/network/session_manager.dart';
+import 'package:oxyn/core/network/network_config.dart';
 
 class SmartImage extends StatelessWidget {
   final String? imageUrl;

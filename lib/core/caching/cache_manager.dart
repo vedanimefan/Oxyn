@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar_community/isar.dart';
-import 'package:anifox/core/caching/cache_config.dart';
-import 'package:anifox/core/caching/models/cache_entry.dart';
-import 'package:anifox/common/state/database_provider.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/caching/cache_config.dart';
+import 'package:oxyn/core/caching/models/cache_entry.dart';
+import 'package:oxyn/common/state/database_provider.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 
 class CacheManager {
   final Isar _isar;

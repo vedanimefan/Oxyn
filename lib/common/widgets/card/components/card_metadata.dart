@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/widgets/marquee_text.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/widgets/marquee_text.dart';
 
 class PortraitMetadataRow extends StatelessWidget {
   final UnifiedMedia media;

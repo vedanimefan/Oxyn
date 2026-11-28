@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:anifox/core/utils/app_logger.dart';
+import 'package:oxyn/core/utils/app_logger.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -52,11 +52,11 @@ class NotificationService {
 
       const android = AndroidInitializationSettings('@mipmap/ic_launcher');
       const windows = WindowsInitializationSettings(
-        appName: 'AniFox',
+        appName: 'Oxyn',
         appUserModelId: 'com.example.anifox',
         guid: '123e4567-e89b-12d3-a456-426614174000',
       );
-      const linux = LinuxInitializationSettings(defaultActionName: 'AniFox');
+      const linux = LinuxInitializationSettings(defaultActionName: 'Oxyn');
 
       const settings = InitializationSettings(
         android: android,

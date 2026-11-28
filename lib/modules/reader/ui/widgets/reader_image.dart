@@ -1,7 +1,7 @@
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:anifox/modules/reader/state/reader_prefs_provider.dart';
+import 'package:oxyn/modules/reader/state/reader_prefs_provider.dart';
 
 class ReaderImage extends StatelessWidget {
   final String url;

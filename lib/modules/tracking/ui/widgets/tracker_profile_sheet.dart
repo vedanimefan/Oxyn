@@ -1,23 +1,23 @@
 import 'dart:io';
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_auth_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_profile.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/engine/remote_tracker.dart';
-import 'package:anifox/modules/tracking/state/tracker_profile_provider.dart';
-import 'package:anifox/modules/tracking/engine/trackers/anilist/anilist_tracker.dart';
-import 'package:anifox/modules/tracking/state/anifox_local_metrics_provider.dart';
-import 'package:anifox/modules/tracking/state/tracker_registry.dart';
-import 'package:anifox/modules/tracking/state/tracking_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
-import 'package:anifox/common/widgets/tracker_avatar.dart';
-import 'package:anifox/modules/tracking/ui/widgets/tracker_bio_renderer.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_auth_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_profile.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/engine/remote_tracker.dart';
+import 'package:oxyn/modules/tracking/state/tracker_profile_provider.dart';
+import 'package:oxyn/modules/tracking/engine/trackers/anilist/anilist_tracker.dart';
+import 'package:oxyn/modules/tracking/state/anifox_local_metrics_provider.dart';
+import 'package:oxyn/modules/tracking/state/tracker_registry.dart';
+import 'package:oxyn/modules/tracking/state/tracking_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
+import 'package:oxyn/common/widgets/tracker_avatar.dart';
+import 'package:oxyn/modules/tracking/ui/widgets/tracker_bio_renderer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class TrackerProfileSheet extends ConsumerStatefulWidget {
@@ -1162,7 +1162,7 @@ class _TrackerProfileSheetState extends ConsumerState<TrackerProfileSheet> {
   Widget _buildLocalMetricsCard(
     ThemeData theme,
     ColorScheme cs,
-    AniFoxLocalMetrics m,
+    OxynLocalMetrics m,
   ) {
     return Container(
       margin: const EdgeInsets.only(top: 24),
@@ -1180,7 +1180,7 @@ class _TrackerProfileSheetState extends ConsumerState<TrackerProfileSheet> {
               Icon(Icons.analytics_outlined, size: 18, color: cs.primary),
               const SizedBox(width: 8),
               Text(
-                'AniFox Local Telemetry',
+                'Oxyn Local Telemetry',
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -1189,7 +1189,7 @@ class _TrackerProfileSheetState extends ConsumerState<TrackerProfileSheet> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Device-only interaction analytics powered by AniFox Engine',
+            'Device-only interaction analytics powered by Oxyn Engine',
             style: theme.textTheme.labelSmall?.copyWith(
               color: cs.onSurfaceVariant,
             ),

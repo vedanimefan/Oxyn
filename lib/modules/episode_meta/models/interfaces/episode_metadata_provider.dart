@@ -1,5 +1,5 @@
-import 'package:anifox/modules/episode_meta/models/models/episode_metadata.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/modules/episode_meta/models/models/episode_metadata.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 abstract class EpisodeMetadataProvider {
   String get id;

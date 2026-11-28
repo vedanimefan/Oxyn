@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:isar_community/isar.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 
 part 'read_history_entry.g.dart';
 

@@ -21,7 +21,7 @@ class Env {
 
   static const TMDB_API_KEY = String.fromEnvironment('TMDB_API_KEY');
 
-  /// Root origin for the AniFox web app and its shared `/api` routes.
+  /// Root origin for the Oxyn web app and its shared `/api` routes.
   static const ANIFOX_API_URL = String.fromEnvironment('ANIFOX_API_URL');
 
   /// Discord application id. This is public configuration, not a secret.

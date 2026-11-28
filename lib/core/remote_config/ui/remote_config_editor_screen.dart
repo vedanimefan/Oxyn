@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/remote_config/models/remote_config.dart';
-import 'package:anifox/core/remote_config/state/remote_config_provider.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/streaming/catalog.dart';
-import 'package:anifox/common/widgets/app_dialog.dart';
+import 'package:oxyn/core/remote_config/models/remote_config.dart';
+import 'package:oxyn/core/remote_config/state/remote_config_provider.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/streaming/catalog.dart';
+import 'package:oxyn/common/widgets/app_dialog.dart';
 
 class RemoteConfigEditorScreen extends ConsumerStatefulWidget {
   const RemoteConfigEditorScreen({super.key});

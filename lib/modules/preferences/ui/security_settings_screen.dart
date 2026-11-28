@@ -1,18 +1,18 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/network/doh/doh_provider.dart';
-import 'package:anifox/core/network/doh/doh_resolver.dart';
-import 'package:anifox/core/services/security_service.dart';
-import 'package:anifox/modules/privacy/ui/widgets/pin_input_sheet.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/state/app_lock_provider.dart';
-import 'package:anifox/common/state/doh_prefs_provider.dart';
-import 'package:anifox/common/state/security_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/confirmation_bottom_sheet.dart';
+import 'package:oxyn/core/network/doh/doh_provider.dart';
+import 'package:oxyn/core/network/doh/doh_resolver.dart';
+import 'package:oxyn/core/services/security_service.dart';
+import 'package:oxyn/modules/privacy/ui/widgets/pin_input_sheet.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/state/app_lock_provider.dart';
+import 'package:oxyn/common/state/doh_prefs_provider.dart';
+import 'package:oxyn/common/state/security_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/widgets/confirmation_bottom_sheet.dart';
 
 class SecuritySettingsScreen extends ConsumerWidget {
   const SecuritySettingsScreen({super.key});
@@ -119,7 +119,7 @@ class SecuritySettingsScreen extends ConsumerWidget {
               SettingsSwitchTile(
                 icon: Icons.lock_outline_rounded,
                 title: 'Enable App Lock',
-                subtitle: 'Require authentication to open AniFox',
+                subtitle: 'Require authentication to open Oxyn',
                 value: prefs.isAppLockEnabled,
                 onChanged: (enabled) async {
                   if (enabled) {
@@ -306,7 +306,7 @@ class SecuritySettingsScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Incognito Mode prevents AniFox from saving your watch progress, read history, or syncing activity to your connected trackers (MAL, AniList, etc.).',
+                            'Incognito Mode prevents Oxyn from saving your watch progress, read history, or syncing activity to your connected trackers (MAL, AniList, etc.).',
                             style: textTheme.bodyMedium,
                           ),
                           const SizedBox(height: 16),
@@ -469,7 +469,7 @@ class SecuritySettingsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 14),
             Text(
-              'DNS over HTTPS (DoH) encrypts all domain name queries via HTTPS to prevent ISP snooping, ISP domain hijacking, and censorship. By default, AniFox uses Cloudflare DNS (1.1.1.1) for maximum speed and privacy.',
+              'DNS over HTTPS (DoH) encrypts all domain name queries via HTTPS to prevent ISP snooping, ISP domain hijacking, and censorship. By default, Oxyn uses Cloudflare DNS (1.1.1.1) for maximum speed and privacy.',
               style: textTheme.bodyMedium,
             ),
             const SizedBox(height: 14),

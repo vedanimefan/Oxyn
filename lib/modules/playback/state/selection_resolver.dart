@@ -1,8 +1,8 @@
 import 'package:collection/collection.dart';
-import 'package:anifox/core/utils/http_x.dart';
-import 'package:anifox/core/network/http_client.dart';
-import 'package:anifox/common/models/video_server.dart';
-import 'package:anifox/common/models/video_stream.dart';
+import 'package:oxyn/core/utils/http_x.dart';
+import 'package:oxyn/core/network/http_client.dart';
+import 'package:oxyn/common/models/video_server.dart';
+import 'package:oxyn/common/models/video_stream.dart';
 
 const Map<String, List<String>> _languageAliases = {
   'en': ['en', 'eng', 'english'],

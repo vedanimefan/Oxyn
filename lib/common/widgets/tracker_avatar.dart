@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/material.dart';
 
 class TrackerAvatarWidget extends StatelessWidget {

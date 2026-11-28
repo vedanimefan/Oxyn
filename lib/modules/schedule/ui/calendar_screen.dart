@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/schedule/ui/widgets/calendar_day_row.dart';
-import 'package:anifox/modules/schedule/ui/widgets/calendar_source_selector.dart';
-import 'package:anifox/modules/schedule/ui/widgets/calendar_week_header.dart';
-import 'package:anifox/modules/schedule/state/calendar_prefs_provider.dart';
-import 'package:anifox/modules/schedule/state/calendar_schedule_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
+import 'package:oxyn/modules/schedule/ui/widgets/calendar_day_row.dart';
+import 'package:oxyn/modules/schedule/ui/widgets/calendar_source_selector.dart';
+import 'package:oxyn/modules/schedule/ui/widgets/calendar_week_header.dart';
+import 'package:oxyn/modules/schedule/state/calendar_prefs_provider.dart';
+import 'package:oxyn/modules/schedule/state/calendar_schedule_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});

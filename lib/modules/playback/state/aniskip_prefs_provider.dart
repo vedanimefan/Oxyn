@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/modules/playback/models/aniskip_prefs.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/modules/playback/models/aniskip_prefs.dart';
 
 final aniskipPrefsProvider =
     NotifierProvider<AniskipPrefsNotifier, AniSkipPrefs>(

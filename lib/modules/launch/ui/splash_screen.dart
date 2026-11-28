@@ -1,11 +1,8 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/welcome/onboarding_provider.dart';
-import 'package:anifox/modules/launch/ui/splash_quotes.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/app_logo.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:oxyn/common/widgets/app_logo.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -16,200 +13,99 @@ class SplashScreen extends ConsumerStatefulWidget {
 
 class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
-  String _status = 'Setting up runtime environment...';
-  late final AnimationController _animController;
-  late final Animation<double> _fadeAnimation;
-  late final Animation<double> _scaleAnimation;
-  late SplashQuote _currentQuote;
-  Timer? _quoteTimer;
+  late final AnimationController _controller;
+  late final Animation<double> _fade;
+  late final Animation<double> _scale;
 
   @override
   void initState() {
     super.initState();
-    _currentQuote = SplashQuotes.getRandomQuote();
-    _scheduleNextQuote();
-
-    _animController = AnimationController(
+    _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 900),
     );
-
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animController,
-        curve: const Interval(0.0, 0.5, curve: Curves.easeIn),
-      ),
+    _fade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0, 0.7, curve: Curves.easeOut),
     );
-
-    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animController,
-        curve: const Interval(0.0, 0.6, curve: Curves.easeOutBack),
-      ),
-    );
-
-    _animController.forward();
-    _initializeApp();
+    _scale = Tween<double>(
+      begin: 0.86,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
+    _controller.forward();
+    _bootstrap();
   }
 
-  int _calculateReadingTime(String quote) {
-    final msPerChar = quote.length * 40;
-    return msPerChar.clamp(2800, 7000);
-  }
-
-  void _scheduleNextQuote() {
-    _quoteTimer?.cancel();
-    final durationMs = _calculateReadingTime(_currentQuote.quote);
-
-    _quoteTimer = Timer(Duration(milliseconds: durationMs), () {
-      if (mounted) {
-        setState(() {
-          _currentQuote = SplashQuotes.getRandomQuote(_currentQuote);
-        });
-        _scheduleNextQuote();
-      }
-    });
+  Future<void> _bootstrap() async {
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    context.go('/home');
   }
 
   @override
   void dispose() {
-    _quoteTimer?.cancel();
-    _animController.dispose();
+    _controller.dispose();
     super.dispose();
-  }
-
-  Future<void> _initializeApp() async {
-    final stopwatch = Stopwatch()..start();
-    final requiredReadingTime = _calculateReadingTime(_currentQuote.quote);
-
-    stopwatch.stop();
-    final elapsedMs = stopwatch.elapsedMilliseconds;
-    final remainingMs = requiredReadingTime - elapsedMs;
-
-    if (remainingMs > 0) {
-      await Future.delayed(Duration(milliseconds: remainingMs));
-    }
-
-    if (!mounted) return;
-    setState(() {
-      _status = 'Ready';
-    });
-
-    final onboardingComplete = ref.read(onboardingProvider);
-    if (onboardingComplete) {
-      context.goHome();
-    } else {
-      context.goOnboarding();
-    }
   }
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-
-    return AppScaffold(
+    final theme = Theme.of(context);
+    return Scaffold(
+      backgroundColor: Colors.transparent,
       body: Center(
         child: AnimatedBuilder(
-          animation: _animController,
-          builder: (context, child) {
-            return FadeTransition(
-              opacity: _fadeAnimation,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
+          animation: _controller,
+          builder: (context, child) => FadeTransition(
+            opacity: _fade,
+            child: ScaleTransition(scale: _scale, child: child),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Hero(tag: 'app_logo', child: AppLogo(size: 132)),
+              const SizedBox(height: 26),
+              Text(
+                'Oxyn',
+                style: theme.textTheme.displaySmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1.6,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'YouTube, made yours',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: cs.onSurfaceVariant,
+                  letterSpacing: 0.3,
+                ),
+              ),
+              const SizedBox(height: 34),
+              SizedBox(
+                width: 180,
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Hero(
-                      tag: 'app_logo',
-                      child: AppLogo(size: 140),
+                    LinearProgressIndicator(
+                      color: cs.primary,
+                      backgroundColor: cs.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(4),
+                      minHeight: 3,
                     ),
-                    const SizedBox(height: 48),
-                    SizedBox(
-                      width: 200,
-                      child: Column(
-                        children: [
-                          LinearProgressIndicator(
-                            color: cs.primary,
-                            backgroundColor: cs.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(4),
-                            minHeight: 4,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            _status,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: cs.onSurfaceVariant,
-                                  letterSpacing: 0.5,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 48),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: 440,
-                          minHeight: 80,
-                        ),
-                        child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 600),
-                          switchInCurve: Curves.easeOutCubic,
-                          switchOutCurve: Curves.easeInCubic,
-                          transitionBuilder: (child, animation) {
-                            return FadeTransition(
-                              opacity: animation,
-                              child: SlideTransition(
-                                position: Tween<Offset>(
-                                  begin: const Offset(0, 0.15),
-                                  end: Offset.zero,
-                                ).animate(animation),
-                                child: child,
-                              ),
-                            );
-                          },
-                          child: Column(
-                            key: ValueKey<String>(_currentQuote.quote),
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                '“${_currentQuote.quote}”',
-                                style: Theme.of(context).textTheme.bodyMedium
-                                    ?.copyWith(
-                                      color: cs.onSurface.withValues(
-                                        alpha: 0.88,
-                                      ),
-                                      fontStyle: FontStyle.italic,
-                                      height: 1.4,
-                                      letterSpacing: 0.2,
-                                    ),
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                '— ${_currentQuote.formattedAuthor}',
-                                style: Theme.of(context).textTheme.labelSmall
-                                    ?.copyWith(
-                                      color: cs.primary.withValues(alpha: 0.95),
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 0.5,
-                                    ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Made by Arct-Developments',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: cs.onSurfaceVariant,
+                        fontSize: 11.5,
+                        letterSpacing: 0.4,
                       ),
                     ),
                   ],
                 ),
               ),
-            );
-          },
+            ],
+          ),
         ),
       ),
     );

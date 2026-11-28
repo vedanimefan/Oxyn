@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/core/utils/env.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/core/utils/env.dart';
 import 'package:http/http.dart' as http;
 
 class DownloadProviderLink {
@@ -20,7 +20,7 @@ class DownloadProviderLink {
   });
 }
 
-/// Reads movie and episode download choices from AniFox's same-origin API.
+/// Reads movie and episode download choices from Oxyn's same-origin API.
 ///
 /// Provider configuration and tokens remain server-side, matching the
 /// website's `/api/download-links` and `/api/download-link` flow.

@@ -1,4 +1,4 @@
-import 'package:anifox/modules/tracking/models/models/tracked_status.dart';
+import 'package:oxyn/modules/tracking/models/models/tracked_status.dart';
 
 class TrackedListItem {
   final String? id;

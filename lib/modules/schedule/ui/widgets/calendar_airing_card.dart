@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/modules/schedule/models/models/calendar_entry.dart';
-import 'package:anifox/modules/schedule/state/calendar_schedule_provider.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/modules/schedule/models/models/calendar_entry.dart';
+import 'package:oxyn/modules/schedule/state/calendar_schedule_provider.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 
 class CalendarAiringCard extends ConsumerWidget {
   final CalendarEntry entry;

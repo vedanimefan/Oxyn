@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:anifox/core/network/http_client.dart';
+import 'package:oxyn/core/network/http_client.dart';
 
 extension HttpX on HTTP {
   Future<bool> isHLS(String url, {Map<String, String>? headers}) async {

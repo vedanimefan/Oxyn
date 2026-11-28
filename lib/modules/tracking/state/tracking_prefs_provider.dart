@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/common/state/storage_provider.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_type.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_credentials.dart';
-import 'package:anifox/modules/tracking/models/models/tracker_auth_mode.dart';
+import 'package:oxyn/common/state/storage_provider.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_type.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_credentials.dart';
+import 'package:oxyn/modules/tracking/models/models/tracker_auth_mode.dart';
 
 class TrackingPrefsState {
   final bool isIncognito;

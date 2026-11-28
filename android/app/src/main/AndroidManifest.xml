@@ -31,7 +31,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
-        android:label="AniFox"
+        android:label="Oxyn"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         
@@ -90,11 +90,11 @@
             android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
             android:exported="true"
             android:taskAffinity="">
-            <intent-filter android:label="AniFox">
+            <intent-filter android:label="Oxyn">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="anifox" />
+                <data android:scheme="oxyn" />
             </intent-filter>
         </activity>
 

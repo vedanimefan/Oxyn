@@ -2,11 +2,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/core/services/security_service.dart';
-import 'package:anifox/modules/privacy/ui/widgets/pin_dots_indicator.dart';
-import 'package:anifox/modules/privacy/ui/widgets/pin_keypad.dart';
-import 'package:anifox/common/state/app_lock_provider.dart';
-import 'package:anifox/common/state/security_prefs_provider.dart';
+import 'package:oxyn/core/services/security_service.dart';
+import 'package:oxyn/modules/privacy/ui/widgets/pin_dots_indicator.dart';
+import 'package:oxyn/modules/privacy/ui/widgets/pin_keypad.dart';
+import 'package:oxyn/common/state/app_lock_provider.dart';
+import 'package:oxyn/common/state/security_prefs_provider.dart';
 
 class AppLockScreen extends ConsumerStatefulWidget {
   const AppLockScreen({super.key});
@@ -56,7 +56,7 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
     setState(() => _isProcessing = true);
     try {
       final success = await securityService.authenticateBiometrics(
-        reason: 'Authenticate to unlock AniFox',
+        reason: 'Authenticate to unlock Oxyn',
       );
 
       if (success && mounted) {
@@ -195,7 +195,7 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen> {
                   const SizedBox(height: 20),
 
                   Text(
-                    'AniFox',
+                    'Oxyn',
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,

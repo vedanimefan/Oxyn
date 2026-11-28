@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:anifox/core/utils/formatting.dart';
-import 'package:anifox/common/models/unified_episode.dart';
+import 'package:oxyn/core/utils/formatting.dart';
+import 'package:oxyn/common/models/unified_episode.dart';
 
 class GroupedChapterTile extends StatefulWidget {
   final String title;

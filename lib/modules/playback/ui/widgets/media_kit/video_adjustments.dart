@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/playback/models/media_kit_prefs.dart';
-import 'package:anifox/modules/playback/state/media_kit_prefs_provider.dart';
-import 'package:anifox/common/models/ui_style_enums.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
-import 'package:anifox/common/widgets/app_sheet_action.dart';
+import 'package:oxyn/modules/playback/models/media_kit_prefs.dart';
+import 'package:oxyn/modules/playback/state/media_kit_prefs_provider.dart';
+import 'package:oxyn/common/models/ui_style_enums.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/common/widgets/app_sheet_action.dart';
 
 class VideoAdjustmentsOverlay {
   const VideoAdjustmentsOverlay._();

@@ -1,18 +1,18 @@
 import 'dart:ui';
-import 'package:anifox/core/router/nav_bar_theme.dart';
-import 'package:anifox/common/models/unified_media.dart';
+import 'package:oxyn/core/router/nav_bar_theme.dart';
+import 'package:oxyn/common/models/unified_media.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/continue/continue_reading_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/continue/continue_watching_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/episodes_panel/episode_tiles.dart';
-import 'package:anifox/modules/browse/ui/widgets/header/home_header.dart';
-import 'package:anifox/modules/history/models/models/history_entry.dart';
-import 'package:anifox/modules/preferences/ui/widgets/settings_ui_components.dart';
-import 'package:anifox/common/state/theme_prefs_provider.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_bottom_sheet.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/continue/continue_reading_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/continue/continue_watching_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/episodes_panel/episode_tiles.dart';
+import 'package:oxyn/modules/browse/ui/widgets/header/home_header.dart';
+import 'package:oxyn/modules/history/models/models/history_entry.dart';
+import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
+import 'package:oxyn/common/state/theme_prefs_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_bottom_sheet.dart';
 
 final _previewHistoryEntry = HistoryEntry()
   ..mediaId = '1'

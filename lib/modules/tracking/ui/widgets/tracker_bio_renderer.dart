@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
-import 'package:anifox/modules/tracking/utils/tracker_bio_parser.dart';
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/modules/tracking/utils/tracker_bio_parser.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class TrackerBioRenderer extends StatelessWidget {

@@ -1,28 +1,28 @@
 import 'dart:async';
 
-import 'package:anifox/common/widgets/smart_image.dart';
+import 'package:oxyn/common/widgets/smart_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-import 'package:anifox/core/router/app_navigator.dart';
-import 'package:anifox/core/utils/responsive.dart';
-import 'package:anifox/modules/browse/models/models/search_filter_options.dart';
-import 'package:anifox/modules/browse/ui/widgets/cards/media_card.dart';
-import 'package:anifox/modules/browse/ui/widgets/sheets/advanced_search_sheet.dart';
-import 'package:anifox/modules/browse/state/discovery_prefs_provider.dart';
-import 'package:anifox/modules/browse/state/metadata_tags_provider.dart';
-import 'package:anifox/modules/browse/state/search_provider.dart';
-import 'package:anifox/common/models/unified_media.dart';
-import 'package:anifox/common/state/navbar_action_provider.dart';
-import 'package:anifox/common/state/ui_prefs_provider.dart';
-import 'package:anifox/common/widgets/app_scaffold.dart';
-import 'package:anifox/common/widgets/media_switcher_overlay.dart';
-import 'package:anifox/common/widgets/unified_search_bar.dart';
-import 'package:anifox/streaming/models/stream_source.dart';
-import 'package:anifox/streaming/streaming_providers.dart';
-import 'package:anifox/streaming/utils/media_type_utils.dart';
+import 'package:oxyn/core/router/app_navigator.dart';
+import 'package:oxyn/core/utils/responsive.dart';
+import 'package:oxyn/modules/browse/models/models/search_filter_options.dart';
+import 'package:oxyn/modules/browse/ui/widgets/cards/media_card.dart';
+import 'package:oxyn/modules/browse/ui/widgets/sheets/advanced_search_sheet.dart';
+import 'package:oxyn/modules/browse/state/discovery_prefs_provider.dart';
+import 'package:oxyn/modules/browse/state/metadata_tags_provider.dart';
+import 'package:oxyn/modules/browse/state/search_provider.dart';
+import 'package:oxyn/common/models/unified_media.dart';
+import 'package:oxyn/common/state/navbar_action_provider.dart';
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
+import 'package:oxyn/common/widgets/app_scaffold.dart';
+import 'package:oxyn/common/widgets/media_switcher_overlay.dart';
+import 'package:oxyn/common/widgets/unified_search_bar.dart';
+import 'package:oxyn/streaming/models/stream_source.dart';
+import 'package:oxyn/streaming/streaming_providers.dart';
+import 'package:oxyn/streaming/utils/media_type_utils.dart';
 
 class DiscoverScreen extends ConsumerStatefulWidget {
   final String? initialQuery;

@@ -27,8 +27,6 @@ jobs:
       build_number: ${{ steps.release.outputs.build_number }}
     env:
       RELEASE_TAG: ${{ inputs.tag_name || github.ref_name }}
-      ANIFOX_API_URL: ${{ secrets.ANIFOX_API_URL || vars.ANIFOX_API_URL }}
-      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -47,16 +45,9 @@ jobs:
             exit 1
           fi
 
-          if ! node -e '
-            const url = new URL(process.env.ANIFOX_API_URL);
-            if (url.protocol !== "https:" || url.pathname !== "/" || url.search || url.hash) process.exit(1);
-          ' 2>/dev/null; then
-            echo "::error::Set ANIFOX_API_URL as a repository secret or Actions variable to the HTTPS website origin only (do not append /api or a path)."
-            exit 1
-          fi
 
           missing=0
-          for key in TMDB_API_KEY ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
             if [ -z "${!key}" ]; then
               echo "::error::Missing required release configuration: $key"
               missing=1
@@ -87,8 +78,6 @@ jobs:
       RELEASE_TAG: ${{ needs.validate.outputs.release_tag }}
       APP_VERSION: ${{ needs.validate.outputs.app_version }}
       BUILD_NUMBER: ${{ needs.validate.outputs.build_number }}
-      ANIFOX_API_URL: ${{ secrets.ANIFOX_API_URL || vars.ANIFOX_API_URL }}
-      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
     steps:
       - name: Checkout
@@ -126,9 +115,6 @@ jobs:
       - name: Run Flutter tests
         run: flutter test --no-pub
 
-      - name: Test manga API adapters
-        run: npm run api:test
-
       - name: Validate release configuration and signing key
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -137,7 +123,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           missing=0
-          for key in ANIFOX_API_URL TMDB_API_KEY ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
             if [ -z "${!key}" ]; then
               echo "::error::Missing required release configuration: $key"
               missing=1
@@ -188,24 +174,24 @@ jobs:
             [ -e "$f" ] || continue
             abi="${f#app-}"
             abi="${abi%-release.apk}"
-            mv "$f" "anifox-${tag}-${abi}.apk"
+            mv "$f" "oxyn-${tag}-${abi}.apk"
           done
           if [ -f app-release.apk ]; then
-            mv app-release.apk "anifox-${tag}-universal.apk"
+            mv app-release.apk "oxyn-${tag}-universal.apk"
           fi
           for abi in armeabi-v7a arm64-v8a x86_64 universal; do
-            test -s "anifox-${tag}-${abi}.apk"
+            test -s "oxyn-${tag}-${abi}.apk"
           done
           ls -lh
           mkdir -p "$GITHUB_WORKSPACE/release-output"
-          cp anifox-*.apk "$GITHUB_WORKSPACE/release-output/"
+          cp oxyn-*.apk "$GITHUB_WORKSPACE/release-output/"
           cp "$GITHUB_WORKSPACE/build/app/outputs/bundle/release/app-release.aab" \
-            "$GITHUB_WORKSPACE/release-output/anifox-${tag}-play-store.aab"
+            "$GITHUB_WORKSPACE/release-output/oxyn-${tag}-play-store.aab"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: anifox-release-android
+          name: oxyn-release-android
           path: release-output/*
           if-no-files-found: error
           retention-days: 30
@@ -231,8 +217,6 @@ jobs:
       RELEASE_TAG: ${{ needs.validate.outputs.release_tag }}
       APP_VERSION: ${{ needs.validate.outputs.app_version }}
       BUILD_NUMBER: ${{ needs.validate.outputs.build_number }}
-      ANIFOX_API_URL: ${{ secrets.ANIFOX_API_URL || vars.ANIFOX_API_URL }}
-      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
     steps:
       - name: Checkout
@@ -280,7 +264,7 @@ jobs:
         shell: pwsh
         run: |
           $source = "build/windows/x64/runner/Release/*"
-          $destination = "build/anifox-$env:RELEASE_TAG-windows-x64.zip"
+          $destination = "build/oxyn-$env:RELEASE_TAG-windows-x64.zip"
           Compress-Archive -Path $source -DestinationPath $destination -CompressionLevel Optimal
 
       - name: Package Linux build
@@ -299,15 +283,15 @@ jobs:
           flatpak build-bundle \
             --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
             build/flatpak/repo \
-            "build/anifox-${RELEASE_TAG}-linux-x64.flatpak" \
-            dev.itzfallenme.anifox \
+            "build/oxyn-${RELEASE_TAG}-linux-x64.flatpak" \
+            dev.arct.oxyn \
             stable
 
           flatpak install --user --noninteractive --assumeyes \
-            "build/anifox-${RELEASE_TAG}-linux-x64.flatpak"
-          flatpak info --user dev.itzfallenme.anifox
-          flatpak run --user --command=sh dev.itzfallenme.anifox \
-            -c 'test -x /app/bin/anifox && test -x /app/libexec/anifox/anifox && test -d /app/libexec/anifox/data && test -d /app/libexec/anifox/lib'
+            "build/oxyn-${RELEASE_TAG}-linux-x64.flatpak"
+          flatpak info --user dev.arct.oxyn
+          flatpak run --user --command=sh dev.arct.oxyn \
+            -c 'test -x /app/bin/oxyn && test -x /app/libexec/oxyn/oxyn && test -d /app/libexec/oxyn/data && test -d /app/libexec/oxyn/lib'
 
       - name: Package macOS build
         if: matrix.target == 'macos'
@@ -320,13 +304,13 @@ jobs:
             *) echo "::error::Unsupported macOS architecture: $(uname -m)"; exit 1 ;;
           esac
           ditto -c -k --sequesterRsrc --keepParent "$app" \
-            "build/anifox-${RELEASE_TAG}-macos-${mac_arch}.zip"
+            "build/oxyn-${RELEASE_TAG}-macos-${mac_arch}.zip"
 
       - name: Upload desktop package
         uses: actions/upload-artifact@v4
         with:
-          name: anifox-release-${{ matrix.platform }}
-          path: build/anifox-${{ env.RELEASE_TAG }}-*
+          name: oxyn-release-${{ matrix.platform }}
+          path: build/oxyn-${{ env.RELEASE_TAG }}-*
           if-no-files-found: error
           retention-days: 30
 
@@ -338,8 +322,6 @@ jobs:
       RELEASE_TAG: ${{ needs.validate.outputs.release_tag }}
       APP_VERSION: ${{ needs.validate.outputs.app_version }}
       BUILD_NUMBER: ${{ needs.validate.outputs.build_number }}
-      ANIFOX_API_URL: ${{ secrets.ANIFOX_API_URL || vars.ANIFOX_API_URL }}
-      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
     steps:
       - name: Checkout
@@ -371,7 +353,7 @@ jobs:
       - name: Upload unsigned iOS verification artifact
         uses: actions/upload-artifact@v4
         with:
-          name: anifox-ios-unsigned-not-for-install
+          name: oxyn-ios-unsigned-not-for-install
           path: build/ios/iphoneos/Runner.app
           if-no-files-found: error
           retention-days: 14
@@ -388,7 +370,7 @@ jobs:
       - name: Download build packages
         uses: actions/download-artifact@v4
         with:
-          pattern: anifox-release-*
+          pattern: oxyn-release-*
           path: release-assets
           merge-multiple: true
 
@@ -396,19 +378,19 @@ jobs:
         run: |
           find release-assets -maxdepth 1 -type f -print
           for asset in \
-            "anifox-${RELEASE_TAG}-armeabi-v7a.apk" \
-            "anifox-${RELEASE_TAG}-arm64-v8a.apk" \
-            "anifox-${RELEASE_TAG}-x86_64.apk" \
-            "anifox-${RELEASE_TAG}-universal.apk" \
-            "anifox-${RELEASE_TAG}-play-store.aab" \
-            "anifox-${RELEASE_TAG}-windows-x64.zip" \
-            "anifox-${RELEASE_TAG}-linux-x64.flatpak"; do
+            "oxyn-${RELEASE_TAG}-armeabi-v7a.apk" \
+            "oxyn-${RELEASE_TAG}-arm64-v8a.apk" \
+            "oxyn-${RELEASE_TAG}-x86_64.apk" \
+            "oxyn-${RELEASE_TAG}-universal.apk" \
+            "oxyn-${RELEASE_TAG}-play-store.aab" \
+            "oxyn-${RELEASE_TAG}-windows-x64.zip" \
+            "oxyn-${RELEASE_TAG}-linux-x64.flatpak"; do
             test -s "release-assets/$asset" || {
               echo "::error::Missing release package: $asset"
               exit 1
             }
           done
-          compgen -G "release-assets/anifox-${RELEASE_TAG}-macos-*.zip" >/dev/null || {
+          compgen -G "release-assets/oxyn-${RELEASE_TAG}-macos-*.zip" >/dev/null || {
             echo "::error::Missing macOS release package."
             exit 1
           }
