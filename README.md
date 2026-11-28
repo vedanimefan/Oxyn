@@ -31,21 +31,21 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 ### Watch
 
 - Native playback with `media_kit` (MPV), including fullscreen, speed control,
-  captions, volume/brightness gestures and picture-in-picture where supported.
-- Chapters, description, related videos, comments and comment replies.
+  captions and volume/brightness gestures.
+- Chapters, description, related videos and top-level comments.
 - SponsorBlock segment skipping (intro, outro, sponsor, self-promo, interaction,
   music and filler), configurable per category.
 - DeArrow titles and thumbnails, and Return YouTube Dislike counts.
-- Autoplay, resume position, watch history and a queue.
+- Autoplay, resume position and watch history.
 - Background audio on Android and iOS.
 
 ### Browse
 
-- Home feed built from curated topics, plus trending and topic rails.
+- Home feed built from curated topic rails.
 - Search with YouTube filters (type, duration, upload date, sort order), search
   history and live suggestions.
-- Channels with videos, shorts and playlists; dedicated Shorts player.
-- Playlists and locally created playlists.
+- Channels with their videos and Shorts; dedicated Shorts player.
+- YouTube playlists and locally created playlists.
 
 ### Library
 
