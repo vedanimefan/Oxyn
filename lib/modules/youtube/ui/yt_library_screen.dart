@@ -17,6 +17,11 @@ class YtLibraryScreen extends ConsumerWidget {
         title: 'Library',
         actions: [
           IconButton(
+            tooltip: 'Downloads',
+            onPressed: () => context.push('/downloads'),
+            icon: const Icon(Icons.download_outlined),
+          ),
+          IconButton(
             tooltip: 'Settings',
             onPressed: () => context.push('/settings'),
             icon: const Icon(Icons.settings_outlined),

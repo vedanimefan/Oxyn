@@ -31,8 +31,9 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 ### Watch
 
 - Native playback with `media_kit` (MPV), including fullscreen, speed control,
-  captions and volume/brightness gestures.
+  captions, volume/brightness gestures and 720p/1080p adaptive streams.
 - Chapters, description, related videos and top-level comments.
+- Offline downloads with a resumable watch screen and a downloads library.
 - SponsorBlock segment skipping (intro, outro, sponsor, self-promo, interaction,
   music and filler), configurable per category.
 - DeArrow titles and thumbnails, and Return YouTube Dislike counts.
@@ -46,6 +47,8 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
   history and live suggestions.
 - Channels with their videos and Shorts; dedicated Shorts player.
 - YouTube playlists and locally created playlists.
+- Optional Google sign-in: sync your YouTube subscriptions and use a
+  personalised home feed. Oxyn only requests read access.
 
 ### Library
 
@@ -57,6 +60,7 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 
 - Material 3 themes, dynamic colour, AMOLED black, custom accents and colour
   presets.
+- Liquid glass navigation and surfaces, with a flat higher-performance fallback.
 - Adjustable corner roundness, UI scale, card style, density and navigation
   style.
 - Home layout, header style, poster/card variants, thumbnail quality and
@@ -77,13 +81,14 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 
 These are deliberate, documented limits rather than hidden bugs:
 
-- **No Google sign-in.** The home feed is curated rather than personalised, and
-  account-only features (your subscriptions from YouTube, private playlists)
-  are unavailable.
-- **360p native playback.** Oxyn requests muxed streams so video and audio play
-  from one URL. YouTube currently serves those at 360p; higher resolutions need
-  separate audio/video streams and a merging pipeline, which is not implemented.
-- **No downloads.** Offline saving is not offered.
+- **Google sign-in is optional.** Without it, home is curated from topics and
+  subscriptions are local. Sign-in uses OAuth device flow and needs your own
+  Google Cloud OAuth client.
+- **Adaptive playback needs the extractor.** 720p and above use separate
+  video-only and audio-only streams. If signature extraction fails, Oxyn falls
+  back to the 360p muxed stream.
+- **Downloads are 360p.** Offline files are the muxed stream. HD downloads need
+  an on-device muxer that is not bundled.
 - **Unofficial API.** InnerTube is not a public, stable API. YouTube can change
   it at any time, and some videos, regions or age-restricted content may not
   play.
@@ -128,15 +133,62 @@ or distributing through TestFlight/App Store needs Apple signing credentials.
 
 ### Configuration
 
-Oxyn needs no API keys. The only optional value is a Discord application ID for
-Rich Presence:
+Oxyn needs no API keys for browsing or playback. Optional build values:
+
+| Define | Purpose |
+| --- | --- |
+| `DISCORD_APPLICATION_ID` | Discord Rich Presence on Android/desktop |
+| `GOOGLE_OAUTH_CLIENT_ID` | Google sign-in |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | Google sign-in (TV/limited-input client) |
 
 ```bash
-flutter run --dart-define=DISCORD_APPLICATION_ID=your-application-id
+flutter run \
+  --dart-define=DISCORD_APPLICATION_ID=your-application-id \
+  --dart-define=GOOGLE_OAUTH_CLIENT_ID=your-client-id \
+  --dart-define=GOOGLE_OAUTH_CLIENT_SECRET=your-client-secret
 ```
+
+### Google sign-in setup
+
+1. Create a project in the [Google Cloud console](https://console.cloud.google.com/).
+2. Enable **YouTube Data API v3**.
+3. Configure the OAuth consent screen and add your Google account as a test user.
+4. Create an OAuth client of type **TVs and Limited Input devices**.
+5. Build with the client ID and secret above.
+
+Sign-in uses the OAuth device flow: Oxyn shows a short code, you approve it on
+Google's device page, and tokens are stored in the platform keychain. Only the
+`youtube.readonly` scope is requested. Watch later, likes, playlists and history
+remain local and are never changed on YouTube.
 
 Copy `.env.example` to `.env` if you prefer, then pass the same values with
 `--dart-define`. Never commit a populated `.env`.
+
+## Website
+
+`website/` is a static download page designed for GitHub Pages. It reads the
+latest GitHub release through the public API, lists APK/Windows/macOS/Linux
+assets, links direct downloads and shows the download counts reported by
+GitHub. No build step or API key is required.
+
+Enable **Settings → Pages → Build and deployment → GitHub Actions** once, then
+push to `main` or `anifox`. The `Deploy website` workflow publishes
+`website/` automatically. The page defaults to the
+`Arct-Developments/Oxyn` repository and falls back to `vedanimefan/Oxyn`; edit
+`data-repo` in `website/index.html` for a different fork.
+
+### Releasing v1
+
+The release workflow accepts `v1`, `v1.0` or `v1.0.0`; a plain `v1` tag builds
+the app as version `1.0.0`. Android uses the release keystore when the
+`ANDROID_KEYSTORE_*` secrets are present, otherwise it falls back to debug
+signing so the v1 APK is still installable. The Play Store bundle is only
+uploadable when signed with a real release key.
+
+```bash
+git tag v1
+git push origin v1
+```
 
 ## Architecture
 

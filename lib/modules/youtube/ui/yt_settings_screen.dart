@@ -8,9 +8,11 @@ import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'package:oxyn/common/state/ui_prefs_provider.dart';
 import 'package:oxyn/common/widgets/app_scaffold.dart';
 import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
 import 'package:oxyn/modules/youtube/data/yt_store.dart';
+import 'package:oxyn/modules/youtube/state/yt_auth_provider.dart';
 
 class YtSettingsScreen extends ConsumerWidget {
   const YtSettingsScreen({super.key});
@@ -69,6 +71,8 @@ class YtSettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(ytPrefsProvider);
     final notifier = ref.read(ytPrefsProvider.notifier);
+    final uiPrefs = ref.watch(uiPrefsProvider);
+    final account = ref.watch(ytAuthProvider).value;
     final theme = Theme.of(context);
 
     return AppScaffold(
@@ -77,8 +81,35 @@ class YtSettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: 130),
         children: [
           SettingsSection(
+            title: 'Google account',
+            subtitle: account == null
+                ? 'Optional sign-in for your YouTube subscriptions and home feed'
+                : 'Signed in as ${account.name}',
+            children: [
+              SettingsNavTile(
+                icon: Icons.account_circle_outlined,
+                title: account == null ? 'Sign in with Google' : 'Account',
+                subtitle: account == null
+                    ? 'Sync subscriptions and personalise the home feed'
+                    : account.email.isNotEmpty
+                    ? account.email
+                    : 'Manage subscription sync',
+                onTap: () => context.push('/settings/account'),
+              ),
+            ],
+          ),
+          SettingsSection(
             title: 'Appearance',
             children: [
+              SettingsSwitchTile(
+                icon: Icons.blur_on_rounded,
+                title: 'Liquid glass',
+                subtitle:
+                    'Refractive glass surfaces for navigation and controls',
+                value: uiPrefs.liquidGlass,
+                onChanged: (value) =>
+                    ref.read(uiPrefsProvider.notifier).setLiquidGlass(value),
+              ),
               SettingsNavTile(
                 icon: Icons.palette_outlined,
                 title: 'Theme & colours',
@@ -257,6 +288,12 @@ class YtSettingsScreen extends ConsumerWidget {
             title: 'Local data',
             subtitle: 'Everything Oxyn keeps stays on this device.',
             children: [
+              SettingsNavTile(
+                icon: Icons.download_rounded,
+                title: 'Downloads',
+                subtitle: 'Videos saved for offline playback',
+                onTap: () => context.push('/downloads'),
+              ),
               SettingsActionTile(
                 icon: Icons.upload_file_rounded,
                 title: 'Export Oxyn data',

@@ -83,6 +83,7 @@ dependencies:
   better_player_plus: ^1.0.8
   webview_all: ^1.4.4
   webview_all_android: ^1.4.4
+  youtube_explode_dart: ^3.1.0
 
 dependency_overrides:
   flutter_inappwebview: 6.2.0-beta.2

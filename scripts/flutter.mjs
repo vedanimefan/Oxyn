@@ -7,6 +7,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const flutterDefines = new Set([
   "RELEASE_REPO",
   "DISCORD_APPLICATION_ID",
+  "GOOGLE_OAUTH_CLIENT_ID",
+  "GOOGLE_OAUTH_CLIENT_SECRET",
 ]);
 
 function readDotEnv(text) {

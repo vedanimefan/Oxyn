@@ -14,8 +14,10 @@ import 'package:oxyn/modules/preferences/ui/theme_settings_screen.dart';
 import 'package:oxyn/modules/preferences/ui/ui_settings_screen.dart';
 import 'package:oxyn/modules/preferences/ui/update_settings_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_about_screen.dart';
+import 'package:oxyn/modules/youtube/ui/yt_account_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_advanced_settings_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_channel_screen.dart';
+import 'package:oxyn/modules/youtube/ui/yt_downloads_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_feed_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_home_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_library_screen.dart';
@@ -125,9 +127,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: '/downloads',
+        builder: (context, state) => const YtDownloadsScreen(),
+      ),
+      GoRoute(
         path: '/settings',
         builder: (context, state) => const YtSettingsScreen(),
         routes: [
+          GoRoute(
+            path: 'account',
+            builder: (context, state) => const YtAccountScreen(),
+          ),
           GoRoute(
             path: 'theme',
             builder: (context, state) => const ThemeSettingsScreen(),

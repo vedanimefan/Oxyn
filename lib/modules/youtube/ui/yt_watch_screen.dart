@@ -13,6 +13,8 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:oxyn/common/models/ui_style_enums.dart';
 import 'package:oxyn/common/state/theme_prefs_provider.dart';
 import 'package:oxyn/core/services/discord_presence.dart';
+import 'package:oxyn/modules/youtube/data/yt_adaptive.dart';
+import 'package:oxyn/modules/youtube/data/yt_downloads.dart';
 import 'package:oxyn/modules/youtube/data/yt_store.dart';
 import 'package:oxyn/modules/youtube/models/yt_models.dart';
 import 'package:oxyn/modules/youtube/state/yt_providers.dart';
@@ -37,6 +39,10 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
   final List<StreamSubscription<dynamic>> _subscriptions = [];
 
   YtStreamOption? _stream;
+  YtAdaptiveStreams? _adaptive;
+  int? _selectedHeight;
+  YtDownloadEntry? _offlineEntry;
+  bool _offlineInitialized = false;
   YtCaption? _caption;
   YtWatchBundle? _bundle;
   String? _playerError;
@@ -148,41 +154,55 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
     if (_initializing || _stream != null) return;
     _bundle = bundle;
     _initializing = true;
-    final muxed = bundle.playback.muxedStreams;
-    if (muxed.isEmpty) {
-      setState(() {
-        _playerError =
-            'No playable stream was returned for this video. It may be '
-            'age-restricted, region-locked or require a YouTube sign-in.';
-      });
+    final start = _initialStart();
+    final offlinePath = ref.read(ytDownloadsProvider).pathFor(widget.videoId);
+    if (offlinePath != null) {
+      await _player.open(Media(offlinePath), play: false);
+      if (start > Duration.zero) await _player.seek(start);
+      await _player.setRate(_speed);
+      await _player.play();
+      WakelockPlus.enable();
+      if (!mounted) return;
+      setState(() {});
       return;
     }
-    final prefs = ref.read(ytPrefsProvider);
-    final stream = prefs.qualityHeight > 0
-        ? muxed.reduce(
-            (a, b) =>
-                (a.height - prefs.qualityHeight).abs() <
-                    (b.height - prefs.qualityHeight).abs()
-                ? a
-                : b,
-          )
-        : muxed.first;
-    _stream = stream;
-    final start = _initialStart();
-    await _player.open(
-      Media(
-        stream.url,
-        httpHeaders: {
-          'User-Agent': _androidUserAgent,
-          'Origin': 'https://www.youtube.com',
-          'Referer': 'https://www.youtube.com/',
-        },
-      ),
-    );
-    if (start > Duration.zero) {
-      await _player.seek(start);
+    final adaptive = await _loadAdaptiveStreams();
+    _adaptive = adaptive;
+
+    var opened = false;
+    if (adaptive?.isPlayable == true) {
+      final video = _pickAdaptive(adaptive!, _targetHeight());
+      if (video != null) {
+        _selectedHeight = video.height;
+        opened = await _openAdaptive(video, adaptive.audio!, start);
+        if (!opened) _selectedHeight = null;
+      }
     }
-    await _player.setRate(_speed);
+
+    if (!opened) {
+      final muxed = bundle.playback.muxedStreams;
+      if (muxed.isEmpty) {
+        _initializing = false;
+        if (!mounted) return;
+        setState(() {
+          _playerError =
+              'No playable stream was returned for this video. It may be '
+              'age-restricted, region-locked or require a YouTube sign-in.';
+        });
+        return;
+      }
+      final stream = _pickMuxed(muxed, _targetHeight());
+      _stream = stream;
+      _selectedHeight = stream.height;
+      await _player.open(
+        Media(stream.url, httpHeaders: _streamHeaders),
+        play: false,
+      );
+      if (start > Duration.zero) await _player.seek(start);
+      await _player.setRate(_speed);
+      await _player.play();
+    }
+
     WakelockPlus.enable();
     if (!mounted) return;
     setState(() {});
@@ -193,6 +213,79 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
           state: bundle.video.channelName ?? 'Oxyn',
         ),
       );
+    }
+  }
+
+  Map<String, String> get _streamHeaders => {
+    'User-Agent': _androidUserAgent,
+    'Origin': 'https://www.youtube.com',
+    'Referer': 'https://www.youtube.com/',
+  };
+
+  int _targetHeight() {
+    final height = ref.read(ytPrefsProvider).qualityHeight;
+    return height > 0 ? height : 720;
+  }
+
+  Future<YtAdaptiveStreams?> _loadAdaptiveStreams() async {
+    try {
+      return await ref
+          .read(ytAdaptiveExtractorProvider)
+          .load(widget.videoId)
+          .timeout(const Duration(seconds: 25));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  YtStreamOption? _pickAdaptive(YtAdaptiveStreams streams, int target) {
+    final candidates = streams.video
+        .where((stream) => stream.height == target)
+        .toList();
+    if (candidates.isEmpty) {
+      for (final stream in streams.video) {
+        if (stream.height <= target) {
+          candidates.add(stream);
+          break;
+        }
+      }
+    }
+    if (candidates.isEmpty && streams.video.isNotEmpty) {
+      candidates.add(streams.video.first);
+    }
+    if (candidates.isEmpty) return null;
+    return candidates.firstWhere(
+      (stream) => stream.mimeType.contains('avc1'),
+      orElse: () => candidates.first,
+    );
+  }
+
+  YtStreamOption _pickMuxed(List<YtStreamOption> muxed, int target) {
+    return muxed.reduce(
+      (a, b) => (a.height - target).abs() < (b.height - target).abs() ? a : b,
+    );
+  }
+
+  Future<bool> _openAdaptive(
+    YtStreamOption video,
+    YtStreamOption audio,
+    Duration start, {
+    bool play = true,
+  }) async {
+    try {
+      await _player.open(
+        Media(video.url, httpHeaders: _streamHeaders),
+        play: false,
+      );
+      await _player.setAudioTrack(
+        AudioTrack.uri(audio.url, title: 'Original audio', language: 'und'),
+      );
+      if (start > Duration.zero) await _player.seek(start);
+      await _player.setRate(_speed);
+      if (play) await _player.play();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -212,9 +305,78 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
         : Duration.zero;
   }
 
+  Future<void> _initializeOffline(YtDownloadEntry entry) async {
+    if (_offlineInitialized) return;
+    _offlineInitialized = true;
+    _offlineEntry = entry;
+    final start = _initialStart();
+    await _player.open(Media(entry.path), play: false);
+    if (start > Duration.zero) await _player.seek(start);
+    await _player.setRate(_speed);
+    await _player.play();
+    WakelockPlus.enable();
+    if (!mounted) return;
+    setState(() {});
+    if (ref.read(ytPrefsProvider).discordPresence) {
+      unawaited(
+        DiscordPresenceService.instance.startWatching(
+          title: entry.video.title,
+          state: entry.video.channelName ?? 'Oxyn',
+        ),
+      );
+    }
+  }
+
+  Widget _buildOffline(YtDownloadEntry entry) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _initializeOffline(entry);
+    });
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Offline video')),
+      body: ListView(
+        children: [
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Video(controller: _controller),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  entry.video.title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${entry.height}p • ${entry.video.channelName ?? 'YouTube'}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Playing from your offline downloads. Resume position and '
+                  'watch history still apply.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _saveProgress(Duration position, {bool force = false}) {
-    final bundle = _bundle;
-    if (bundle == null) return;
+    final video = _bundle?.video ?? _offlineEntry?.video;
+    if (video == null) return;
     final seconds = position.inSeconds;
     if (!force && seconds == _lastSaveSeconds) return;
     if (!force && seconds % 5 != 0) return;
@@ -222,7 +384,7 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
     ref
         .read(ytLibraryProvider.notifier)
         .recordWatch(
-          bundle.video,
+          video,
           positionMs: position.inMilliseconds,
           durationMs: _duration.inMilliseconds,
         );
@@ -284,24 +446,87 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
     context.pushReplacement('/watch/${related.first.id}');
   }
 
-  Future<void> _changeStream(YtStreamOption stream) async {
+  void _download(YtWatchBundle data, YtDownloadsState downloads) {
+    final video = data.video;
+    if (downloads.isDownloading(video.id)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('This video is already downloading')),
+      );
+      return;
+    }
+    if (downloads.entryFor(video.id) != null) {
+      context.push('/downloads');
+      return;
+    }
+    final muxed = data.playback.muxedStreams;
+    if (muxed.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No downloadable stream was returned.')),
+      );
+      return;
+    }
+    final stream = muxed.first;
+    unawaited(ref.read(ytDownloadsProvider.notifier).start(video, stream));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Downloading ${stream.height}p in the background. Track progress '
+          'in Downloads.',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _changeQuality(int height) async {
     final position = _position;
     final playing = _playing;
-    _stream = stream;
+    final adaptive = _adaptive;
+    _selectedHeight = height;
     setState(() {});
+
+    if (adaptive?.isPlayable == true) {
+      final video = _pickAdaptive(adaptive!, height);
+      if (video != null) {
+        final opened = await _openAdaptive(
+          video,
+          adaptive.audio!,
+          position,
+          play: playing,
+        );
+        if (opened) return;
+      }
+    }
+
+    final muxed = _bundle?.playback.muxedStreams ?? const [];
+    if (muxed.isEmpty) return;
+    final stream = _pickMuxed(muxed, height);
+    _stream = stream;
     await _player.open(
-      Media(
-        stream.url,
-        httpHeaders: {
-          'User-Agent': _androidUserAgent,
-          'Origin': 'https://www.youtube.com',
-          'Referer': 'https://www.youtube.com/',
-        },
-      ),
+      Media(stream.url, httpHeaders: _streamHeaders),
+      play: false,
     );
     if (position > Duration.zero) await _player.seek(position);
     await _player.setRate(_speed);
-    if (!playing) await _player.pause();
+    if (playing) {
+      await _player.play();
+    } else {
+      await _player.pause();
+    }
+    if (mounted) setState(() {});
+  }
+
+  List<int> get _availableHeights {
+    final heights = <int>{};
+    for (final stream in _adaptive?.video ?? const <YtStreamOption>[]) {
+      heights.add(stream.height);
+    }
+    for (final stream
+        in _bundle?.playback.muxedStreams ?? const <YtStreamOption>[]) {
+      heights.add(stream.height);
+    }
+    final sorted = heights.where((height) => height > 0).toList()
+      ..sort((a, b) => b.compareTo(a));
+    return sorted;
   }
 
   void _togglePlay() {
@@ -344,6 +569,11 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final offline = ref.watch(
+      ytDownloadsProvider.select((state) => state.entryFor(widget.videoId)),
+    );
+    if (offline != null) return _buildOffline(offline);
+
     final async = ref.watch(ytWatchProvider(widget.videoId));
     final bundle = async.value;
     if (bundle != null && _stream == null) {
@@ -661,6 +891,8 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
     );
     final video = data.video;
     final library = ref.watch(ytLibraryProvider);
+    final downloads = ref.watch(ytDownloadsProvider);
+    final offline = downloads.entryFor(video.id);
     final liked = library.isLiked(video.id);
     final saved = library.isSaved(video.id);
     final channel = data.page.channel;
@@ -735,6 +967,20 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
                   ref.read(ytLibraryProvider.notifier).toggleWatchLater(video);
                   setState(() {});
                 },
+              ),
+              YtPill(
+                icon: offline != null
+                    ? Icons.download_done_rounded
+                    : downloads.isDownloading(video.id)
+                    ? Icons.downloading_rounded
+                    : Icons.download_outlined,
+                label: offline != null
+                    ? 'Offline'
+                    : downloads.isDownloading(video.id)
+                    ? 'Saving…'
+                    : 'Download',
+                active: offline != null,
+                onTap: () => _download(data, downloads),
               ),
               YtPill(
                 icon: Icons.share_outlined,
@@ -949,14 +1195,13 @@ class _YtWatchScreenState extends ConsumerState<YtWatchScreen> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      for (final stream
-                          in bundle?.playback.muxedStreams ?? const [])
+                      for (final height in _availableHeights)
                         ChoiceChip(
-                          label: Text('${stream.height}p'),
-                          selected: _stream?.itag == stream.itag,
+                          label: Text('${height}p'),
+                          selected: _selectedHeight == height,
                           onSelected: (_) {
                             Navigator.pop(context);
-                            _changeStream(stream);
+                            _changeQuality(height);
                           },
                         ),
                     ],

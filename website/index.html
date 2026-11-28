@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oxyn — a beautiful YouTube client</title>
+    <meta
+      name="description"
+      content="Download Oxyn, a beautiful, privacy-first YouTube client for Android, iOS, Windows, macOS and Linux."
+    />
+    <meta name="theme-color" content="#071b1c" />
+    <meta property="og:title" content="Oxyn — a beautiful YouTube client" />
+    <meta
+      property="og:description"
+      content="A privacy-first YouTube client with adaptive HD playback, SponsorBlock, downloads and deep customisation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/logo.png" />
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-repo="Arct-Developments/Oxyn">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="" width="34" height="34" />
+        <span>Oxyn</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#faq">FAQ</a>
+        <a
+          class="ghost"
+          id="repo-link"
+          href="https://github.com/Arct-Developments/Oxyn"
+          rel="noopener"
+          >GitHub</a
+        >
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Made by Arct-Developments</span>
+          <h1>YouTube, without the noise.</h1>
+          <p>
+            Oxyn is a fast, privacy-first YouTube client for every device.
+            Adaptive HD playback, SponsorBlock, DeArrow, offline downloads and a
+            theme engine you can actually make your own.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" id="primary-download" href="#downloads"
+              >Download Oxyn</a
+            >
+            <a class="button ghost" href="#features">See features</a>
+          </div>
+          <div class="stats">
+            <div>
+              <strong id="download-count">—</strong>
+              <span>downloads on GitHub</span>
+            </div>
+            <div>
+              <strong id="latest-version">v1</strong>
+              <span>latest release</span>
+            </div>
+            <div>
+              <strong>5</strong>
+              <span>platforms</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card" aria-hidden="true">
+          <div class="app-bar">
+            <img src="assets/logo.png" alt="" width="28" height="28" />
+            <span>Oxyn</span>
+            <i></i>
+          </div>
+          <div class="preview">
+            <div class="preview-hero">
+              <span class="play"></span>
+            </div>
+            <div class="preview-title"></div>
+            <div class="preview-meta"></div>
+            <div class="preview-row">
+              <div class="thumb"></div>
+              <div class="thumb"></div>
+              <div class="thumb"></div>
+            </div>
+            <div class="chips">
+              <span>360p</span><span>720p</span><span class="on">1080p</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section-head">
+          <span class="eyebrow">Built different</span>
+          <h2>Everything you need to watch.</h2>
+        </div>
+        <div class="features">
+          <article>
+            <span class="icon">▶</span>
+            <h3>Adaptive HD</h3>
+            <p>
+              720p and 1080p using separate video and audio streams, with MPV
+              external audio and a 360p fallback.
+            </p>
+          </article>
+          <article>
+            <span class="icon">⏭</span>
+            <h3>SponsorBlock</h3>
+            <p>
+              Skip sponsors, intros, outros, self-promos and filler. Choose the
+              categories you care about.
+            </p>
+          </article>
+          <article>
+            <span class="icon">↓</span>
+            <h3>Offline downloads</h3>
+            <p>
+              Save videos with live progress and watch them later without a
+              connection, straight from your library.
+            </p>
+          </article>
+          <article>
+            <span class="icon">◎</span>
+            <h3>Clean titles</h3>
+            <p>
+              DeArrow replaces clickbait titles and thumbnails, while Return
+              YouTube Dislike brings back the count.
+            </p>
+          </article>
+          <article>
+            <span class="icon">✦</span>
+            <h3>Make it yours</h3>
+            <p>
+              Material 3, AMOLED, dynamic colour, liquid glass, card styles,
+              roundness, scale and navigation variants.
+            </p>
+          </article>
+          <article>
+            <span class="icon">⛨</span>
+            <h3>Private by default</h3>
+            <p>
+              No Oxyn account. Your history, subscriptions and playlists stay on
+              your device. Google sign-in is optional.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="downloads" class="section downloads">
+        <div class="section-head">
+          <span class="eyebrow">Get the app</span>
+          <h2>Download Oxyn</h2>
+          <p class="muted">
+            Files come straight from the latest GitHub release. Pick your
+            platform.
+          </p>
+        </div>
+        <div id="release-status" class="status">Loading latest release…</div>
+        <div id="download-grid" class="download-grid"></div>
+        <div id="release-assets" class="assets"></div>
+        <div class="release-footer">
+          <span id="release-meta"></span>
+          <a id="checksums" class="link" href="#" rel="noopener"
+            >SHA256 checksums</a
+          >
+          <a
+            class="link"
+            id="all-releases"
+            href="https://github.com/Arct-Developments/Oxyn/releases"
+            rel="noopener"
+            >All releases ↗</a
+          >
+        </div>
+      </section>
+
+      <section id="faq" class="section faq">
+        <div class="section-head">
+          <span class="eyebrow">Good to know</span>
+          <h2>Questions</h2>
+        </div>
+        <details open>
+          <summary>Is Oxyn official?</summary>
+          <p>
+            No. Oxyn is an independent, unofficial client. It is not affiliated
+            with YouTube or Google, and it does not host or proxy video.
+          </p>
+        </details>
+        <details>
+          <summary>Which file should I download?</summary>
+          <p>
+            On Android, use the universal APK if you are unsure. The
+            <code>arm64-v8a</code> APK is smaller and covers most modern phones.
+            On Windows, macOS and Linux, download the archive for your platform
+            and extract it.
+          </p>
+        </details>
+        <details>
+          <summary>Why is the APK not on the Play Store?</summary>
+          <p>
+            Oxyn is distributed directly from GitHub releases. Android may ask
+            you to allow installs from your browser or file manager.
+          </p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>
+            No. Google sign-in is optional and only used to sync your YouTube
+            subscriptions and personalise home. Everything else stays local.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand small">
+        <img src="assets/logo.png" alt="" width="26" height="26" />
+        <span>Oxyn</span>
+      </div>
+      <p>
+        Made by
+        <a href="https://github.com/Arct-Developments" rel="noopener"
+          >Arct-Developments</a
+        >. GPL-3.0. Not affiliated with YouTube or Google.
+      </p>
+      <div class="footer-links">
+        <a id="footer-github" href="https://github.com/Arct-Developments/Oxyn"
+          >GitHub</a
+        >
+        <a id="footer-releases" href="https://github.com/Arct-Developments/Oxyn/releases"
+          >Releases</a
+        >
+        <a href="https://github.com/Arct-Developments/Oxyn/blob/anifox/LICENSE"
+          >License</a
+        >
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

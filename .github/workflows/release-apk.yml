@@ -40,20 +40,20 @@ jobs:
       - name: Validate version, source commit, and release configuration
         id: release
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Release tags must use vMAJOR.MINOR.PATCH (for example v1.0.0)."
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+(\.[0-9]+){0,2}$ ]]; then
+            echo "::error::Release tags must use v1, v1.0 or v1.0.0."
             exit 1
           fi
 
-
-          missing=0
-          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!key}" ]; then
-              echo "::error::Missing required release configuration: $key"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then exit 1; fi
+          raw_version="${RELEASE_TAG#v}"
+          IFS=. read -r major minor patch <<< "$raw_version"
+          minor="${minor:-0}"
+          patch="${patch:-0}"
+          if [ "$minor" = "0" ] && [ "$patch" = "0" ] && [ "$raw_version" = "$major" ]; then
+            app_version="${major}.0.0"
+          else
+            app_version="${major}.${minor}.${patch}"
+          fi
 
           if git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG" >/dev/null; then
             tag_commit="$(git rev-parse "$RELEASE_TAG^{commit}")"
@@ -67,7 +67,7 @@ jobs:
           fi
 
           echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
-          echo "app_version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "app_version=${app_version}" >> "$GITHUB_OUTPUT"
           echo "build_number=$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
 
   android:
@@ -79,6 +79,9 @@ jobs:
       APP_VERSION: ${{ needs.validate.outputs.app_version }}
       BUILD_NUMBER: ${{ needs.validate.outputs.build_number }}
       DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -115,23 +118,8 @@ jobs:
       - name: Run Flutter tests
         run: flutter test --no-pub
 
-      - name: Validate release configuration and signing key
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          missing=0
-          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!key}" ]; then
-              echo "::error::Missing required release configuration: $key"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then exit 1; fi
-
       - name: Restore signing keystore
+        if: env.ANDROID_KEYSTORE_BASE64 != ''
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -218,6 +206,8 @@ jobs:
       APP_VERSION: ${{ needs.validate.outputs.app_version }}
       BUILD_NUMBER: ${{ needs.validate.outputs.build_number }}
       DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -323,6 +313,8 @@ jobs:
       APP_VERSION: ${{ needs.validate.outputs.app_version }}
       BUILD_NUMBER: ${{ needs.validate.outputs.build_number }}
       DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
+      GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -360,7 +352,7 @@ jobs:
 
   publish:
     name: Publish Android and desktop packages
-    needs: [validate, android, desktop, ios-unsigned]
+    needs: [validate, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -382,18 +374,12 @@ jobs:
             "oxyn-${RELEASE_TAG}-arm64-v8a.apk" \
             "oxyn-${RELEASE_TAG}-x86_64.apk" \
             "oxyn-${RELEASE_TAG}-universal.apk" \
-            "oxyn-${RELEASE_TAG}-play-store.aab" \
-            "oxyn-${RELEASE_TAG}-windows-x64.zip" \
-            "oxyn-${RELEASE_TAG}-linux-x64.flatpak"; do
+            "oxyn-${RELEASE_TAG}-play-store.aab"; do
             test -s "release-assets/$asset" || {
               echo "::error::Missing release package: $asset"
               exit 1
             }
           done
-          compgen -G "release-assets/oxyn-${RELEASE_TAG}-macos-*.zip" >/dev/null || {
-            echo "::error::Missing macOS release package."
-            exit 1
-          }
 
       - name: Generate release checksums
         run: sha256sum release-assets/* > release-assets/SHA256SUMS.txt

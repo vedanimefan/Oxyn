@@ -42,11 +42,13 @@ class InnerTubeClient {
     http.Client? httpClient,
     this.region = 'US',
     this.language = 'en',
+    this.accessToken,
   }) : _http = httpClient ?? http.Client();
 
   final http.Client _http;
   final String region;
   final String language;
+  final Future<String?> Function()? accessToken;
 
   void dispose() => _http.close();
 
@@ -107,6 +109,7 @@ class InnerTubeClient {
   }) async {
     final target = client ?? _web;
     final uri = Uri.parse('$_base/$path?prettyPrint=false');
+    final token = await accessToken?.call();
     final headers = <String, String>{
       'Content-Type': 'application/json',
       'User-Agent': target.userAgent,
@@ -116,6 +119,8 @@ class InnerTubeClient {
       'Referer': 'https://www.youtube.com/',
       'Accept': 'application/json',
       if (consent) 'Cookie': 'SOCS=CAE=',
+      if (token != null) 'Authorization': 'Bearer $token',
+      if (token != null) 'X-Goog-AuthUser': '0',
     };
     final response = await _http
         .post(uri, headers: headers, body: jsonEncode(body))
@@ -311,6 +316,50 @@ class InnerTubeClient {
     final items = <Object>[];
     _collectItems(data, items, <String>{});
     return YtSearchPage(items: items, continuation: _findContinuation(data));
+  }
+
+  /// Signed-in home feed from YouTube. Returns an empty list when the request
+  /// cannot be personalised so callers can fall back to curated topics.
+  Future<List<YtHomeRow>> personalizedHome() async {
+    final data = await _post('browse', {
+      ..._clientContext(_web),
+      'browseId': 'FEwhat_to_watch',
+    });
+    final rows = <YtHomeRow>[];
+    final seen = <String>{};
+    final seenTitles = <String>{};
+
+    for (final map in _walkMaps(data)) {
+      final shelf = map['shelfRenderer'] ?? map['richShelfRenderer'];
+      if (shelf is! Map) continue;
+      final title = ytText(shelf['title']) ?? 'Recommended';
+      if (seenTitles.contains(title)) continue;
+      final items = <Object>[];
+      _collectItems(
+        Map<String, dynamic>.from(shelf),
+        items,
+        seen,
+        includeChannels: false,
+      );
+      final videos = items
+          .whereType<YtVideo>()
+          .where((video) => !video.isShort)
+          .take(16)
+          .toList();
+      if (videos.isEmpty) continue;
+      seenTitles.add(title);
+      rows.add(YtHomeRow(title: title, videos: videos));
+    }
+
+    if (rows.isEmpty) {
+      final items = <Object>[];
+      _collectItems(data, items, seen, includeChannels: false);
+      final videos = items.whereType<YtVideo>().take(24).toList();
+      if (videos.isNotEmpty) {
+        rows.add(YtHomeRow(title: 'Recommended for you', videos: videos));
+      }
+    }
+    return rows.take(10).toList();
   }
 
   Future<List<YtVideo>> homeVideos(String query) async {

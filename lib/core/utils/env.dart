@@ -29,6 +29,17 @@ class Env {
     'DISCORD_APPLICATION_ID',
   );
 
+  /// Google OAuth client used for optional account sign-in.
+  ///
+  /// Create a client of type "TVs and Limited Input devices" and pass its ID
+  /// and secret at build time. These are app identifiers, not user secrets.
+  static const GOOGLE_OAUTH_CLIENT_ID = String.fromEnvironment(
+    'GOOGLE_OAUTH_CLIENT_ID',
+  );
+  static const GOOGLE_OAUTH_CLIENT_SECRET = String.fromEnvironment(
+    'GOOGLE_OAUTH_CLIENT_SECRET',
+  );
+
   // helpers
   static List<String> get ANILIST_CLIENT_ID_LIST =>
       ANILIST_CLIENT_ID.split('|');

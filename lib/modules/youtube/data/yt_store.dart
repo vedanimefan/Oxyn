@@ -304,6 +304,17 @@ class YtLibraryNotifier extends Notifier<YtLibraryState> {
     _saveVideos(_likedKey, videos);
   }
 
+  /// Adds channels synced from the signed-in Google account without dropping
+  /// channels the user follows locally.
+  void mergeSubscriptions(List<YtChannel> channels) {
+    final merged = <String, YtChannel>{
+      for (final channel in state.subscriptions) channel.id: channel,
+      for (final channel in channels) channel.id: channel,
+    }.values.toList();
+    state = state.copyWith(subscriptions: merged);
+    _saveSubscriptions();
+  }
+
   void toggleSubscription(YtChannel channel) {
     final exists = state.isSubscribed(channel.id);
     final channels = exists
