@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/innertube_client.dart';
 import '../data/yt_auth.dart';
-import '../data/yt_google.dart';
 import '../data/yt_store.dart';
 import '../models/yt_models.dart';
 
@@ -17,24 +19,28 @@ class YtAuthNotifier extends AsyncNotifier<YtAccount?> {
   @override
   Future<YtAccount?> build() => _service.loadAccount();
 
-  bool get configured => _service.configured;
-
-  Future<YtDeviceCode> beginDeviceSignIn() => _service.begin();
-
-  Future<YtAccount> completeDeviceSignIn(YtDeviceCode code) async {
+  /// Completes sign-in from the WebView's YouTube cookie jar or a pasted
+  /// Cookie header, verifies it with YouTube, then syncs subscriptions.
+  Future<YtAccount> signInWithCookies(String cookies) async {
     state = const AsyncLoading();
     try {
-      final account = await _service.poll(code);
+      final account = await _service.signInWithCookies(cookies);
       state = AsyncData(account);
-      try {
-        await _syncSubscriptions();
-      } catch (_) {
-        // Sign-in succeeded; subscription sync can be retried from settings.
-      }
+      // Do not keep the sign-in sheet waiting on a guide request. The home
+      // feed refreshes immediately and subscriptions land moments later.
+      unawaited(_syncAfterSignIn());
       return account;
     } catch (error, stackTrace) {
       state = AsyncError(error, stackTrace);
       rethrow;
+    }
+  }
+
+  Future<void> _syncAfterSignIn() async {
+    try {
+      await _syncSubscriptions();
+    } catch (_) {
+      // Sign-in succeeded; subscription sync can be retried from settings.
     }
   }
 
@@ -53,10 +59,14 @@ class YtAuthNotifier extends AsyncNotifier<YtAccount?> {
   }
 
   Future<List<YtChannel>> _syncSubscriptions() async {
-    final google = YtGoogleClient(accessToken: _service.accessToken);
-    final channels = await google.subscriptions();
-    ref.read(ytLibraryProvider.notifier).mergeSubscriptions(channels);
-    return channels;
+    final client = InnerTubeClient(authHeaders: _service.sessionHeaders);
+    try {
+      final channels = await client.subscriptions();
+      ref.read(ytLibraryProvider.notifier).mergeSubscriptions(channels);
+      return channels;
+    } finally {
+      client.dispose();
+    }
   }
 }
 

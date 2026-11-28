@@ -20,7 +20,7 @@
 ## What Oxyn is
 
 Oxyn is an unofficial YouTube client. It talks to YouTube's public InnerTube
-endpoints directly, so there is no account, no API key and no middleman server.
+endpoints directly, so there is no Oxyn account, no API key and no middleman server.
 Your subscriptions, history, playlists and settings stay on your device and can
 be exported or imported at any time.
 
@@ -47,8 +47,9 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
   history and live suggestions.
 - Channels with their videos and Shorts; dedicated Shorts player.
 - YouTube playlists and locally created playlists.
-- Optional Google sign-in: sync your YouTube subscriptions and use a
-  personalised home feed. Oxyn only requests read access.
+- Sign in with your own YouTube account inside the app to import your real
+  subscriptions and use a personalised home feed. No Google Cloud setup is
+  needed, and the session is stored in the device keychain.
 
 ### Library
 
@@ -58,8 +59,9 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 
 ### Make it yours
 
-- Material 3 themes, dynamic colour, AMOLED black, custom accents and colour
-  presets.
+- A black accent on light surfaces and a white accent on dark surfaces by
+  default, plus Material 3 themes, dynamic colour, AMOLED black and custom
+  accents.
 - Liquid glass navigation and surfaces, with a flat higher-performance fallback.
 - Adjustable corner roundness, UI scale, card style, density and navigation
   style.
@@ -81,9 +83,10 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 
 These are deliberate, documented limits rather than hidden bugs:
 
-- **Google sign-in is optional.** Without it, home is curated from topics and
-  subscriptions are local. Sign-in uses OAuth device flow and needs your own
-  Google Cloud OAuth client.
+- **YouTube sign-in is optional.** Without it, home is curated from topics and
+  subscriptions are local. Sign-in loads Google's own page in an embedded
+  browser and captures the YouTube session cookies; Google can still refuse
+  embedded browsers, so a pasted Cookie header is available as a fallback.
 - **Adaptive playback needs the extractor.** 720p and above use separate
   video-only and audio-only streams. If signature extraction fails, Oxyn falls
   back to the 360p muxed stream.
@@ -138,28 +141,25 @@ Oxyn needs no API keys for browsing or playback. Optional build values:
 | Define | Purpose |
 | --- | --- |
 | `DISCORD_APPLICATION_ID` | Discord Rich Presence on Android/desktop |
-| `GOOGLE_OAUTH_CLIENT_ID` | Google sign-in |
-| `GOOGLE_OAUTH_CLIENT_SECRET` | Google sign-in (TV/limited-input client) |
 
 ```bash
-flutter run \
-  --dart-define=DISCORD_APPLICATION_ID=your-application-id \
-  --dart-define=GOOGLE_OAUTH_CLIENT_ID=your-client-id \
-  --dart-define=GOOGLE_OAUTH_CLIENT_SECRET=your-client-secret
+flutter run --dart-define=DISCORD_APPLICATION_ID=your-application-id
 ```
 
-### Google sign-in setup
+### YouTube sign-in
 
-1. Create a project in the [Google Cloud console](https://console.cloud.google.com/).
-2. Enable **YouTube Data API v3**.
-3. Configure the OAuth consent screen and add your Google account as a test user.
-4. Create an OAuth client of type **TVs and Limited Input devices**.
-5. Build with the client ID and secret above.
+No build-time setup is required. Open **Settings → YouTube account → Sign in
+with YouTube**, sign in with Google on YouTube's own page, and Oxyn captures the
+resulting youtube.com session. Account requests use the same `Cookie` and
+`SAPISIDHASH` headers as youtube.com.
 
-Sign-in uses the OAuth device flow: Oxyn shows a short code, you approve it on
-Google's device page, and tokens are stored in the platform keychain. Only the
-`youtube.readonly` scope is requested. Watch later, likes, playlists and history
-remain local and are never changed on YouTube.
+The in-app browser presents a regular browser user agent instead of an
+embedded-WebView marker so Google accepts the page. If Google still blocks it,
+the key button on the sign-in screen accepts
+a Cookie header copied from a signed-in youtube.com tab. The session is kept in
+the platform keychain and removed on sign-out; it is sent only to YouTube.
+Watch later, likes, playlists and history remain local and are never changed on
+YouTube.
 
 Copy `.env.example` to `.env` if you prefer, then pass the same values with
 `--dart-define`. Never commit a populated `.env`.
@@ -238,7 +238,7 @@ Security issues should go through the private process in
 - [Flow](https://github.com/aedev-group/Flow) — behaviour and InnerTube client
   reference for the YouTube feature set.
 - [KatMusic](https://github.com/Arct-Development/KatMusic) — Discord Rich
-  Presence reference.
+  Presence and cookie-based YouTube sign-in reference.
 - [SponsorBlock](https://sponsor.ajay.app/),
   [DeArrow](https://dearrow.ajay.app/) and
   [Return YouTube Dislike](https://returnyoutubedislike.com/) — public community

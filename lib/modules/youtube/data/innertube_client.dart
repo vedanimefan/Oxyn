@@ -42,13 +42,16 @@ class InnerTubeClient {
     http.Client? httpClient,
     this.region = 'US',
     this.language = 'en',
-    this.accessToken,
+    this.authHeaders,
   }) : _http = httpClient ?? http.Client();
 
   final http.Client _http;
   final String region;
   final String language;
-  final Future<String?> Function()? accessToken;
+
+  /// Returns the user's YouTube browser session headers (`Cookie` and
+  /// `SAPISIDHASH`) when signed in.
+  final Future<Map<String, String>?> Function()? authHeaders;
 
   void dispose() => _http.close();
 
@@ -109,7 +112,13 @@ class InnerTubeClient {
   }) async {
     final target = client ?? _web;
     final uri = Uri.parse('$_base/$path?prettyPrint=false');
-    final token = await accessToken?.call();
+    final session = await authHeaders?.call();
+    final sessionCookie = session?['Cookie'];
+    final cookie = <String>[
+      if (consent && !(sessionCookie?.contains('SOCS=') ?? false)) 'SOCS=CAE=',
+      if (sessionCookie != null && sessionCookie.isNotEmpty) sessionCookie,
+    ].join('; ');
+    final authorization = session?['Authorization'];
     final headers = <String, String>{
       'Content-Type': 'application/json',
       'User-Agent': target.userAgent,
@@ -118,9 +127,9 @@ class InnerTubeClient {
       'X-Origin': 'https://www.youtube.com',
       'Referer': 'https://www.youtube.com/',
       'Accept': 'application/json',
-      if (consent) 'Cookie': 'SOCS=CAE=',
-      if (token != null) 'Authorization': 'Bearer $token',
-      if (token != null) 'X-Goog-AuthUser': '0',
+      if (cookie.isNotEmpty) 'Cookie': cookie,
+      if (authorization != null) 'Authorization': authorization,
+      if (authorization != null) 'X-Goog-AuthUser': '0',
     };
     final response = await _http
         .post(uri, headers: headers, body: jsonEncode(body))
@@ -360,6 +369,52 @@ class InnerTubeClient {
       }
     }
     return rows.take(10).toList();
+  }
+
+  /// Channels the signed-in account subscribes to, read from YouTube's own
+  /// guide. The guide is the cookie-friendly equivalent of the Data API
+  /// `subscriptions.list` endpoint and needs no Google Cloud project.
+  Future<List<YtChannel>> subscriptions() async {
+    if (await authHeaders?.call() == null) {
+      throw YtException('Sign in with your YouTube account first.');
+    }
+    final data = await _post('guide', {..._clientContext(_web)});
+    final channels = <YtChannel>[];
+    final seen = <String>{};
+    for (final map in _walkMaps(data)) {
+      for (final key in ['guideEntryRenderer', 'guideEntryData']) {
+        final entry = map[key];
+        if (entry is! Map) continue;
+        final entryData = entry['guideEntryData'];
+        final source = entryData is Map ? entryData : entry;
+        final navigation =
+            source['navigationEndpoint'] ?? entry['navigationEndpoint'];
+        final browse = navigation is Map ? navigation['browseEndpoint'] : null;
+        var channelId = browse is Map ? browse['browseId']?.toString() : null;
+        channelId ??= source['guideEntryId']?.toString();
+        if (channelId == null ||
+            !channelId.startsWith('UC') ||
+            channelId.length < 20 ||
+            !seen.add(channelId)) {
+          continue;
+        }
+        final title =
+            ytText(source['formattedTitle']) ??
+            ytText(source['title']) ??
+            ytText(entry['formattedTitle']);
+        if (title == null || title.trim().isEmpty) continue;
+        channels.add(
+          YtChannel(
+            id: channelId,
+            name: title.trim(),
+            avatar:
+                ytBestThumbnail(source['thumbnail']) ??
+                ytBestThumbnail(entry['thumbnail']),
+          ),
+        );
+      }
+    }
+    return channels;
   }
 
   Future<List<YtVideo>> homeVideos(String query) async {

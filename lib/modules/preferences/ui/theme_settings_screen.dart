@@ -754,6 +754,14 @@ class _VariantSwatchPreview extends ConsumerWidget {
         primaryKey = seed;
         secondaryKey = seed;
         tertiaryKey = seed;
+      } else if (prefs.flexScheme == FlexScheme.custom) {
+        primaryKey = activeIsDark ? Colors.white : Colors.black;
+        secondaryKey = activeIsDark
+            ? const Color(0xFFBDBDBD)
+            : const Color(0xFF424242);
+        tertiaryKey = activeIsDark
+            ? const Color(0xFF8A8A8A)
+            : const Color(0xFF757575);
       } else {
         final scheme =
             FlexColor.schemes[prefs.flexScheme] ??

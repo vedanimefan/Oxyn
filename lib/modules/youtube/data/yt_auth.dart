@@ -1,11 +1,11 @@
-import 'dart:async';
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:oxyn/core/utils/env.dart';
+import '../models/yt_models.dart';
 
 class YtAuthException implements Exception {
   YtAuthException(this.message);
@@ -33,82 +33,119 @@ class YtAccount {
   factory YtAccount.fromJson(Map<String, dynamic> json) => YtAccount(
     name: (json['name'] as String?)?.trim().isNotEmpty == true
         ? json['name'] as String
-        : 'Google account',
+        : 'YouTube account',
     email: json['email'] as String? ?? '',
     picture: json['picture'] as String?,
   );
 }
 
-class YtDeviceCode {
-  const YtDeviceCode({
-    required this.deviceCode,
-    required this.userCode,
-    required this.verificationUrl,
-    required this.expiresAt,
-    required this.interval,
-  });
+/// A YouTube browser session, stored as the same cookie jar a browser sends.
+///
+/// Signing in happens in a WebView on YouTube's own page, so Oxyn never sees a
+/// Google password and does not need an OAuth client. Requests to YouTube are
+/// authenticated with the captured cookies plus the `SAPISIDHASH` header that
+/// youtube.com itself uses.
+@immutable
+class YtCookieSession {
+  const YtCookieSession(this.cookies);
 
-  final String deviceCode;
-  final String userCode;
-  final String verificationUrl;
-  final DateTime expiresAt;
-  final Duration interval;
-}
+  final Map<String, String> cookies;
 
-class _YtTokens {
-  const _YtTokens({
-    required this.accessToken,
-    required this.refreshToken,
-    required this.expiresAt,
-  });
+  static const _authorizationOrigin = 'https://www.youtube.com';
 
-  final String accessToken;
-  final String refreshToken;
-  final DateTime expiresAt;
-
-  Map<String, dynamic> toJson() => {
-    'accessToken': accessToken,
-    'refreshToken': refreshToken,
-    'expiresAt': expiresAt.millisecondsSinceEpoch,
+  static const _ignored = {
+    'path',
+    'domain',
+    'expires',
+    'max-age',
+    'secure',
+    'httponly',
+    'samesite',
   };
 
-  factory _YtTokens.fromJson(Map<String, dynamic> json) => _YtTokens(
-    accessToken: json['accessToken'] as String,
-    refreshToken: json['refreshToken'] as String,
-    expiresAt: DateTime.fromMillisecondsSinceEpoch(
-      (json['expiresAt'] as num?)?.toInt() ?? 0,
-    ),
-  );
+  static YtCookieSession? parse(String raw) {
+    final text = raw.trim();
+    if (text.isEmpty) return null;
+    final cleaned = text
+        .replaceFirst(RegExp(r'^cookie\s*:', caseSensitive: false), '')
+        .replaceAll(RegExp(r'[\r\n]+'), ';');
+    final values = <String, String>{};
+    for (final part in cleaned.split(';')) {
+      final pair = part.trim();
+      final separator = pair.indexOf('=');
+      if (separator <= 0) continue;
+      final name = pair.substring(0, separator).trim();
+      final value = pair.substring(separator + 1).trim();
+      if (name.isEmpty || _ignored.contains(name.toLowerCase())) continue;
+      if (!RegExp(r"^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$").hasMatch(name)) {
+        continue;
+      }
+      values[name] = value;
+    }
+    if (values.isEmpty) return null;
+    return YtCookieSession(values);
+  }
+
+  String get header =>
+      cookies.entries.map((entry) => '${entry.key}=${entry.value}').join('; ');
+
+  String? get sapisid =>
+      _nonEmpty(cookies['SAPISID']) ??
+      _nonEmpty(cookies['__Secure-3PAPISID']) ??
+      _nonEmpty(cookies['APISID']);
+
+  String? get sid =>
+      _nonEmpty(cookies['SID']) ??
+      _nonEmpty(cookies['__Secure-3PSID']) ??
+      _nonEmpty(cookies['__Secure-1PSID']);
+
+  /// A usable session needs both the signature cookie and an account cookie.
+  bool get isComplete => sapisid != null && sid != null;
+
+  /// `SAPISIDHASH <unix seconds>_<sha1(ts SP SAPISID SP origin)>`.
+  ///
+  /// This is the header the YouTube website sends on its own authenticated
+  /// InnerTube calls. [at] is injectable so the signature can be tested.
+  String? authorizationHeader({DateTime? at}) {
+    final key = sapisid;
+    if (key == null) return null;
+    final timestamp =
+        (at ?? DateTime.now()).millisecondsSinceEpoch ~/
+        Duration.millisecondsPerSecond;
+    final digest = sha1
+        .convert(utf8.encode('$timestamp $key $_authorizationOrigin'))
+        .toString();
+    return 'SAPISIDHASH ${timestamp}_$digest';
+  }
+
+  static String? _nonEmpty(String? value) =>
+      value == null || value.trim().isEmpty ? null : value;
 }
 
-/// Google OAuth device-code sign-in and token storage.
+/// YouTube session storage and authenticated InnerTube identity lookup.
 ///
-/// Users create an OAuth client of type "TVs and Limited Input devices" in the
-/// Google Cloud console and pass its ID and secret as build defines. Tokens are
-/// kept in the platform keychain, never in shared preferences.
+/// Cookies live in the platform keychain/keystore, never in shared preferences,
+/// and are only ever sent back to YouTube's own endpoints. Sign-out removes
+/// them from the device.
 class YtAuthService {
   YtAuthService({http.Client? httpClient})
     : _http = httpClient ?? http.Client();
 
   final http.Client _http;
   static const _storage = FlutterSecureStorage();
-  static const _tokensKey = 'oxyn_google_tokens';
-  static const _accountKey = 'oxyn_google_account';
+  static const _sessionKey = 'oxyn_youtube_session';
+  static const _accountKey = 'oxyn_youtube_account';
+  static const _legacyTokensKey = 'oxyn_google_tokens';
+  static const _legacyAccountKey = 'oxyn_google_account';
 
-  static const _scope =
-      'openid email profile https://www.googleapis.com/auth/youtube.readonly';
-
-  static const _deviceCodeUrl = 'https://oauth2.googleapis.com/device/code';
-  static const _tokenUrl = 'https://oauth2.googleapis.com/token';
-  static const _userInfoUrl =
-      'https://openidconnect.googleapis.com/v1/userinfo';
-
-  bool get configured =>
-      Env.GOOGLE_OAUTH_CLIENT_ID.trim().isNotEmpty &&
-      Env.GOOGLE_OAUTH_CLIENT_SECRET.trim().isNotEmpty;
+  static const _clientVersion = '2.20261123.08.00';
+  static const _userAgent =
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) '
+      'Gecko/20100101 Firefox/140.0';
 
   Future<YtAccount?> loadAccount() async {
-    if (!configured) return null;
+    final session = await _loadSession();
+    if (session == null || !session.isComplete) return null;
     final raw = await _storage.read(key: _accountKey);
     if (raw == null) return null;
     try {
@@ -120,217 +157,210 @@ class YtAuthService {
     }
   }
 
-  Future<YtDeviceCode> begin() async {
-    _ensureConfigured();
-    final response = await _http
-        .post(
-          Uri.parse(_deviceCodeUrl),
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-          body: {'client_id': Env.GOOGLE_OAUTH_CLIENT_ID, 'scope': _scope},
-        )
-        .timeout(const Duration(seconds: 20));
-    final data = _decode(response, 'Could not start Google sign-in.');
-    final deviceCode = data['device_code'] as String?;
-    final userCode = data['user_code'] as String?;
-    final verificationUrl =
-        (data['verification_url'] ?? data['verification_uri']) as String?;
-    if (deviceCode == null || userCode == null || verificationUrl == null) {
-      throw YtAuthException('Google returned an incomplete sign-in response.');
-    }
-    final expiresIn = (data['expires_in'] as num?)?.toInt() ?? 1800;
-    final interval = (data['interval'] as num?)?.toInt() ?? 5;
-    return YtDeviceCode(
-      deviceCode: deviceCode,
-      userCode: userCode,
-      verificationUrl: verificationUrl,
-      expiresAt: DateTime.now().add(Duration(seconds: expiresIn)),
-      interval: Duration(seconds: interval.clamp(1, 60)),
-    );
+  Future<bool> hasSession() async {
+    final session = await _loadSession();
+    return session?.isComplete == true;
   }
 
-  /// Polls Google until the user approves the code, it expires or is denied.
-  Future<YtAccount> poll(YtDeviceCode code) async {
-    _ensureConfigured();
-    var interval = code.interval;
-    var tokens = await _loadTokens();
-
-    while (DateTime.now().isBefore(code.expiresAt)) {
-      await Future<void>.delayed(interval);
-      final response = await _http
-          .post(
-            Uri.parse(_tokenUrl),
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: {
-              'client_id': Env.GOOGLE_OAUTH_CLIENT_ID,
-              'client_secret': Env.GOOGLE_OAUTH_CLIENT_SECRET,
-              'device_code': code.deviceCode,
-              'grant_type': 'urn:ietf:params:oauth:grant-type:device_code',
-            },
-          )
-          .timeout(const Duration(seconds: 20));
-      final data = _decode(
-        response,
-        'Google sign-in failed.',
-        allowErrors: true,
-      );
-      final error = data['error'] as String?;
-      if (error == 'authorization_pending') continue;
-      if (error == 'slow_down') {
-        interval += const Duration(seconds: 5);
-        continue;
-      }
-      if (error == 'access_denied') {
-        throw YtAuthException('Google sign-in was cancelled.');
-      }
-      if (error == 'expired_token') {
-        throw YtAuthException('The sign-in code expired. Try again.');
-      }
-      if (error != null) {
-        throw YtAuthException(
-          data['error_description']?.toString() ?? 'Google sign-in failed.',
-        );
-      }
-      final accessToken = data['access_token'] as String?;
-      if (accessToken == null) {
-        throw YtAuthException('Google did not return an access token.');
-      }
-      final refreshToken =
-          data['refresh_token'] as String? ?? tokens?.refreshToken;
-      if (refreshToken == null) {
-        throw YtAuthException(
-          'Google did not return a refresh token. Remove Oxyn from your '
-          'Google account permissions and try again.',
-        );
-      }
-      final expiresIn = (data['expires_in'] as num?)?.toInt() ?? 3600;
-      tokens = _YtTokens(
-        accessToken: accessToken,
-        refreshToken: refreshToken,
-        expiresAt: DateTime.now().add(Duration(seconds: expiresIn)),
-      );
-      await _saveTokens(tokens);
-      final account = await _accountFor(tokens.accessToken);
-      await _storage.write(
-        key: _accountKey,
-        value: jsonEncode(account.toJson()),
-      );
-      return account;
+  Future<YtCookieSession?> _loadSession() async {
+    final raw = await _storage.read(key: _sessionKey);
+    if (raw == null) return null;
+    // Current builds store the Cookie header directly. Accept the older JSON
+    // map shape as well so an interrupted update cannot strand a session.
+    if (raw.trimLeft().startsWith('{')) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) {
+          final cookies = decoded.map(
+            (key, value) => MapEntry(key.toString(), value.toString()),
+          );
+          if (cookies.isNotEmpty) return YtCookieSession(cookies);
+        }
+      } catch (_) {}
     }
-    throw YtAuthException('The sign-in code expired. Try again.');
+    return YtCookieSession.parse(raw);
   }
 
-  Future<String?> accessToken() async {
-    if (!configured) return null;
-    final tokens = await _loadTokens();
-    if (tokens == null) return null;
-    if (tokens.expiresAt.isAfter(
-      DateTime.now().add(const Duration(minutes: 1)),
-    )) {
-      return tokens.accessToken;
+  Future<Map<String, String>?> sessionHeaders() async {
+    final session = await _loadSession();
+    if (session == null || !session.isComplete) return null;
+    final headers = <String, String>{'Cookie': session.header};
+    final authorization = session.authorizationHeader();
+    if (authorization != null) {
+      headers['Authorization'] = authorization;
     }
-    try {
-      final response = await _http
-          .post(
-            Uri.parse(_tokenUrl),
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: {
-              'client_id': Env.GOOGLE_OAUTH_CLIENT_ID,
-              'client_secret': Env.GOOGLE_OAUTH_CLIENT_SECRET,
-              'refresh_token': tokens.refreshToken,
-              'grant_type': 'refresh_token',
-            },
-          )
-          .timeout(const Duration(seconds: 20));
-      final data = _decode(response, 'Could not refresh Google sign-in.');
-      final accessToken = data['access_token'] as String?;
-      if (accessToken == null) throw YtAuthException('No access token.');
-      final expiresIn = (data['expires_in'] as num?)?.toInt() ?? 3600;
-      final refreshed = _YtTokens(
-        accessToken: accessToken,
-        refreshToken: data['refresh_token'] as String? ?? tokens.refreshToken,
-        expiresAt: DateTime.now().add(Duration(seconds: expiresIn)),
+    return headers;
+  }
+
+  Future<YtAccount> signInWithCookies(String rawCookies) async {
+    final session = YtCookieSession.parse(rawCookies);
+    if (session == null || !session.isComplete) {
+      throw YtAuthException(
+        'That did not contain a complete YouTube session. Sign in first, '
+        'then copy the Cookie header from youtube.com.',
       );
-      await _saveTokens(refreshed);
-      return refreshed.accessToken;
-    } catch (_) {
-      await signOut();
-      return null;
     }
+
+    final account = await _fetchAccount(session);
+    await _storage.write(key: _sessionKey, value: session.header);
+    await _storage.write(key: _accountKey, value: jsonEncode(account.toJson()));
+    await _storage.delete(key: _legacyTokensKey);
+    await _storage.delete(key: _legacyAccountKey);
+    return account;
   }
 
   Future<void> signOut() async {
-    await _storage.delete(key: _tokensKey);
+    await _storage.delete(key: _sessionKey);
     await _storage.delete(key: _accountKey);
+    await _storage.delete(key: _legacyTokensKey);
+    await _storage.delete(key: _legacyAccountKey);
   }
 
   void dispose() => _http.close();
 
-  Future<YtAccount> _accountFor(String accessToken) async {
-    try {
-      final response = await _http
-          .get(
-            Uri.parse(_userInfoUrl),
-            headers: {'Authorization': 'Bearer $accessToken'},
-          )
-          .timeout(const Duration(seconds: 10));
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        if (data is Map) {
-          final name = (data['name'] ?? data['given_name'])?.toString();
-          final email = data['email']?.toString() ?? '';
-          final picture = data['picture']?.toString();
-          if (name != null && name.trim().isNotEmpty) {
-            return YtAccount(name: name, email: email, picture: picture);
-          }
-        }
-      }
-    } catch (_) {}
-    return const YtAccount(name: 'Google account', email: '');
-  }
-
-  Future<_YtTokens?> _loadTokens() async {
-    final raw = await _storage.read(key: _tokensKey);
-    if (raw == null) return null;
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) return null;
-      return _YtTokens.fromJson(decoded.cast<String, dynamic>());
-    } catch (_) {
-      return null;
+  /// Authenticated `account/account_menu` call: proves the cookies are
+  /// accepted and returns the channel name, Google email and avatar.
+  Future<YtAccount> _fetchAccount(YtCookieSession session) async {
+    final authorization = session.authorizationHeader();
+    if (authorization == null) {
+      throw YtAuthException(
+        'The YouTube session is missing its sign-in cookie.',
+      );
     }
-  }
-
-  Future<void> _saveTokens(_YtTokens tokens) =>
-      _storage.write(key: _tokensKey, value: jsonEncode(tokens.toJson()));
-
-  Map<String, dynamic> _decode(
-    http.Response response,
-    String fallback, {
-    bool allowErrors = false,
-  }) {
-    Map<String, dynamic>? data;
+    final uri = Uri.https(
+      'www.youtube.com',
+      '/youtubei/v1/account/account_menu',
+      {'prettyPrint': 'false'},
+    );
+    final http.Response response;
     try {
-      final decoded = jsonDecode(response.body);
-      if (decoded is Map) data = decoded.cast<String, dynamic>();
-    } catch (_) {}
-    if (allowErrors) return data ?? {'error': fallback};
+      response = await _http
+          .post(
+            uri,
+            headers: {
+              'Content-Type': 'application/json',
+              'User-Agent': _userAgent,
+              'X-YouTube-Client-Name': '1',
+              'X-YouTube-Client-Version': _clientVersion,
+              'X-Origin': 'https://www.youtube.com',
+              'Referer': 'https://www.youtube.com/',
+              'X-Goog-AuthUser': '0',
+              'Cookie': session.header,
+              'Authorization': authorization,
+            },
+            body: jsonEncode({
+              'context': {
+                'client': {
+                  'clientName': 'WEB',
+                  'clientVersion': _clientVersion,
+                  'platform': 'DESKTOP',
+                  'hl': 'en',
+                  'gl': 'US',
+                },
+              },
+            }),
+          )
+          .timeout(const Duration(seconds: 20));
+    } catch (error) {
+      throw YtAuthException(
+        'Could not reach YouTube to verify sign-in: $error',
+      );
+    }
+
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      throw YtAuthException(
+        'YouTube rejected that session. Sign in again and try once more.',
+      );
+    }
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw YtAuthException(
-        data?['error_description']?.toString() ??
-            data?['error']?.toString() ??
-            fallback,
+        'YouTube could not verify the session (${response.statusCode}).',
       );
     }
-    if (data == null) throw YtAuthException(fallback);
-    return data;
+
+    Map<String, dynamic>? data;
+    try {
+      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+      if (decoded is Map) data = decoded.cast<String, dynamic>();
+    } catch (_) {}
+    if (data == null) {
+      throw YtAuthException('YouTube returned an unreadable sign-in response.');
+    }
+    if (_loggedIn(data) == false) {
+      throw YtAuthException('The YouTube session is no longer signed in.');
+    }
+
+    final header = _accountHeader(data);
+    if (header == null && _loggedIn(data) != true) {
+      throw YtAuthException(
+        'YouTube did not accept that session. Sign in again and retry.',
+      );
+    }
+    final name = header == null ? null : ytText(header['accountName']);
+    final email = header == null ? null : ytText(header['email']);
+    final picture = header == null
+        ? null
+        : ytBestThumbnail(header['accountPhoto']);
+    return YtAccount(
+      name: name?.trim().isNotEmpty == true ? name!.trim() : 'YouTube account',
+      email: email?.trim() ?? '',
+      picture: picture,
+    );
   }
 
-  void _ensureConfigured() {
-    if (!configured) {
-      throw YtAuthException(
-        'Google sign-in is not configured. Build Oxyn with '
-        'GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET.',
-      );
+  Map? _accountHeader(Map<String, dynamic> data) {
+    Map? fallback;
+    for (final map in _walkMaps(data)) {
+      final active = map['activeAccountHeaderRenderer'];
+      if (active is Map) return active;
+      final header = map['accountHeader'];
+      if (header is Map && _hasName(header)) {
+        fallback ??= header;
+      }
+      final item = map['accountItemRenderer'];
+      if (item is Map && item['isSelected'] == true && _hasName(item)) {
+        fallback ??= item;
+      }
+    }
+    if (fallback != null) return fallback;
+    for (final map in _walkMaps(data)) {
+      final item = map['accountItemRenderer'];
+      if (item is Map && _hasName(item)) return item;
+    }
+    return null;
+  }
+
+  bool _hasName(Map node) =>
+      ytText(node['accountName'])?.trim().isNotEmpty == true;
+
+  bool? _loggedIn(Map<String, dynamic> data) {
+    final context = data['responseContext'];
+    if (context is! Map) return null;
+    final services = context['serviceTrackingParams'];
+    if (services is! List) return null;
+    for (final service in services) {
+      if (service is! Map) continue;
+      final params = service['params'];
+      if (params is! List) continue;
+      for (final param in params) {
+        if (param is! Map || param['key'] != 'logged_in') continue;
+        if (param['value'] == '1') return true;
+        if (param['value'] == '0') return false;
+      }
+    }
+    return null;
+  }
+
+  Iterable<Map> _walkMaps(dynamic node) sync* {
+    if (node is Map) {
+      yield node;
+      for (final value in node.values) {
+        yield* _walkMaps(value);
+      }
+    } else if (node is List) {
+      for (final value in node) {
+        yield* _walkMaps(value);
+      }
     }
   }
 }

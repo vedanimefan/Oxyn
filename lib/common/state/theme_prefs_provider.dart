@@ -217,7 +217,7 @@ class ThemePrefsState {
 
   const ThemePrefsState({
     this.themeMode = ThemeMode.system,
-    this.flexScheme = FlexScheme.deepBlue,
+    this.flexScheme = FlexScheme.custom,
     this.themeVariant = AppThemeVariant.classic,
     this.useAmoled = false,
     this.useDynamic = false,
@@ -237,9 +237,9 @@ class ThemePrefsState {
     this.fontScaleFactor = 1.0,
     this.uiScaleFactor = 1.0,
     this.colorSeed,
-    this.primaryColor = 0xFFFF7A1A,
-    this.secondaryColor = 0xFFFFA25C,
-    this.tertiaryColor = 0xFFE85D04,
+    this.primaryColor,
+    this.secondaryColor,
+    this.tertiaryColor,
     this.surfaceColor,
   });
 
@@ -400,10 +400,23 @@ class ThemePrefsState {
       resolvedWallpaper = null;
     }
 
+    final primaryColor = _parseColor(map['primaryColor'] ?? map['primary']);
+    final secondaryColor = _parseColor(
+      map['secondaryColor'] ?? map['secondary'],
+    );
+    final tertiaryColor = _parseColor(map['tertiaryColor'] ?? map['tertiary']);
+    // Older builds always persisted the orange starter palette. Treat that
+    // exact triple as "not customised" so existing installs pick up Oxyn's
+    // black/white default accent too.
+    final legacyOrange =
+        primaryColor == 0xFFFF7A1A &&
+        secondaryColor == 0xFFFFA25C &&
+        tertiaryColor == 0xFFE85D04;
+
     return ThemePrefsState(
       themeMode: ThemeMode.values[map['themeMode'] ?? ThemeMode.system.index],
       flexScheme:
-          FlexScheme.values[map['flexScheme'] ?? FlexScheme.deepBlue.index],
+          FlexScheme.values[map['flexScheme'] ?? FlexScheme.custom.index],
       themeVariant: resolvedVariant,
       useAmoled: map['useAmoled'] ?? false,
       useDynamic: map['useDynamic'] ?? false,
@@ -440,12 +453,9 @@ class ThemePrefsState {
       uiScaleFactor: (map['uiScaleFactor'] as num?)?.toDouble() ?? 1.0,
       swapColors: map['swapColors'] ?? false,
       colorSeed: _parseColor(map['colorSeed'] ?? map['seedColor']),
-      primaryColor:
-          _parseColor(map['primaryColor'] ?? map['primary']) ?? 0xFFFF7A1A,
-      secondaryColor:
-          _parseColor(map['secondaryColor'] ?? map['secondary']) ?? 0xFFFFA25C,
-      tertiaryColor:
-          _parseColor(map['tertiaryColor'] ?? map['tertiary']) ?? 0xFFE85D04,
+      primaryColor: legacyOrange ? null : primaryColor,
+      secondaryColor: legacyOrange ? null : secondaryColor,
+      tertiaryColor: legacyOrange ? null : tertiaryColor,
       surfaceColor: _parseColor(map['surfaceColor'] ?? map['surface']),
     );
   }

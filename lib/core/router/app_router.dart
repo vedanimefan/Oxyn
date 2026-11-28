@@ -21,6 +21,7 @@ import 'package:oxyn/modules/youtube/ui/yt_downloads_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_feed_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_home_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_library_screen.dart';
+import 'package:oxyn/modules/youtube/ui/yt_login_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_playlist_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_search_screen.dart';
 import 'package:oxyn/modules/youtube/ui/yt_settings_screen.dart';
@@ -137,6 +138,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'account',
             builder: (context, state) => const YtAccountScreen(),
+          ),
+          GoRoute(
+            path: 'youtube-login',
+            builder: (context, state) => const YtLoginScreen(),
           ),
           GoRoute(
             path: 'theme',

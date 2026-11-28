@@ -12,8 +12,9 @@ All notable changes to Oxyn are recorded here. The format follows
   channels, playlists, shorts and a watch screen.
 - Adaptive 720p/1080p playback from separate video and audio streams, with a
   360p muxed fallback.
-- Optional Google sign-in with device-code OAuth, subscription sync through the
-  YouTube Data API and a personalised home feed.
+- YouTube sign-in through Google's own page in an in-app browser, with the
+  captured session stored securely, real subscription import and a personalised
+  home feed. No Google Cloud project is required.
 - Offline downloads with progress, cancellation, a downloads library and local
   playback.
 - Liquid glass surfaces with a flat fallback, configurable in settings.
@@ -22,8 +23,9 @@ All notable changes to Oxyn are recorded here. The format follows
 - SponsorBlock skipping, DeArrow titles/thumbnails and Return YouTube Dislike.
 - Local library: history, watch later, liked videos, subscriptions and playlists,
   with JSON import/export.
-- AniFox-derived theming and UI customisation: themes, dynamic colour, AMOLED,
-  roundness, scale, card style, home layout, header and navigation styles.
+- AniFox-derived theming and UI customisation: a white-on-dark/black-on-light
+  default accent, themes, dynamic colour, AMOLED, roundness, scale, card style,
+  home layout, header and navigation styles.
 - Discord Rich Presence on Android and desktop.
 - Android, iOS, Windows, macOS and Linux targets, with an Android release
   workflow and unsigned iOS verification build.
@@ -34,7 +36,8 @@ All notable changes to Oxyn are recorded here. The format follows
 
 - HD playback depends on the signature extractor and falls back to 360p.
 - Offline downloads are 360p because HD tracks need muxing.
-- Google sign-in requires your own Google Cloud OAuth client.
+- YouTube sign-in can be refused inside an embedded browser; pasting a
+  youtube.com Cookie header is the fallback.
 - InnerTube is unofficial and can change without notice.
 
 [1.0.0]: https://github.com/Arct-Developments/Oxyn/releases/tag/v1.0.0

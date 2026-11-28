@@ -40,6 +40,29 @@ class AppTheme {
         : null;
 
     ColorScheme? effectiveColorScheme = colorScheme;
+    final usesDefaultAccent =
+        effectiveColorScheme == null &&
+        !prefs.useImageColors &&
+        prefs.colorSeed == null &&
+        prefs.primaryColor == null &&
+        prefs.exclusiveScheme == null;
+    if (usesDefaultAccent) {
+      // Oxyn's signature default: a white accent on dark surfaces and a black
+      // accent on light surfaces, with neutral Material 3 containers.
+      final seed = isDark ? Colors.white : Colors.black;
+      effectiveColorScheme =
+          ColorScheme.fromSeed(
+            seedColor: seed,
+            brightness: brightness,
+          ).copyWith(
+            primary: isDark ? Colors.white : Colors.black,
+            onPrimary: isDark ? Colors.black : Colors.white,
+            primaryContainer: isDark
+                ? const Color(0xFF303030)
+                : const Color(0xFFE6E6E6),
+            onPrimaryContainer: isDark ? Colors.white : Colors.black,
+          );
+    }
     if (effectiveColorScheme == null &&
         prefs.useImageColors &&
         prefs.wallpaperSettings?.imageColorSeed != null) {

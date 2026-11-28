@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/innertube_client.dart';
 import '../data/yt_adaptive.dart';
-import '../data/yt_google.dart';
 import '../data/yt_store.dart';
 import '../models/yt_models.dart';
 import 'yt_auth_provider.dart';
@@ -14,7 +13,7 @@ final ytClientProvider = Provider<InnerTubeClient>((ref) {
   final client = InnerTubeClient(
     region: prefs.region,
     language: prefs.language,
-    accessToken: account == null ? null : auth.accessToken,
+    authHeaders: account == null ? null : auth.sessionHeaders,
   );
   ref.onDispose(client.dispose);
   return client;
@@ -144,7 +143,6 @@ final ytHomeProvider = FutureProvider.autoDispose<YtHomeData>((ref) async {
   final library = ref.watch(ytLibraryProvider);
   final topics = ref.watch(ytTopicSearchesProvider);
   final account = ref.watch(ytAuthProvider).value;
-  final authService = ref.watch(ytAuthServiceProvider);
 
   final continueWatching = library.history
       .where((entry) => entry.progress > 0.02 && entry.progress < 0.95)
@@ -156,18 +154,7 @@ final ytHomeProvider = FutureProvider.autoDispose<YtHomeData>((ref) async {
     try {
       personalizedRows.addAll(await client.personalizedHome());
     } catch (_) {
-      // Fall through to the Data API activity feed.
-    }
-    try {
-      final google = YtGoogleClient(accessToken: authService.accessToken);
-      final activity = await google.homeVideos();
-      if (activity.isNotEmpty) {
-        personalizedRows.add(
-          YtHomeRow(title: 'From your subscriptions', videos: activity),
-        );
-      }
-    } catch (_) {
-      // Keep whatever InnerTube returned.
+      // Fall back to the curated topic rows below.
     }
     if (personalizedRows.isNotEmpty) {
       return YtHomeData(

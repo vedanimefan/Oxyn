@@ -81,16 +81,16 @@ class YtSettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: 130),
         children: [
           SettingsSection(
-            title: 'Google account',
+            title: 'YouTube account',
             subtitle: account == null
-                ? 'Optional sign-in for your YouTube subscriptions and home feed'
+                ? 'Use your own account for real subscriptions and home'
                 : 'Signed in as ${account.name}',
             children: [
               SettingsNavTile(
                 icon: Icons.account_circle_outlined,
-                title: account == null ? 'Sign in with Google' : 'Account',
+                title: account == null ? 'Sign in with YouTube' : 'Account',
                 subtitle: account == null
-                    ? 'Sync subscriptions and personalise the home feed'
+                    ? 'Sign in on YouTube’s own page — no Cloud setup'
                     : account.email.isNotEmpty
                     ? account.email
                     : 'Manage subscription sync',
