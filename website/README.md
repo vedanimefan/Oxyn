@@ -18,7 +18,7 @@ per hour per IP; the page caches results in `sessionStorage` for ten minutes.
 ## Deployment
 
 The `.github/workflows/pages.yml` workflow publishes this folder to GitHub Pages
-on pushes to `main` or `anifox` that touch `website/`. In the repository, choose
+on pushes to `main` or `oxyn` that touch `website/`. In the repository, choose
 **Settings → Pages → Build and deployment → GitHub Actions** once.
 
 ## Configuration

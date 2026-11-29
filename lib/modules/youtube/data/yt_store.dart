@@ -304,6 +304,25 @@ class YtLibraryNotifier extends Notifier<YtLibraryState> {
     _saveVideos(_likedKey, videos);
   }
 
+  /// Adds videos imported from YouTube without dropping local saves.
+  void mergeLiked(List<YtVideo> videos) {
+    final merged = <String, YtVideo>{
+      for (final video in state.liked) video.id: video,
+      for (final video in videos) video.id: video,
+    }.values.toList();
+    state = state.copyWith(liked: merged);
+    _saveVideos(_likedKey, merged);
+  }
+
+  void mergeWatchLater(List<YtVideo> videos) {
+    final merged = <String, YtVideo>{
+      for (final video in state.watchLater) video.id: video,
+      for (final video in videos) video.id: video,
+    }.values.toList();
+    state = state.copyWith(watchLater: merged);
+    _saveVideos(_watchLaterKey, merged);
+  }
+
   /// Adds channels synced from the signed-in Google account without dropping
   /// channels the user follows locally.
   void mergeSubscriptions(List<YtChannel> channels) {
@@ -486,6 +505,8 @@ class YtPrefs {
     this.shortsAutoplay = true,
     this.showComments = true,
     this.discordPresence = true,
+    this.captionLanguage = '',
+    this.downloadHeight = 0,
   });
 
   final int qualityHeight;
@@ -501,6 +522,14 @@ class YtPrefs {
   final bool showComments;
   final bool discordPresence;
 
+  /// Empty keeps captions off. Otherwise Oxyn enables this caption language
+  /// automatically on the next video when it is available.
+  final String captionLanguage;
+
+  /// Zero means automatic. 360 uses the single muxed file; larger values
+  /// download adaptive video and audio for offline HD.
+  final int downloadHeight;
+
   YtPrefs copyWith({
     int? qualityHeight,
     bool? sponsorBlock,
@@ -514,6 +543,8 @@ class YtPrefs {
     bool? shortsAutoplay,
     bool? showComments,
     bool? discordPresence,
+    String? captionLanguage,
+    int? downloadHeight,
   }) {
     return YtPrefs(
       qualityHeight: qualityHeight ?? this.qualityHeight,
@@ -528,6 +559,8 @@ class YtPrefs {
       shortsAutoplay: shortsAutoplay ?? this.shortsAutoplay,
       showComments: showComments ?? this.showComments,
       discordPresence: discordPresence ?? this.discordPresence,
+      captionLanguage: captionLanguage ?? this.captionLanguage,
+      downloadHeight: downloadHeight ?? this.downloadHeight,
     );
   }
 }
@@ -559,6 +592,8 @@ class YtPrefsNotifier extends Notifier<YtPrefs> {
         shortsAutoplay: json['shortsAutoplay'] != false,
         showComments: json['showComments'] != false,
         discordPresence: json['discordPresence'] != false,
+        captionLanguage: json['captionLanguage'] as String? ?? '',
+        downloadHeight: (json['downloadHeight'] as num?)?.toInt() ?? 0,
       );
     } catch (_) {
       return const YtPrefs();
@@ -582,6 +617,8 @@ class YtPrefsNotifier extends Notifier<YtPrefs> {
         'shortsAutoplay': prefs.shortsAutoplay,
         'showComments': prefs.showComments,
         'discordPresence': prefs.discordPresence,
+        'captionLanguage': prefs.captionLanguage,
+        'downloadHeight': prefs.downloadHeight,
       }),
     );
   }
@@ -626,6 +663,12 @@ class YtPrefsNotifier extends Notifier<YtPrefs> {
 
   void toggleDiscordPresence() =>
       _update(state.copyWith(discordPresence: !state.discordPresence));
+
+  void setCaptionLanguage(String language) =>
+      _update(state.copyWith(captionLanguage: language));
+
+  void setDownloadHeight(int height) =>
+      _update(state.copyWith(downloadHeight: height));
 }
 
 final ytPrefsProvider = NotifierProvider<YtPrefsNotifier, YtPrefs>(

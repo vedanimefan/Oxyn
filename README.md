@@ -31,13 +31,18 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 ### Watch
 
 - Native playback with `media_kit` (MPV), including fullscreen, speed control,
-  captions, volume/brightness gestures and 720p/1080p adaptive streams.
-- Chapters, description, related videos and top-level comments.
-- Offline downloads with a resumable watch screen and a downloads library.
+  captions with a quick CC toggle and remembered language, volume/brightness
+  gestures and 720p/1080p adaptive streams.
+- Chapters, description, related videos and comments with comment counts,
+  expandable long comments, replies count and copy-to-clipboard.
+- Offline downloads with HD video and audio stored separately, a 360p muxed
+  fallback, progress details, failure retry, storage totals and a downloads
+  library. No on-device muxer is required.
 - SponsorBlock segment skipping (intro, outro, sponsor, self-promo, interaction,
   music and filler), configurable per category.
 - DeArrow titles and thumbnails, and Return YouTube Dislike counts.
-- Autoplay, resume position and watch history.
+- Autoplay, resume position, watch history and a sleep timer (15/30/45/60
+  minutes or end of video).
 - Background audio on Android and iOS.
 
 ### Browse
@@ -48,8 +53,13 @@ Oxyn is not affiliated with YouTube or Google. It does not host or proxy video.
 - Channels with their videos and Shorts; dedicated Shorts player.
 - YouTube playlists and locally created playlists.
 - Sign in with your own YouTube account inside the app to import your real
-  subscriptions and use a personalised home feed. No Google Cloud setup is
-  needed, and the session is stored in the device keychain.
+  subscriptions, liked videos and Watch Later, and use a personalised home
+  feed. No Google Cloud setup is needed, and the session is stored in the
+  device keychain. Syncs are read-only.
+- Choose the download quality: automatic, 360p single-file, 720p HD or 1080p
+  HD with adaptive audio.
+- Your account avatar sits in the Home header. Tap it to switch between the
+  main channel and any brand channels on the same login, or manage the account.
 
 ### Library
 
@@ -90,8 +100,6 @@ These are deliberate, documented limits rather than hidden bugs:
 - **Adaptive playback needs the extractor.** 720p and above use separate
   video-only and audio-only streams. If signature extraction fails, Oxyn falls
   back to the 360p muxed stream.
-- **Downloads are 360p.** Offline files are the muxed stream. HD downloads need
-  an on-device muxer that is not bundled.
 - **Unofficial API.** InnerTube is not a public, stable API. YouTube can change
   it at any time, and some videos, regions or age-restricted content may not
   play.
@@ -158,8 +166,8 @@ embedded-WebView marker so Google accepts the page. If Google still blocks it,
 the key button on the sign-in screen accepts
 a Cookie header copied from a signed-in youtube.com tab. The session is kept in
 the platform keychain and removed on sign-out; it is sent only to YouTube.
-Watch later, likes, playlists and history remain local and are never changed on
-YouTube.
+Syncing from YouTube imports subscriptions, liked videos and Watch Later into
+Oxyn. Oxyn never writes to your YouTube library.
 
 Copy `.env.example` to `.env` if you prefer, then pass the same values with
 `--dart-define`. Never commit a populated `.env`.
@@ -172,7 +180,7 @@ assets, links direct downloads and shows the download counts reported by
 GitHub. No build step or API key is required.
 
 Enable **Settings → Pages → Build and deployment → GitHub Actions** once, then
-push to `main` or `anifox`. The `Deploy website` workflow publishes
+push to `main` or `oxyn`. The `Deploy website` workflow publishes
 `website/` automatically. The page defaults to the
 `Arct-Developments/Oxyn` repository and falls back to `vedanimefan/Oxyn`; edit
 `data-repo` in `website/index.html` for a different fork.

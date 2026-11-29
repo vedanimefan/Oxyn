@@ -19,17 +19,31 @@ class YtDownloadEntry {
     required this.sizeBytes,
     required this.height,
     required this.createdAt,
+    this.audioPath,
   });
 
   final YtVideo video;
+
+  /// Video track. For HD downloads this is a video-only file paired with
+  /// [audioPath]; for 360p fallback it is the complete muxed file.
   final String path;
+  final String? audioPath;
   final int sizeBytes;
   final int height;
   final DateTime createdAt;
 
+  bool get hasSeparateAudio => audioPath != null;
+
+  bool get filesExist {
+    if (!File(path).existsSync()) return false;
+    final audio = audioPath;
+    return audio == null || File(audio).existsSync();
+  }
+
   Map<String, dynamic> toJson() => {
     'video': video.toJson(),
     'path': path,
+    'audioPath': audioPath,
     'sizeBytes': sizeBytes,
     'height': height,
     'createdAt': createdAt.millisecondsSinceEpoch,
@@ -39,6 +53,7 @@ class YtDownloadEntry {
       YtDownloadEntry(
         video: YtVideo.fromJson((json['video'] as Map).cast<String, dynamic>()),
         path: json['path'] as String,
+        audioPath: json['audioPath'] as String?,
         sizeBytes: (json['sizeBytes'] as num?)?.toInt() ?? 0,
         height: (json['height'] as num?)?.toInt() ?? 360,
         createdAt: DateTime.fromMillisecondsSinceEpoch(
@@ -53,6 +68,9 @@ class YtDownloadProgress {
     required this.total,
     this.cancelled = false,
     this.error,
+    this.video,
+    this.stream,
+    this.audioStream,
   });
 
   final int received;
@@ -60,7 +78,28 @@ class YtDownloadProgress {
   final bool cancelled;
   final String? error;
 
+  /// Kept in memory so a failed download can be retried without asking the
+  /// watch screen to resolve the stream again.
+  final YtVideo? video;
+  final YtStreamOption? stream;
+  final YtStreamOption? audioStream;
+
   double? get fraction => total <= 0 ? null : (received / total).clamp(0, 1);
+
+  YtDownloadProgress copyWith({
+    int? received,
+    int? total,
+    bool? cancelled,
+    String? error,
+  }) => YtDownloadProgress(
+    received: received ?? this.received,
+    total: total ?? this.total,
+    cancelled: cancelled ?? this.cancelled,
+    error: error ?? this.error,
+    video: video,
+    stream: stream,
+    audioStream: audioStream,
+  );
 }
 
 class YtDownloadsState {
@@ -78,11 +117,21 @@ class YtDownloadsState {
 
   String? pathFor(String videoId) {
     final entry = entryFor(videoId);
-    if (entry == null) return null;
-    return File(entry.path).existsSync() ? entry.path : null;
+    if (entry == null || !entry.filesExist) return null;
+    return entry.path;
   }
 
-  bool isDownloading(String videoId) => active.containsKey(videoId);
+  bool isDownloading(String videoId) {
+    final progress = active[videoId];
+    return progress != null && progress.error == null && !progress.cancelled;
+  }
+
+  bool get hasFailures => active.values.any(
+    (progress) => progress.error != null || progress.cancelled,
+  );
+
+  int get totalBytes =>
+      completed.fold(0, (total, entry) => total + entry.sizeBytes);
 }
 
 class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
@@ -103,7 +152,7 @@ class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
             final entry = YtDownloadEntry.fromJson(
               item.cast<String, dynamic>(),
             );
-            if (File(entry.path).existsSync()) entries.add(entry);
+            if (entry.filesExist) entries.add(entry);
           }
         }
       } catch (_) {}
@@ -119,72 +168,141 @@ class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
     return dir;
   }
 
-  Future<void> start(YtVideo video, YtStreamOption stream) async {
+  /// Downloads one muxed stream, or separate video and audio tracks for HD.
+  /// HD files stay split on disk and are joined by the player at playback time.
+  Future<void> start(
+    YtVideo video,
+    YtStreamOption stream, {
+    YtStreamOption? audioStream,
+  }) async {
     if (state.isDownloading(video.id) || state.entryFor(video.id) != null) {
       return;
     }
     _cancelled.remove(video.id);
-    _setProgress(video.id, const YtDownloadProgress(received: 0, total: 0));
+    _setProgress(
+      video.id,
+      YtDownloadProgress(
+        received: 0,
+        total: 0,
+        video: video,
+        stream: stream,
+        audioStream: audioStream,
+      ),
+    );
 
     final client = http.Client();
-    File? part;
+    final sources = <_DownloadSource>[];
     try {
       final dir = await _directory();
-      final target = File('${dir.path}/${video.id}.mp4');
-      part = File('${target.path}.part');
-      final request = http.Request('GET', Uri.parse(stream.url));
-      request.headers.addAll({
-        'User-Agent': _downloadUserAgent,
-        'Origin': 'https://www.youtube.com',
-        'Referer': 'https://www.youtube.com/',
-        'Range': 'bytes=0-',
-      });
-      final response = await client.send(request);
-      if (response.statusCode != 200 && response.statusCode != 206) {
-        throw HttpException('Download failed (${response.statusCode})');
+      final splitAudio = audioStream != null;
+      final videoTarget = File(
+        splitAudio
+            ? '${dir.path}/${video.id}.video${_extension(stream)}'
+            : '${dir.path}/${video.id}.mp4',
+      );
+      sources.add(_DownloadSource(stream, videoTarget));
+      if (audioStream != null) {
+        sources.add(
+          _DownloadSource(
+            audioStream,
+            File('${dir.path}/${video.id}.audio${_extension(audioStream)}'),
+          ),
+        );
       }
-      final sink = part.openWrite();
+
+      var total = sources.fold<int>(
+        0,
+        (sum, source) => sum + (source.stream.contentLength ?? 0),
+      );
+      if (total > 0) {
+        _setProgress(video.id, state.active[video.id]!.copyWith(total: total));
+      }
+
       var received = 0;
       var wasCancelled = false;
-      final total = response.contentLength ?? 0;
       var lastUpdate = DateTime.fromMillisecondsSinceEpoch(0);
 
-      await for (final chunk in response.stream) {
-        if (_cancelled.remove(video.id)) {
-          wasCancelled = true;
-          break;
+      for (final source in sources) {
+        final request = http.Request('GET', Uri.parse(source.stream.url));
+        request.headers.addAll({
+          'User-Agent': _downloadUserAgent,
+          'Origin': 'https://www.youtube.com',
+          'Referer': 'https://www.youtube.com/',
+          'Range': 'bytes=0-',
+        });
+        final response = await client.send(request);
+        if (response.statusCode != 200 && response.statusCode != 206) {
+          throw HttpException('Download failed (${response.statusCode})');
         }
-        sink.add(chunk);
-        received += chunk.length;
-        final now = DateTime.now();
-        if (now.difference(lastUpdate) > const Duration(milliseconds: 250) ||
-            received == total) {
-          lastUpdate = now;
-          _setProgress(
-            video.id,
-            YtDownloadProgress(received: received, total: total),
-          );
+        final length = response.contentLength ?? 0;
+        final known = source.stream.contentLength ?? 0;
+        if (length > 0) {
+          total += known > 0 ? length - known : length;
+          total = total < received + length ? received + length : total;
+        }
+
+        final sink = source.part.openWrite();
+        var sourceBytes = 0;
+        try {
+          await for (final chunk in response.stream) {
+            if (_cancelled.remove(video.id)) {
+              wasCancelled = true;
+              break;
+            }
+            sink.add(chunk);
+            received += chunk.length;
+            sourceBytes += chunk.length;
+            final now = DateTime.now();
+            if (now.difference(lastUpdate) >
+                    const Duration(milliseconds: 250) ||
+                received == total) {
+              lastUpdate = now;
+              final current =
+                  state.active[video.id] ??
+                  YtDownloadProgress(
+                    received: 0,
+                    total: 0,
+                    video: video,
+                    stream: stream,
+                    audioStream: audioStream,
+                  );
+              _setProgress(
+                video.id,
+                current.copyWith(received: received, total: total),
+              );
+            }
+          }
+        } finally {
+          await sink.flush();
+          await sink.close();
+        }
+        if (wasCancelled) break;
+        if (sourceBytes == 0) {
+          throw const HttpException('The download was interrupted.');
         }
       }
-      await sink.flush();
-      await sink.close();
+
       if (wasCancelled) {
-        try {
-          await part.delete();
-        } catch (_) {}
+        for (final source in sources) {
+          await _deleteQuietly(source.part);
+        }
         state = YtDownloadsState(
           completed: state.completed,
           active: {...state.active}..remove(video.id),
         );
         return;
       }
-      if (!await part.exists() || received == 0) {
-        throw const HttpException('The download was interrupted.');
+
+      for (final source in sources) {
+        if (!await source.part.exists()) {
+          throw const HttpException('The download was interrupted.');
+        }
+        await source.part.rename(source.target.path);
       }
-      await part.rename(target.path);
       final entry = YtDownloadEntry(
         video: video,
-        path: target.path,
+        path: videoTarget.path,
+        audioPath: splitAudio ? sources.last.target.path : null,
         sizeBytes: received,
         height: stream.height,
         createdAt: DateTime.now(),
@@ -195,18 +313,24 @@ class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
       );
       _save();
     } catch (error) {
-      try {
-        await part?.delete();
-      } catch (_) {}
+      for (final source in sources) {
+        await _deleteQuietly(source.part);
+        await _deleteQuietly(source.target);
+      }
       state = YtDownloadsState(
         completed: state.completed,
         active: {
           ...state.active,
-          video.id: YtDownloadProgress(
-            received: state.active[video.id]?.received ?? 0,
-            total: state.active[video.id]?.total ?? 0,
-            error: error.toString(),
-          ),
+          video.id:
+              state.active[video.id]?.copyWith(error: error.toString()) ??
+              YtDownloadProgress(
+                received: 0,
+                total: 0,
+                error: error.toString(),
+                video: video,
+                stream: stream,
+                audioStream: audioStream,
+              ),
         },
       );
     } finally {
@@ -220,14 +344,7 @@ class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
     if (progress != null) {
       state = YtDownloadsState(
         completed: state.completed,
-        active: {
-          ...state.active,
-          videoId: YtDownloadProgress(
-            received: progress.received,
-            total: progress.total,
-            cancelled: true,
-          ),
-        },
+        active: {...state.active, videoId: progress.copyWith(cancelled: true)},
       );
     }
   }
@@ -235,10 +352,11 @@ class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
   Future<void> remove(String videoId) async {
     final entry = state.entryFor(videoId);
     if (entry != null) {
-      try {
-        final file = File(entry.path);
-        if (await file.exists()) await file.delete();
-      } catch (_) {}
+      await _deleteQuietly(File(entry.path));
+      final audio = entry.audioPath;
+      if (audio != null) await _deleteQuietly(File(audio));
+      await _deleteQuietly(File('${entry.path}.part'));
+      if (audio != null) await _deleteQuietly(File('$audio.part'));
     }
     state = YtDownloadsState(
       completed: state.completed
@@ -260,6 +378,16 @@ class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
     );
   }
 
+  /// Restarts a failed or cancelled download using the stream it kept.
+  Future<void> retry(String videoId) async {
+    final progress = state.active[videoId];
+    final video = progress?.video;
+    final stream = progress?.stream;
+    if (video == null || stream == null) return;
+    await remove(videoId);
+    await start(video, stream, audioStream: progress?.audioStream);
+  }
+
   void _setProgress(String videoId, YtDownloadProgress progress) {
     state = YtDownloadsState(
       completed: state.completed,
@@ -273,6 +401,26 @@ class YtDownloadsNotifier extends Notifier<YtDownloadsState> {
       jsonEncode(state.completed.map((entry) => entry.toJson()).toList()),
     );
   }
+}
+
+class _DownloadSource {
+  _DownloadSource(this.stream, this.target)
+    : part = File('${target.path}.part');
+
+  final YtStreamOption stream;
+  final File target;
+  final File part;
+}
+
+String _extension(YtStreamOption stream) {
+  if (stream.mimeType.contains('webm')) return '.webm';
+  return stream.isAudio ? '.m4a' : '.mp4';
+}
+
+Future<void> _deleteQuietly(File file) async {
+  try {
+    if (await file.exists()) await file.delete();
+  } catch (_) {}
 }
 
 final ytDownloadsProvider =

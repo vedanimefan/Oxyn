@@ -14,17 +14,20 @@ class YtDownloadsScreen extends ConsumerWidget {
     final state = ref.watch(ytDownloadsProvider);
     final theme = Theme.of(context);
     final active = state.active.entries
-        .where((entry) => entry.value.error == null)
+        .where((entry) => entry.value.error == null && !entry.value.cancelled)
+        .toList();
+    final failed = state.active.entries
+        .where((entry) => entry.value.error != null || entry.value.cancelled)
         .toList();
 
-    if (state.completed.isEmpty && active.isEmpty) {
+    if (state.completed.isEmpty && active.isEmpty && failed.isEmpty) {
       return const AppScaffold(
         title: 'Downloads',
         body: YtEmptyState(
           icon: Icons.download_rounded,
           title: 'No downloads yet',
           message:
-              'Tap Download on a video to save a 360p copy for offline '
+              'Tap Download on a video to save an HD or 360p copy for offline '
               'playback.',
         ),
       );
@@ -36,37 +39,39 @@ class YtDownloadsScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: 120, top: 8),
         children: [
           if (active.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              child: Text(
-                'Downloading',
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+            _SectionHeader(
+              title: 'Downloading',
+              detail: '${active.length} active',
             ),
             for (final entry in active)
               _ActiveDownload(videoId: entry.key, progress: entry.value),
           ],
+          if (failed.isNotEmpty) ...[
+            _SectionHeader(
+              title: 'Needs attention',
+              detail: '${failed.length} failed',
+              action: TextButton.icon(
+                onPressed: () => ref
+                    .read(ytDownloadsProvider.notifier)
+                    .clearFinishedErrors(),
+                icon: const Icon(Icons.clear_all_rounded, size: 18),
+                label: const Text('Clear failed'),
+              ),
+            ),
+            for (final entry in failed)
+              _ActiveDownload(videoId: entry.key, progress: entry.value),
+          ],
           if (state.completed.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Available offline',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  TextButton.icon(
-                    onPressed: () => _clear(context, ref),
-                    icon: const Icon(Icons.delete_sweep_outlined, size: 18),
-                    label: const Text('Clear all'),
-                  ),
-                ],
+            _SectionHeader(
+              title: 'Available offline',
+              detail:
+                  '${state.completed.length} '
+                  '${state.completed.length == 1 ? 'video' : 'videos'} · '
+                  '${_formatBytes(state.totalBytes)}',
+              action: TextButton.icon(
+                onPressed: () => _clear(context, ref),
+                icon: const Icon(Icons.delete_sweep_outlined, size: 18),
+                label: const Text('Clear all'),
               ),
             ),
             for (final entry in state.completed)
@@ -74,7 +79,9 @@ class YtDownloadsScreen extends ConsumerWidget {
                 video: entry.video,
                 onTap: () => context.push('/watch/${entry.video.id}'),
                 trailing: IconButton(
-                  tooltip: 'Delete ${_bytes(entry.sizeBytes)} download',
+                  tooltip:
+                      'Delete ${entry.height}p · '
+                      '${_formatBytes(entry.sizeBytes)} download',
                   icon: const Icon(Icons.delete_outline_rounded, size: 20),
                   onPressed: () => ref
                       .read(ytDownloadsProvider.notifier)
@@ -85,9 +92,10 @@ class YtDownloadsScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
             child: Text(
-              'Offline files use the 360p muxed stream. YouTube serves higher '
-              'qualities as separate video and audio tracks, which need '
-              'muxing before they can be stored as one file.',
+              'HD downloads keep YouTube’s video and audio tracks in two '
+              'files and play them together offline, so no muxer is needed. '
+              'When HD extraction is unavailable, Oxyn falls back to the '
+              'single 360p file.',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -121,15 +129,49 @@ class YtDownloadsScreen extends ConsumerWidget {
       await ref.read(ytDownloadsProvider.notifier).remove(entry.video.id);
     }
   }
+}
 
-  static String _bytes(int bytes) {
-    if (bytes >= 1024 * 1024 * 1024) {
-      return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB';
-    }
-    if (bytes >= 1024 * 1024) {
-      return '${(bytes / (1024 * 1024)).toStringAsFixed(0)} MB';
-    }
-    return '${(bytes / 1024).toStringAsFixed(0)} KB';
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.title,
+    required this.detail,
+    this.action,
+  });
+
+  final String title;
+  final String detail;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 12, 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  detail,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (action != null) action!,
+        ],
+      ),
+    );
   }
 }
 
@@ -144,44 +186,99 @@ class _ActiveDownload extends ConsumerWidget {
     final theme = Theme.of(context);
     final error = progress.error;
     final cancelled = progress.cancelled;
+    final failed = error != null || cancelled;
+    final title = progress.video?.title;
+    final quality = progress.stream?.height;
+    final percent = progress.fraction == null
+        ? null
+        : (progress.fraction! * 100).floor();
+    final canRetry = progress.video != null && progress.stream != null;
+
     return ListTile(
-      leading: Icon(
-        error != null
-            ? Icons.error_outline_rounded
-            : cancelled
-            ? Icons.cancel_outlined
-            : Icons.downloading_rounded,
-        color: error != null ? theme.colorScheme.error : null,
-      ),
+      leading: failed
+          ? Icon(
+              error != null
+                  ? Icons.error_outline_rounded
+                  : Icons.cancel_outlined,
+              color: error != null ? theme.colorScheme.error : null,
+            )
+          : SizedBox(
+              width: 26,
+              height: 26,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                value: progress.fraction,
+              ),
+            ),
       title: Text(
-        error ?? (cancelled ? 'Download cancelled' : 'Saving video…'),
+        title ??
+            (error ?? (cancelled ? 'Download cancelled' : 'Saving video…')),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (error == null && !cancelled) ...[
+          if (failed)
+            Text(
+              error ?? 'Cancelled',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            )
+          else ...[
+            const SizedBox(height: 4),
+            Text(
+              [
+                if (percent != null) '$percent%',
+                if (quality != null && quality > 0) '${quality}p',
+                if (progress.received > 0) _formatBytes(progress.received),
+                if (progress.total > 0) 'of ${_formatBytes(progress.total)}',
+              ].join(' · '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             const SizedBox(height: 6),
             LinearProgressIndicator(value: progress.fraction),
           ],
         ],
       ),
-      trailing: IconButton(
-        tooltip: error != null || cancelled ? 'Remove' : 'Cancel',
-        icon: Icon(
-          error != null || cancelled
-              ? Icons.close_rounded
-              : Icons.stop_circle_outlined,
-        ),
-        onPressed: () {
-          if (error != null || cancelled) {
-            ref.read(ytDownloadsProvider.notifier).remove(videoId);
-          } else {
-            ref.read(ytDownloadsProvider.notifier).cancel(videoId);
-          }
-        },
-      ),
+      trailing: failed
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'Retry download',
+                  onPressed: canRetry
+                      ? () => ref
+                            .read(ytDownloadsProvider.notifier)
+                            .retry(videoId)
+                      : null,
+                  icon: const Icon(Icons.refresh_rounded, size: 20),
+                ),
+                IconButton(
+                  tooltip: 'Remove',
+                  onPressed: () =>
+                      ref.read(ytDownloadsProvider.notifier).remove(videoId),
+                  icon: const Icon(Icons.close_rounded, size: 20),
+                ),
+              ],
+            )
+          : IconButton(
+              tooltip: 'Cancel',
+              icon: const Icon(Icons.stop_circle_outlined),
+              onPressed: () =>
+                  ref.read(ytDownloadsProvider.notifier).cancel(videoId),
+            ),
     );
   }
+}
+
+String _formatBytes(int bytes) {
+  if (bytes >= 1024 * 1024 * 1024) {
+    return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB';
+  }
+  if (bytes >= 1024 * 1024) {
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(0)} MB';
+  }
+  return '${(bytes / 1024).toStringAsFixed(0)} KB';
 }

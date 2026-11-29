@@ -95,4 +95,23 @@ void main() {
     expect(ytCleanCount('2.1M   subscribers'), '2.1M subscribers');
     expect(ytCleanCount(null), isNull);
   });
+
+  group('ytCaptionForLanguage', () {
+    const captions = [
+      YtCaption(name: 'English (US)', languageCode: 'en-US', url: 'a'),
+      YtCaption(name: 'English (UK)', languageCode: 'en-GB', url: 'b'),
+      YtCaption(name: 'Français', languageCode: 'fr', url: 'c'),
+    ];
+
+    test('matches exact, regional and base language codes', () {
+      expect(ytCaptionForLanguage(captions, 'en-GB')?.url, 'b');
+      expect(ytCaptionForLanguage(captions, 'en')?.url, 'a');
+      expect(ytCaptionForLanguage(captions, 'fr-CA')?.url, 'c');
+    });
+
+    test('returns null when captions are off or unavailable', () {
+      expect(ytCaptionForLanguage(captions, ''), isNull);
+      expect(ytCaptionForLanguage(captions, 'de'), isNull);
+    });
+  });
 }

@@ -72,4 +72,64 @@ void main() {
     expect(account.name, 'YouTube account');
     expect(account.email, 'test@example.test');
   });
+
+  test('active brand channel round-trips and drives the header identity', () {
+    const account = YtAccount(
+      name: 'Ada Lovelace',
+      email: 'ada@example.test',
+      pageId: '123456789012345',
+      channelName: 'Ada Makes',
+      channelPicture: 'https://example.test/channel.jpg',
+    );
+    expect(account.displayName, 'Ada Makes');
+    expect(account.displayPicture, 'https://example.test/channel.jpg');
+
+    final restored = YtAccount.fromJson(account.toJson());
+    expect(restored.pageId, '123456789012345');
+    expect(restored.displayName, 'Ada Makes');
+  });
+
+  test('parses brand channels from the account switcher payload', () {
+    final channels = YtAuthService.parseAccountChannels({
+      'actions': [
+        {
+          'getAccountSwitcherEndpoint': {
+            'data': {
+              'actions': [
+                {
+                  'accountItem': {
+                    'accountName': {
+                      'runs': [
+                        {'text': 'Ada Makes'},
+                      ],
+                    },
+                    'channelHandle': {
+                      'runs': [
+                        {'text': 'Ada Makes (@adamakes)'},
+                      ],
+                    },
+                    'accountPhoto': {
+                      'thumbnails': [
+                        {'url': 'https://example.test/ada.jpg'},
+                      ],
+                    },
+                    'supportedTokens': [
+                      {
+                        'pageIdToken': {'pageId': '123456789012345'},
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        },
+      ],
+    });
+    expect(channels, hasLength(1));
+    expect(channels.single.pageId, '123456789012345');
+    expect(channels.single.name, 'Ada Makes');
+    expect(channels.single.handle, '@adamakes');
+    expect(channels.single.picture, 'https://example.test/ada.jpg');
+  });
 }

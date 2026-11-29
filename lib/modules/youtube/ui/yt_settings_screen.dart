@@ -179,6 +179,30 @@ class YtSettingsScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              SettingsActionTile(
+                icon: Icons.download_for_offline_outlined,
+                title: 'Download quality',
+                subtitle: switch (prefs.downloadHeight) {
+                  360 => '360p · single file',
+                  720 => '720p HD · adaptive audio',
+                  1080 => '1080p HD · adaptive audio',
+                  _ => 'Automatic · best available',
+                },
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => _choose(
+                  context,
+                  title: 'Download quality',
+                  values: const {
+                    '0': 'Automatic (best available)',
+                    '360': '360p (single file)',
+                    '720': '720p HD',
+                    '1080': '1080p HD',
+                  },
+                  selected: '${prefs.downloadHeight}',
+                  onSelected: (value) =>
+                      notifier.setDownloadHeight(int.tryParse(value) ?? 0),
+                ),
+              ),
               SettingsSwitchTile(
                 icon: Icons.play_circle_outline_rounded,
                 title: 'Autoplay next video',

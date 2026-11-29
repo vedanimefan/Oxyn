@@ -7,6 +7,7 @@ import 'package:oxyn/common/widgets/app_scaffold.dart';
 import 'package:oxyn/modules/preferences/ui/widgets/settings_ui_components.dart';
 import 'package:oxyn/modules/youtube/data/yt_auth.dart';
 import 'package:oxyn/modules/youtube/state/yt_auth_provider.dart';
+import 'package:oxyn/modules/youtube/state/yt_providers.dart';
 
 class YtAccountScreen extends ConsumerStatefulWidget {
   const YtAccountScreen({super.key});
@@ -67,8 +68,8 @@ class _YtAccountScreenState extends ConsumerState<YtAccountScreen> {
                 CircleAvatar(
                   radius: 28,
                   backgroundColor: theme.colorScheme.primaryContainer,
-                  foregroundImage: account.picture != null
-                      ? NetworkImage(account.picture!)
+                  foregroundImage: account.displayPicture != null
+                      ? NetworkImage(account.displayPicture!)
                       : null,
                   child: const Icon(Icons.person_rounded, size: 30),
                 ),
@@ -78,7 +79,7 @@ class _YtAccountScreenState extends ConsumerState<YtAccountScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        account.name,
+                        account.displayName,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -98,10 +99,10 @@ class _YtAccountScreenState extends ConsumerState<YtAccountScreen> {
           ),
           SettingsActionTile(
             icon: Icons.sync_rounded,
-            title: 'Sync subscriptions',
+            title: 'Sync from YouTube',
             subtitle: _syncing
                 ? 'Syncing from YouTube…'
-                : 'Import the channels you subscribe to on YouTube',
+                : 'Import subscriptions, liked videos and Watch Later',
             onTap: _syncing ? null : () => _sync(context),
           ),
           SettingsActionTile(
@@ -116,9 +117,9 @@ class _YtAccountScreenState extends ConsumerState<YtAccountScreen> {
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
         child: Text(
-          'Your personalised home feed and subscriptions use this YouTube '
-          'session. Watch later, likes, playlists and history stay local to '
-          'Oxyn and are not changed on YouTube.',
+          'Your personalised home feed uses this YouTube session. Sync pulls '
+          'subscriptions, liked videos and Watch Later into Oxyn. Syncing is '
+          'read-only and never changes your YouTube account.',
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -139,11 +140,18 @@ class _YtAccountScreenState extends ConsumerState<YtAccountScreen> {
   Future<void> _sync(BuildContext context) async {
     setState(() => _syncing = true);
     try {
-      final count = await ref.read(ytAuthProvider.notifier).syncSubscriptions();
+      final counts = await ref.read(ytAuthProvider.notifier).syncYouTube();
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Synced $count YouTube subscriptions')),
+        SnackBar(
+          content: Text(
+            'Synced ${counts.subscriptions} subscriptions, '
+            '${counts.liked} likes and ${counts.watchLater} Watch Later '
+            'videos',
+          ),
+        ),
       );
+      ref.invalidate(ytHomeProvider);
     } catch (error) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(

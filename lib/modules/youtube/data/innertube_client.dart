@@ -119,6 +119,7 @@ class InnerTubeClient {
       if (sessionCookie != null && sessionCookie.isNotEmpty) sessionCookie,
     ].join('; ');
     final authorization = session?['Authorization'];
+    final pageId = session?['X-Goog-PageId'];
     final headers = <String, String>{
       'Content-Type': 'application/json',
       'User-Agent': target.userAgent,
@@ -130,6 +131,7 @@ class InnerTubeClient {
       if (cookie.isNotEmpty) 'Cookie': cookie,
       if (authorization != null) 'Authorization': authorization,
       if (authorization != null) 'X-Goog-AuthUser': '0',
+      if (pageId != null && pageId.isNotEmpty) 'X-Goog-PageId': pageId,
     };
     final response = await _http
         .post(uri, headers: headers, body: jsonEncode(body))
@@ -924,13 +926,15 @@ class InnerTubeClient {
     String? continuation,
   }) async {
     String? token = continuation;
+    String? totalText;
     if (token == null) {
       final next = await _post('next', {
         ..._clientContext(_web),
         'videoId': videoId,
       });
+      totalText = _commentsCount(next);
       token = _commentsContinuation(next);
-      if (token == null) return const YtCommentsPage();
+      if (token == null) return YtCommentsPage(totalText: totalText);
     }
     final data = await _post('next', {
       ..._clientContext(_web),
@@ -976,7 +980,24 @@ class InnerTubeClient {
     return YtCommentsPage(
       comments: comments,
       continuation: _findContinuation(data),
+      totalText: totalText ?? _commentsCount(data),
     );
+  }
+
+  String? _commentsCount(Map<String, dynamic> data) {
+    for (final map in _walkMaps(data)) {
+      final header = map['commentsHeaderRenderer'];
+      if (header is Map) {
+        final count = ytCleanCount(ytText(header['countText']));
+        if (count != null && count.isNotEmpty) return count;
+      }
+      final entry = map['commentsEntryPointHeaderRenderer'];
+      if (entry is Map) {
+        final count = ytCleanCount(ytText(entry['commentCount']));
+        if (count != null && count.isNotEmpty) return count;
+      }
+    }
+    return null;
   }
 
   YtComment? _parseComment(Map renderer) {
@@ -1162,8 +1183,13 @@ class InnerTubeClient {
 
 @immutable
 class YtCommentsPage {
-  const YtCommentsPage({this.comments = const [], this.continuation});
+  const YtCommentsPage({
+    this.comments = const [],
+    this.continuation,
+    this.totalText,
+  });
 
   final List<YtComment> comments;
   final String? continuation;
+  final String? totalText;
 }

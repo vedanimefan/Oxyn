@@ -8,7 +8,9 @@ import 'package:oxyn/common/state/theme_prefs_provider.dart';
 import 'package:oxyn/common/widgets/app_logo.dart';
 import 'package:oxyn/common/widgets/app_scaffold.dart';
 import 'package:oxyn/common/widgets/smart_image.dart';
+import 'package:oxyn/modules/youtube/data/yt_auth.dart';
 import 'package:oxyn/modules/youtube/models/yt_models.dart';
+import 'package:oxyn/modules/youtube/state/yt_auth_provider.dart';
 import 'package:oxyn/modules/youtube/state/yt_providers.dart';
 import 'package:oxyn/modules/youtube/ui/widgets/yt_widgets.dart';
 
@@ -320,10 +322,13 @@ class _YtHomeScreenState extends ConsumerState<YtHomeScreen> {
 class _Header extends ConsumerWidget {
   const _Header();
 
+  static const _manageAccount = '__manage_account__';
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final account = ref.watch(ytAuthProvider).value;
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
       child: Row(
@@ -345,6 +350,8 @@ class _Header extends ConsumerWidget {
                 ),
                 Text(
                   'YouTube, made yours',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurfaceVariant,
                     fontSize: 11.5,
@@ -364,8 +371,305 @@ class _Header extends ConsumerWidget {
             onPressed: () => context.push('/settings'),
             icon: const Icon(Icons.settings_outlined),
           ),
+          if (account != null) ...[
+            const SizedBox(width: 2),
+            _AccountButton(
+              account: account,
+              onTap: () => _openAccountSheet(context, ref, account),
+            ),
+          ],
           const SizedBox(width: 4),
         ],
+      ),
+    );
+  }
+
+  Future<void> _openAccountSheet(
+    BuildContext context,
+    WidgetRef ref,
+    YtAccount account,
+  ) async {
+    final selected = await showModalBottomSheet<String>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _AccountSheet(account: account),
+    );
+    if (!context.mounted || selected == null) return;
+    if (selected == _manageAccount) {
+      context.push('/settings/account');
+      return;
+    }
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('Switched to $selected')));
+  }
+}
+
+class _AccountButton extends StatelessWidget {
+  const _AccountButton({required this.account, required this.onTap});
+
+  final YtAccount account;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'YouTube account: ${account.displayName}',
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: _ChannelAvatar(
+            name: account.displayName,
+            picture: account.displayPicture,
+            radius: 17,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AccountSheet extends ConsumerStatefulWidget {
+  const _AccountSheet({required this.account});
+
+  final YtAccount account;
+
+  @override
+  ConsumerState<_AccountSheet> createState() => _AccountSheetState();
+}
+
+class _AccountSheetState extends ConsumerState<_AccountSheet> {
+  late Future<List<YtAccountChannel>> _channels;
+  String? _switchingPageId;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _channels = _loadChannels();
+  }
+
+  Future<List<YtAccountChannel>> _loadChannels() async {
+    final channels = await ref.read(ytAuthProvider.notifier).accountChannels();
+    if (channels.isNotEmpty) return channels;
+    return [
+      YtAccountChannel(
+        pageId: '',
+        name: widget.account.name,
+        picture: widget.account.picture,
+      ),
+    ];
+  }
+
+  Future<void> _select(YtAccountChannel channel) async {
+    if (_switchingPageId != null) return;
+    if (channel.pageId == widget.account.pageId) return;
+    setState(() {
+      _switchingPageId = channel.pageId;
+      _error = null;
+    });
+    try {
+      await ref.read(ytAuthProvider.notifier).switchChannel(channel);
+      if (mounted) Navigator.pop(context, channel.name);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _switchingPageId = null;
+        _error = error.toString();
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              _ChannelAvatar(
+                name: widget.account.displayName,
+                picture: widget.account.displayPicture,
+                radius: 24,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.account.displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (widget.account.email.isNotEmpty)
+                      Text(
+                        widget.account.email,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Divider(color: cs.outlineVariant.withValues(alpha: 0.4)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
+            child: Text(
+              'Switch channel',
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: cs.onSurfaceVariant,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 320),
+            child: FutureBuilder<List<YtAccountChannel>>(
+              future: _channels,
+              builder: (context, snapshot) {
+                final channels = snapshot.data;
+                if (snapshot.connectionState == ConnectionState.waiting &&
+                    channels == null) {
+                  return const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 22),
+                    child: Center(
+                      child: SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2.5),
+                      ),
+                    ),
+                  );
+                }
+                final items = channels?.isNotEmpty == true
+                    ? channels!
+                    : [
+                        YtAccountChannel(
+                          pageId: '',
+                          name: widget.account.name,
+                          picture: widget.account.picture,
+                        ),
+                      ];
+                return ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: items.length,
+                  itemBuilder: (context, index) {
+                    final channel = items[index];
+                    final active = channel.pageId == widget.account.pageId;
+                    final busy = _switchingPageId == channel.pageId;
+                    return ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                      leading: _ChannelAvatar(
+                        name: channel.name,
+                        picture: channel.picture,
+                        radius: 20,
+                      ),
+                      title: Text(
+                        channel.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: Text(
+                        channel.handle?.trim().isNotEmpty == true
+                            ? channel.handle!
+                            : channel.isMain
+                            ? 'Main channel'
+                            : 'Brand channel',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: busy
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : active
+                          ? Icon(Icons.check_circle_rounded, color: cs.primary)
+                          : null,
+                      enabled: _switchingPageId == null,
+                      onTap: active ? null : () => _select(channel),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+              child: Text(
+                _error!,
+                style: theme.textTheme.bodySmall?.copyWith(color: cs.error),
+              ),
+            ),
+          Divider(color: cs.outlineVariant.withValues(alpha: 0.4)),
+          ListTile(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+            leading: const Icon(Icons.manage_accounts_outlined),
+            title: const Text('Manage YouTube account'),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.pop(context, _Header._manageAccount),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ChannelAvatar extends StatelessWidget {
+  const _ChannelAvatar({
+    required this.name,
+    required this.picture,
+    required this.radius,
+  });
+
+  final String name;
+  final String? picture;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final initial = name.trim().isEmpty
+        ? '?'
+        : String.fromCharCode(name.trim().runes.first).toUpperCase();
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: cs.primaryContainer,
+      foregroundColor: cs.onPrimaryContainer,
+      foregroundImage: picture?.trim().isNotEmpty == true
+          ? NetworkImage(picture!)
+          : null,
+      onForegroundImageError: (_, __) {},
+      child: Text(
+        initial,
+        style: TextStyle(fontSize: radius * 0.85, fontWeight: FontWeight.w700),
       ),
     );
   }
